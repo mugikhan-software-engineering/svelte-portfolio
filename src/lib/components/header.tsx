@@ -76,7 +76,7 @@ export function Header() {
 							}}
 							style={{ animationDelay: `${i * 50}ms` }}
 						>
-							<span className="mobile-nav-number">0{i + 1}</span>
+							<span className="mobile-nav-number">0{i + 1}</span>{' '}
 							<span className="mobile-nav-label">{link.label}</span>
 						</a>
 					))}

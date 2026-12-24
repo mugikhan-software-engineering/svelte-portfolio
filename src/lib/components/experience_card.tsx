@@ -22,7 +22,8 @@ export function ExperienceCard({ experience, order }: { experience: Experience; 
 
 			<div className="md:hidden flex flex-row items-end justify-end space-x-2 mb-1">
 				<div className="font-bold">
-					<time dateTime="2018-04-01">{experience.dateFrom}</time>-
+					<time dateTime="2018-04-01">{experience.dateFrom}</time>
+					{' - '}
 					<time dateTime="2018-10-30">{experience.dateTo}</time>
 				</div>
 			</div>

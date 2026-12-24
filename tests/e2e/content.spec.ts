@@ -89,3 +89,9 @@ test('a visitor whose clock is in another year sees the same footer', async ({ p
 	const year = new Date().getFullYear();
 	await expect(page.locator('footer')).toContainText(`Copyright © ${year}.`);
 });
+
+test('experience dates keep their spacing', async ({ page, isMobile }) => {
+	await openHome(page);
+	const text = await page.locator('#experience').innerText();
+	expect(text).toContain(isMobile ? 'JUN 2023 - FEB 2024' : 'JUN 2023 → FEB 2024');
+});

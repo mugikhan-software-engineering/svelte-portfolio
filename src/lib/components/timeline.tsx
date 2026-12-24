@@ -17,8 +17,8 @@ export function Timeline() {
 				<div className="order-3 mx-5 hidden w-[calc(100%-4rem)] flex-1 items-center justify-end rounded p-4 md:order-3 md:flex">
 					<div className="flex items-center gap-2 rounded-lg bg-[rgba(91,169,253,0.1)] border border-[rgba(91,169,253,0.2)] px-4 py-2">
 						<div className="text-sm font-semibold text-white">
-							<time dateTime="2018-04-01">{journeyApps.dateFrom}</time>
-							<span className="mx-2 text-[#5ba9fd]">→</span>
+							<time dateTime="2018-04-01">{journeyApps.dateFrom}</time>{' '}
+							<span className="mx-2 text-[#5ba9fd]">→</span>{' '}
 							<time dateTime="2018-10-30">{journeyApps.dateTo}</time>
 						</div>
 					</div>
@@ -36,8 +36,8 @@ export function Timeline() {
 				<div className="order-3 mx-5 hidden w-[calc(100%-4rem)] flex-1 items-center justify-start rounded p-4 md:order-1 md:flex">
 					<div className="flex items-center gap-2 rounded-lg bg-[rgba(91,169,253,0.1)] border border-[rgba(91,169,253,0.2)] px-4 py-2">
 						<div className="text-sm font-semibold text-white">
-							<time dateTime="2018-04-01">{entelectOM.dateFrom}</time>
-							<span className="mx-2 text-[#5ba9fd]">→</span>
+							<time dateTime="2018-04-01">{entelectOM.dateFrom}</time>{' '}
+							<span className="mx-2 text-[#5ba9fd]">→</span>{' '}
 							<time dateTime="2018-10-30">{entelectOM.dateTo}</time>
 						</div>
 					</div>
@@ -49,8 +49,8 @@ export function Timeline() {
 				<div className="order-2 mx-5 hidden w-[calc(100%-4rem)] flex-1 items-center justify-start rounded p-4 md:order-3 md:flex">
 					<div className="flex items-center gap-2 rounded-lg bg-[rgba(91,169,253,0.1)] border border-[rgba(91,169,253,0.2)] px-4 py-2">
 						<div className="text-sm font-semibold text-white">
-							<time dateTime="2018-08-30">{entelectStdBank.dateFrom}</time>
-							<span className="mx-2 text-[#5ba9fd]">→</span>
+							<time dateTime="2018-08-30">{entelectStdBank.dateFrom}</time>{' '}
+							<span className="mx-2 text-[#5ba9fd]">→</span>{' '}
 							<time dateTime="2020-12-30">{entelectStdBank.dateTo}</time>
 						</div>
 					</div>
@@ -75,8 +75,8 @@ export function Timeline() {
 				<div className="order-3 mx-5 hidden w-[calc(100%-4rem)] flex-1 items-center justify-start rounded p-4 md:order-1 md:flex">
 					<div className="flex items-center gap-2 rounded-lg bg-[rgba(91,169,253,0.1)] border border-[rgba(91,169,253,0.2)] px-4 py-2">
 						<div className="text-sm font-semibold text-white">
-							<time dateTime="2018-04-01">{dynexIt.dateFrom}</time>
-							<span className="mx-2 text-[#5ba9fd]">→</span>
+							<time dateTime="2018-04-01">{dynexIt.dateFrom}</time>{' '}
+							<span className="mx-2 text-[#5ba9fd]">→</span>{' '}
 							<time dateTime="2018-10-30">{dynexIt.dateTo}</time>
 						</div>
 					</div>

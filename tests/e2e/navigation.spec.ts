@@ -24,6 +24,7 @@ test('mobile menu opens and closes', async ({ page, isMobile }) => {
 	await openHome(page);
 	await page.getByRole('button', { name: 'Open menu' }).click();
 	await expect(page.locator('.mobile-nav')).toHaveClass(/mobile-nav-open/);
+	await expect(page.getByRole('link', { name: '01 About' })).toBeVisible();
 	await page.locator('.mobile-overlay').click({ position: { x: 20, y: 400 } });
 	await expect(page.locator('.mobile-nav')).not.toHaveClass(/mobile-nav-open/);
 });
