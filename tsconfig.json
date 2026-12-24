@@ -18,6 +18,7 @@
 		"non-ambient.d.ts",
 		"eslint.config.js",
 		"./types/**/$types.d.ts",
+		"./playwright.config.ts",
 		"./vite.config.js",
 		"./vite.config.ts",
 		"./src/**/*.js",
