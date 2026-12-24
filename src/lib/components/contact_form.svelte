@@ -4,7 +4,8 @@
 	import { SyncLoader } from 'svelte-loading-spinners';
 	import { Turnstile } from 'svelte-turnstile';
 	import { showErrorToast, showSuccessToast } from '#lib/toasts/toaster-svelte.ts';
-	import { AtSignIcon, LinkedinIcon, GithubIcon, Send } from '@lucide/svelte';
+	import { AtSignIcon, Icon, Send } from '@lucide/svelte';
+	import { githubIcon, linkedinIcon } from '#lib/brand_icons.ts';
 
 	let email = $state('');
 	let loading = $state(false);
@@ -126,7 +127,7 @@
 			rel="noopener noreferrer"
 			class="social-link"
 		>
-			<LinkedinIcon size={24} />
+			<Icon iconNode={linkedinIcon} size={24} />
 			<span>LinkedIn</span>
 		</a>
 		<a
@@ -135,7 +136,7 @@
 			rel="noopener noreferrer"
 			class="social-link"
 		>
-			<GithubIcon size={24} />
+			<Icon iconNode={githubIcon} size={24} />
 			<span>GitHub</span>
 		</a>
 	</div>
