@@ -49,25 +49,21 @@
 		<div class="form-row">
 			<label class="form-label">
 				<span class="label-text">Name</span>
-				<input name="name" class="form-input peer" type="text" placeholder="Your name" required />
-				<span class="error-message peer-[&:not(:placeholder-shown):not(:focus):invalid]:block">
-					Please enter your name
-				</span>
+				<input name="name" class="form-input" type="text" placeholder="Your name" required />
+				<span class="error-message">Please enter your name</span>
 			</label>
 			<label class="form-label">
 				<span class="label-text">Email</span>
 				<input
 					name="email"
-					class="form-input peer"
+					class="form-input"
 					type="email"
 					placeholder="Your email"
 					autocomplete="email"
 					required
 					bind:value={email}
 				/>
-				<span class="error-message peer-[&:not(:placeholder-shown):not(:focus):invalid]:block">
-					Please enter a valid email address
-				</span>
+				<span class="error-message">Please enter a valid email address</span>
 			</label>
 		</div>
 
@@ -84,7 +80,7 @@
 			<span class="label-text">Message</span>
 			<div class="textarea-wrapper">
 				<textarea
-					class="form-textarea peer"
+					class="form-textarea"
 					rows="4"
 					required
 					minlength="20"
@@ -92,9 +88,7 @@
 					placeholder="Let me know a little about your idea or project..."
 					name="message"
 				></textarea>
-				<span class="error-message peer-[&:not(:placeholder-shown):not(:focus):invalid]:block">
-					Please enter message longer than 20 characters
-				</span>
+				<span class="error-message">Please enter message longer than 20 characters</span>
 			</div>
 		</label>
 		<div class="turnstile-wrapper">
@@ -261,6 +255,11 @@
 		font-size: 0.85rem;
 		color: #ef4444;
 		margin-top: 0.5rem;
+	}
+
+	.form-input:invalid:not(:placeholder-shown):not(:focus) ~ .error-message,
+	.form-textarea:invalid:not(:placeholder-shown):not(:focus) ~ .error-message {
+		display: block;
 	}
 
 	.turnstile-wrapper {

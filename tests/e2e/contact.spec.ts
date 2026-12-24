@@ -60,6 +60,25 @@ test('blocks the submit button until every field is valid', async ({ page }) => 
 	await expect(wrapper).toHaveCSS('pointer-events', 'auto');
 });
 
+test('shows an error under each invalid field', async ({ page }) => {
+	await openHome(page);
+	const emailError = page.getByText('Please enter a valid email address');
+	const messageError = page.getByText('Please enter message longer than 20 characters');
+	await expect(emailError).toBeHidden();
+	await expect(messageError).toBeHidden();
+
+	await fillForm(page, 'not-an-email');
+	await page.getByLabel('Message').fill('Too short');
+	await page.getByLabel('Name').focus();
+	await expect(emailError).toBeVisible();
+	await expect(messageError).toBeVisible();
+
+	await fillForm(page, 'valid@example.com');
+	await page.getByLabel('Name').focus();
+	await expect(emailError).toBeHidden();
+	await expect(messageError).toBeHidden();
+});
+
 test('the server rejects missing fields', async ({ request, baseURL }) => {
 	const response = await request.post('/?/sendEmail', {
 		headers: { origin: baseURL!, accept: 'application/json' },

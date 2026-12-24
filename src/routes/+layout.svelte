@@ -22,9 +22,10 @@
 	<footer>
 		<div class="mb-1 flex w-full flex-col items-center justify-center md:flex-row">
 			<div class="flex flex-col items-center justify-center md:flex-row">
-				<p class="text-md">
+				<!-- Not a <p>: the dialog renders a <div>, which breaks hydration inside one. -->
+				<div class="text-md">
 					Copyright © {currentYear}. All Rights Reserved. Website by <InfoDialog />
-				</p>
+				</div>
 			</div>
 		</div>
 	</footer>
