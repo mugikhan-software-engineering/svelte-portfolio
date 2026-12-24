@@ -32,6 +32,26 @@ test('sends the message and resets the form', async ({ page, request }, { projec
 	]);
 });
 
+test('escapes HTML before it reaches the email', async ({ page, request }, { project }) => {
+	const email = `html-${project.name}-${Date.now()}@example.com`;
+	await openHome(page);
+	await fillForm(page, email);
+	await page.getByLabel('Name').fill('<b>Test</b>');
+	await page.getByLabel('Message').fill('<a href="https://evil.example">Tom & Jerry\'s</a>');
+	await submit(page);
+	await expect(page.getByText('Your email has been sent!')).toBeVisible();
+
+	const emails: { email: string }[] = await (await request.get('/__e2e/emails')).json();
+	expect(emails.filter((sent) => sent.email === email)).toEqual([
+		{
+			name: '&lt;b&gt;Test&lt;/b&gt;',
+			email,
+			service: 'Ecommerce website',
+			message: '&lt;a href=&quot;https://evil.example&quot;&gt;Tom &amp; Jerry&#39;s&lt;/a&gt;'
+		}
+	]);
+});
+
 test('shows an error when the CAPTCHA fails', async ({ page, browserErrors }) => {
 	await page.addInitScript('window.__turnstileToken = "e2e-fail"');
 	await openHome(page);

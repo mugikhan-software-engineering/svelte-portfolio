@@ -7,6 +7,16 @@ export interface ContactRequest {
 	message: string;
 }
 
+const htmlEntities: Record<string, string> = {
+	'&': '&amp;',
+	'<': '&lt;',
+	'>': '&gt;',
+	'"': '&quot;',
+	"'": '&#39;'
+};
+
+const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (char) => htmlEntities[char]);
+
 export async function sendContactEmail({ name, email, service, message }: ContactRequest) {
 	const contactEmail = process.env.CONTACT_EMAIL;
 	const templateName = process.env.EMAIL_TEMPLATE;
@@ -20,7 +30,13 @@ export async function sendContactEmail({ name, email, service, message }: Contac
 			Content: {
 				Template: {
 					TemplateName: templateName,
-					TemplateData: JSON.stringify({ name, service, email, message })
+					// SES puts these values into the HTML template without escaping them.
+					TemplateData: JSON.stringify({
+						name: escapeHtml(name),
+						service: escapeHtml(service),
+						email: escapeHtml(email),
+						message: escapeHtml(message)
+					})
 				}
 			}
 		})
