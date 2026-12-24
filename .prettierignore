@@ -15,3 +15,5 @@ yarn.lock
 # Generated
 sst-env.d.ts
 src/lib/assets/ProgrammingComputer.json
+/playwright-report
+/test-results

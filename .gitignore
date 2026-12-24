@@ -10,3 +10,8 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
 .sst
+
+/test-results
+/playwright-report
+# Screenshot baselines come from CI on Linux
+/tests/e2e/screenshots/darwin
