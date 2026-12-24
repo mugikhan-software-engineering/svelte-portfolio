@@ -9,6 +9,11 @@ on:
       - '.cursor/**'
       - '.vscode/**'
   workflow_dispatch:
+    inputs:
+      migrate_state:
+        description: Migrate the production state to SST 4 before the deploy. This is one-way.
+        type: boolean
+        default: false
 
 # Never cancel a running deploy: SST can leave its state locked.
 concurrency:
@@ -44,6 +49,12 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Migrate SST state
+        if: inputs.migrate_state
+        run: |
+          npx sst diff --stage production
+          npx sst refresh --stage production
 
       - name: Set SST secrets
         env:

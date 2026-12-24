@@ -8,7 +8,7 @@
 	"scripts": {
 		"build": "vite build",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
-		"check:infra": "node node_modules/typescript-5/bin/tsc -p tsconfig.infra.json",
+		"check:infra": "tsc -p tsconfig.infra.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"dev": "vite dev",
 		"format": "oxfmt",
@@ -38,7 +38,6 @@
 		"svelte-turnstile": "^0.11.0",
 		"tailwindcss": "^4.1.18",
 		"typescript": "^6.0.3",
-		"typescript-5": "npm:typescript@^5.9.3",
 		"vite": "^8.4.6"
 	},
 	"type": "module",
@@ -47,7 +46,7 @@
 		"@lucide/svelte": "^1.96.0",
 		"@tailwindcss/vite": "^4.3.5",
 		"highlight.js": "^11.13.0",
-		"sst": "3.17.25",
+		"sst": "^4.17.2",
 		"svelte-french-toast": "^2.0.0-alpha.0",
 		"svelte-inview": "^4.0.5"
 	},

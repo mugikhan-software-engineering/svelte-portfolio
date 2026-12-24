@@ -15,7 +15,7 @@ export const api = new sst.aws.ApiGatewayV2('api', {
 
 api.route('POST /send-email', {
 	handler: 'packages/functions/src/send_email.handler',
-	runtime: 'nodejs22.x',
+	runtime: 'nodejs24.x',
 	permissions: [
 		{
 			actions: ['ses:SendEmail', 'ses:SendRawEmail', 'ses:SendTemplatedEmail'],
