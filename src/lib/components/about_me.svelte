@@ -34,7 +34,7 @@
 </script>
 
 <div class="about-section">
-	<div class="about-container" class:animate-in={mounted}>
+	<div class={['about-container', { 'animate-in': mounted }]}>
 		<!-- Main Introduction -->
 		<div class="intro-card">
 			<div class="intro-header">

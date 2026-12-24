@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { scrollIntoView } from '$lib/utils/scroll';
+	import { scrollIntoView } from '#lib/utils/scroll.ts';
 	import { onMount } from 'svelte';
 
 	let mounted = $state(false);
@@ -39,7 +39,7 @@
 	<!-- Main hero content - single column, centered -->
 	<div class="hero-content">
 		<!-- Orbiting service icons at top -->
-		<div class="hero-visual" class:animate-in={mounted}>
+		<div class={['hero-visual', { 'animate-in': mounted }]}>
 			{#if animationSlot}
 				{@render animationSlot()}
 			{:else}
@@ -63,7 +63,7 @@
 		</div>
 
 		<!-- Text content below -->
-		<div class="hero-text-container" class:animate-in={mounted}>
+		<div class={['hero-text-container', { 'animate-in': mounted }]}>
 			<!-- Eyebrow text -->
 			<div class="eyebrow">
 				<span class="eyebrow-line"></span>
@@ -88,7 +88,7 @@
 
 			<!-- CTA Buttons -->
 			<div class="hero-cta">
-				<a href="#contact" use:scrollIntoView class="cta-primary">
+				<a href="#contact" {@attach scrollIntoView} class="cta-primary">
 					<span>Let's Work Together</span>
 					<svg
 						class="cta-arrow"
@@ -100,14 +100,14 @@
 						<path d="M5 12h14M12 5l7 7-7 7" />
 					</svg>
 				</a>
-				<a href="#services" use:scrollIntoView class="cta-secondary"> View Services </a>
+				<a href="#services" {@attach scrollIntoView} class="cta-secondary">View Services</a>
 			</div>
 		</div>
 	</div>
 
 	<!-- Scroll indicator -->
-	<div class="scroll-indicator" class:animate-in={mounted}>
-		<a href="#about" use:scrollIntoView aria-label="Scroll to about section">
+	<div class={['scroll-indicator', { 'animate-in': mounted }]}>
+		<a href="#about" {@attach scrollIntoView} aria-label="Scroll to about section">
 			<div class="scroll-mouse">
 				<div class="scroll-wheel"></div>
 			</div>
@@ -130,7 +130,7 @@
 	.hero-bg-layer {
 		position: absolute;
 		inset: 0;
-		background-image: url('$lib/assets/svg/waves.svg');
+		background-image: url('#lib/assets/svg/waves.svg');
 		background-size: cover;
 		background-position: center bottom;
 		background-attachment: fixed;

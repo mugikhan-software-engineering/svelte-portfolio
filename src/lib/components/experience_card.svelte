@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Experience } from '$lib/experience';
+	import type { Experience } from '#lib/experience.ts';
 
 	let { experience, order }: { experience: Experience; order: string } = $props();
 </script>
@@ -13,7 +13,9 @@
 	<div class="mb-1">{experience.description}</div>
 	<div class="flex flex-row flex-wrap gap-x-1 gap-y-1 mb-1">
 		{#each experience.tech as technology (technology)}
-			<span class="chip preset-outlined-primary-500 rounded-md">{technology}</span>
+			<span class="chip preset-outlined-primary-500 rounded-md px-3 py-1 text-xs">
+				{technology}
+			</span>
 		{/each}
 	</div>
 

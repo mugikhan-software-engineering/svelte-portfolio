@@ -1,15 +1,41 @@
 <script lang="ts">
-	import { enhance, applyAction } from '$app/forms';
+	import { enhance, applyAction, type SubmitFunction } from '$app/forms';
+	import { fromAction } from 'svelte/attachments';
 	import { SyncLoader } from 'svelte-loading-spinners';
 	import { Turnstile } from 'svelte-turnstile';
-	import { showErrorToast, showSuccessToast } from '$lib/toasts/toaster-svelte';
-	import { AtSignIcon, LinkedinIcon, GithubIcon, Send } from '@lucide/svelte';
+	import { showErrorToast, showSuccessToast } from '#lib/toasts/toaster-svelte.ts';
+	import { AtSignIcon, Icon, Send } from '@lucide/svelte';
+	import { githubIcon, linkedinIcon } from '#lib/brand_icons.ts';
 
 	let email = $state('');
 	let loading = $state(false);
 	let reset: (() => void) | undefined = $state(undefined);
 
 	let active_class = $derived(loading ? 'loading pointer-events-none opacity-30' : '');
+
+	type ActionData = Record<string, unknown> | undefined;
+
+	const submitEmail: SubmitFunction<ActionData, ActionData> = ({ formElement }) => {
+		loading = true;
+		return async ({ result, update }) => {
+			loading = false;
+			if (result.type === 'success') {
+				formElement.reset();
+				const data = result.data as { success: boolean; description: string } | undefined;
+				if (data?.description) {
+					showSuccessToast(data.description);
+				}
+			} else if (result.type === 'failure') {
+				const data = result.data as { description: string; error: string } | undefined;
+				if (data?.description) {
+					showErrorToast(data.description);
+				}
+			}
+			await applyAction(result);
+			reset?.();
+			await update({ reset: false });
+		};
+	};
 </script>
 
 <div class="contact-form-container">
@@ -18,27 +44,7 @@
 		class="contact-form group"
 		method="POST"
 		action="?/sendEmail"
-		use:enhance={({ formElement }) => {
-			loading = true;
-			return async ({ result, update }) => {
-				loading = false;
-				if (result.type === 'success') {
-					formElement.reset();
-					const data = result.data as { success: boolean; description: string } | undefined;
-					if (data?.description) {
-						showSuccessToast(data.description);
-					}
-				} else if (result.type === 'failure') {
-					const data = result.data as { description: string; error: string } | undefined;
-					if (data?.description) {
-						showErrorToast(data.description);
-					}
-				}
-				await applyAction(result);
-				reset?.();
-				await update({ reset: false });
-			};
-		}}
+		{@attach fromAction(enhance, () => submitEmail)}
 	>
 		<div class="form-row">
 			<label class="form-label">
@@ -112,16 +118,16 @@
 	<!-- Social Links -->
 	<div class="social-links">
 		<a href="mailto:mugikhan@gmail.com" class="social-link">
-			<AtSignIcon size={24} />
-			<span>Email</span>
+			<AtSignIcon size={24} /> <span>Email</span>
 		</a>
+
 		<a
 			href="https://www.linkedin.com/in/mughees-khan-9261aa15b/"
 			target="_blank"
 			rel="noopener noreferrer"
 			class="social-link"
 		>
-			<LinkedinIcon size={24} />
+			<Icon iconNode={linkedinIcon} size={24} />
 			<span>LinkedIn</span>
 		</a>
 		<a
@@ -130,7 +136,7 @@
 			rel="noopener noreferrer"
 			class="social-link"
 		>
-			<GithubIcon size={24} />
+			<Icon iconNode={githubIcon} size={24} />
 			<span>GitHub</span>
 		</a>
 	</div>

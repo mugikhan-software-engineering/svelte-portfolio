@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { dynexIt, entelectStdBank, entelectOM, journeyApps } from '$lib/experience';
-	import ExperienceCard from '$lib/components/experience_card.svelte';
+	import { dynexIt, entelectStdBank, entelectOM, journeyApps } from '#lib/experience.ts';
+	import ExperienceCard from '#lib/components/experience_card.svelte';
 
 	import { Code } from '@lucide/svelte';
 </script>
