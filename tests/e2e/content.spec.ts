@@ -11,20 +11,19 @@ test('home page keeps its metadata', async ({ page }) => {
 	await expect(page).toHaveTitle('Mugi Khan: Software Engineer');
 	await expect(page.locator('meta[name="description"]')).toHaveAttribute(
 		'content',
-		/portfolio website made with TanStack Start for Mugi Khan/
+		/builds apps, websites and online shops for small businesses/
 	);
 	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
 		'href',
 		'https://mugikhan.com/'
 	);
-	await expect(page.locator('html')).toHaveAttribute('data-theme', 'terminus');
 });
 
 test('contact links keep their targets', async ({ page }) => {
 	await openHome(page);
 	const contact = page.locator('#contact');
 	const links = {
-		Email: 'mailto:mugikhan@gmail.com',
+		'mugikhan@gmail.com': 'mailto:mugikhan@gmail.com',
 		LinkedIn: 'https://www.linkedin.com/in/mughees-khan-9261aa15b/',
 		GitHub: 'https://github.com/mugikhan'
 	};
@@ -53,10 +52,10 @@ test('unknown pages show the 404 page and link home', async ({ page, browserErro
 	expect(response?.status()).toBe(404);
 	await expect(page.getByRole('heading', { name: 'Page Not Found' })).toBeVisible();
 	await expect(async () => {
-		await page.getByRole('button', { name: 'Back to home' }).click();
+		await page.getByRole('link', { name: 'Back to home' }).click();
 		await expect(page).toHaveURL('/', { timeout: 1000 });
 	}).toPass();
-	await expect(page.getByRole('heading', { level: 1 })).toContainText('Mugi');
+	await expect(page.getByRole('heading', { level: 1 })).toContainText('You bring the idea');
 	const expected = browserErrors.findIndex((error) => error.includes('404'));
 	if (expected >= 0) browserErrors.splice(expected, 1);
 });
@@ -76,10 +75,10 @@ test.describe('without JavaScript', () => {
 	test.use({ javaScriptEnabled: false });
 	test('the server renders every section', async ({ page }) => {
 		await page.goto('/');
-		for (const id of ['about', 'services', 'experience', 'contact']) {
+		for (const id of ['how-it-works', 'services', 'experience', 'contact']) {
 			await expect(page.locator(`#${id} h2`).first()).toBeAttached();
 		}
-		await expect(page.locator('.experience-card')).toHaveCount(4);
+		await expect(page.locator('.job')).toHaveCount(4);
 	});
 });
 
@@ -90,8 +89,8 @@ test('a visitor whose clock is in another year sees the same footer', async ({ p
 	await expect(page.locator('footer')).toContainText(`Copyright © ${year}.`);
 });
 
-test('experience dates keep their spacing', async ({ page, isMobile }) => {
+test('experience dates keep their spacing', async ({ page }) => {
 	await openHome(page);
-	const text = await page.locator('#experience').innerText();
-	expect(text).toContain(isMobile ? 'JUN 2023 - FEB 2024' : 'JUN 2023 → FEB 2024');
+	await expect(page.locator('#experience')).toContainText('January 2021 to February 2024');
+	await expect(page.locator('#experience')).toContainText('January 2025 to today');
 });

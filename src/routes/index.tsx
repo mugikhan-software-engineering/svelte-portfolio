@@ -1,39 +1,26 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { AboutMe } from '#lib/components/about_me.tsx';
+import { useState } from 'react';
 import { ContactForm } from '#lib/components/contact_form.tsx';
 import { Hero } from '#lib/components/hero.tsx';
-import { SectionTitle } from '#lib/components/section_title.tsx';
 import { Services } from '#lib/components/services.tsx';
-import { Timeline } from '#lib/components/timeline.tsx';
+import { Story } from '#lib/components/story.tsx';
+import { WorkExperience } from '#lib/components/work_experience.tsx';
+import type { Contact } from '#lib/contact.ts';
 
 export const Route = createFileRoute('/')({ component: Home });
 
 function Home() {
+	const [typedName, setTypedName] = useState('');
+	const [choice, setChoice] = useState<{ service: Contact['service'] }>();
+	const appName = typedName.trim() || 'Your app';
+
 	return (
 		<>
-			<Hero />
-
-			<div className="container">
-				<section id="about" className="my-12 flex h-fit w-screen flex-col">
-					<SectionTitle title="INTRODUCTION" subtitle="Overview" />
-					<AboutMe />
-				</section>
-
-				<section id="services" className="flex h-fit w-screen flex-col">
-					<SectionTitle title="WHAT I DO" subtitle="Services" />
-					<Services />
-				</section>
-
-				<section id="experience" className="flex h-fit w-screen flex-col">
-					<SectionTitle title="WHAT I'VE DONE SO FAR" subtitle="Work Experience" />
-					<Timeline />
-				</section>
-
-				<section id="contact" className="my-8 flex h-fit w-screen flex-col">
-					<SectionTitle title="GET IN TOUCH" subtitle="Contact" />
-					<ContactForm />
-				</section>
-			</div>
+			<Hero appName={appName} />
+			<Story appName={appName} typedName={typedName} onNameChange={setTypedName} />
+			<Services appName={appName} onChoose={(service) => setChoice({ service })} />
+			<WorkExperience />
+			<ContactForm appName={appName} typedName={typedName} choice={choice} />
 		</>
 	);
 }

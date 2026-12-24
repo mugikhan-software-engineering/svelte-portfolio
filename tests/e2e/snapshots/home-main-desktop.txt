@@ -1,79 +1,119 @@
 - main:
-  - text: 📱 Mobile 🎨 Frontend ⚙️ Backend 🛒 Ecommerce 🔌 API ☁️ Cloud 🤖 AI Fullstack Developer
-  - heading "Hi, I'm Mugi" [level=1]
-  - paragraph: I craft mobile, web, and backend experiences that solve real problems.
-  - link "Let's Work Together":
+  - heading "You bring the idea. I build the tech." [level=1]
+  - paragraph: I'm Mugi Khan, a software engineer in Cape Town. I build apps, websites and online shops, from the first screen to the servers behind it.
+  - link "Tell me your idea":
     - /url: "#contact"
-    - text: Let's Work Together
-    - img
-  - link "View Services":
+  - heading "How your app comes together" [level=2]
+  - paragraph: Five parts, one person. Websites and online shops go together the same way.
+  - link "Skip this part":
     - /url: "#services"
-  - link "Scroll to about section":
-    - /url: "#about"
-    - text: Scroll
-  - text: INTRODUCTION
-  - heading "Overview" [level=2]
-  - heading "About Me" [level=2]
-  - paragraph: With over 5 years of experience as a fullstack developer, I've had the privilege of working across diverse environments—from agile startups to established corporate clients. My journey has taken me through teams ranging from tight-knit groups of 3 to larger organizations with 30+ members, each experience enriching my understanding of collaborative development.
-  - paragraph: I'm passionate about staying at the forefront of technology, continuously exploring modern frameworks like Flutter, and Svelte.
-  - paragraph: Whether you're looking to build a mobile app, launch an e-commerce platform, or scale your backend infrastructure, I bring a holistic approach that considers both technical excellence and business objectives. Let's collaborate to bring your vision to life.
-  - heading "Location" [level=3]
-  - paragraph: Cape Town, South Africa
-  - heading "Education" [level=3]
-  - paragraph: BEngSc - Digital Arts
-  - paragraph: University of the Witwatersrand
-  - heading "Get In Touch" [level=3]
+  - list:
+    - listitem:
+      - heading "1 The plan" [level=3]
+      - paragraph: You tell me what you need. I turn it into a clear plan, and you know what gets built before I start.
+      - paragraph: It is much easier to move a box on a plan than in a finished app.
+    - listitem:
+      - heading "2 The screens" [level=3]
+      - paragraph: What your customers see and tap. It should make sense the first time they open it.
+      - paragraph: Clear words, big buttons, and one obvious next step on every screen.
+    - listitem:
+      - heading "3 The data" [level=3]
+      - paragraph: Everything stays up to date, on every phone and every screen.
+      - paragraph: Orders, stock and customer details live in one place, so you always see the same numbers.
+    - listitem:
+      - heading "4 The payments" [level=3]
+      - paragraph: Customers can order and pay, and you can see what came in.
+      - paragraph: The fewer taps it takes to pay, the better.
+    - listitem:
+      - heading "5 The launch" [level=3]
+      - paragraph: Your app goes live with your name on it.
+      - text: What will you call it?
+      - textbox "What will you call it?":
+        - /placeholder: Your app
+      - paragraph: After that, I can look after it and add new parts as you grow.
+  - heading "What should I build for you?" [level=2]
+  - article:
+    - heading "Website" [level=3]
+    - paragraph: Looks right on every screen
+    - link "Build my website":
+      - /url: "#contact"
+  - article:
+    - heading "Mobile app" [level=3]
+    - paragraph: iPhone and Android
+    - link "Build my app":
+      - /url: "#contact"
+  - article:
+    - heading "Online shop" [level=3]
+    - paragraph: Sell and take payments
+    - link "Build my shop":
+      - /url: "#contact"
+  - paragraph:
+    - strong: I also do
+    - text: backend systems, APIs, cloud hosting, AI features, and looking after it all once it's live.
+  - heading "Experience" [level=2]
+  - paragraph: Over 8 years across mobile, web, backend and cloud, in teams from 3 people to more than 30.
+  - paragraph:
+    - strong: "Degree:"
+    - text: BEngSc in Digital Arts, University of the Witwatersrand
+  - list:
+    - listitem:
+      - paragraph:
+        - time: January 2025
+        - text: to today
+      - heading "Bash (TFG)" [level=3]
+      - paragraph: Senior Software Engineer
+      - paragraph: Building the till, kiosk and store-associate apps in Flutter, with the NestJS backend-for-frontend layer and the Go services behind them. Led in-store payments, a complete rewrite of the sale journey, and the Flutter framework upgrade. Helped define the testing standards, set up CI/CD pipelines, and mentor junior engineers.
+      - paragraph: Flutter, Dart, NestJS, TypeScript, Go, Patrol, Claude Code, Cursor
+    - listitem:
+      - paragraph:
+        - time: March 2024
+        - text: to
+        - time: December 2024
+      - heading "JourneyApps (PowerSync)" [level=3]
+      - paragraph: Product Engineer
+      - paragraph: Maintained and improved the client SDKs of a sync engine that connects backend databases to SQLite. Worked across the Flutter, React Native, Web and Kotlin Multiplatform SDKs, and optimized the PowerSync Flutter plugin. Wrote technical proposals and blog posts about local storage.
+      - paragraph: Flutter, React Native, Kotlin Multiplatform, JavaScript, SQLite
+    - listitem:
+      - paragraph:
+        - time: January 2021
+        - text: to
+        - time: February 2024
+      - heading "Entelect, for Old Mutual and Standard Bank" [level=3]
+      - paragraph: Intermediate and Senior Software Engineer
+      - paragraph: For Old Mutual, developed the SMEgo platform in Flutter and Java, refactored legacy code, and introduced unit testing and development standards. For Standard Bank, built features for the business banking app on iOS and Android with Backbase. Mentored developers on both projects, and completed the AWS Certified Cloud Practitioner certification.
+      - paragraph: Flutter, Java, Swift, Kotlin, Backbase, Jira, Confluence
+    - listitem:
+      - paragraph:
+        - time: October 2018
+        - text: to
+        - time: December 2020
+      - heading "Dynex.IT" [level=3]
+      - paragraph: Software Engineer
+      - paragraph: Developed and deployed the company website, and helped build mobile apps in Ionic and Flutter. Connected the apps to REST APIs and to Google services such as Maps. Automated releases from GitHub to the Google Play Store.
+      - paragraph: Flutter, Ionic, JavaScript, REST APIs, Google Maps
+  - heading "Tell me what you want to build" [level=2]
+  - paragraph: A few lines are enough. Your message comes straight to me.
   - link "mugikhan@gmail.com":
-    - /url: mailto:mugikhan@gmail.com
-  - paragraph: Available for new projects
-  - heading "Interests" [level=3]
-  - text: 💻 Development ✈️ Travel ⚽ Soccer 🏏 Cricket 💪 Fitness WHAT I DO
-  - heading "Services" [level=2]
-  - heading "Mobile Development" [level=3]
-  - paragraph: Native and cross-platform mobile applications for iOS and Android
-  - text: Flutter iOS Android React Native
-  - heading "Web Development" [level=3]
-  - paragraph: Modern, responsive web applications with cutting-edge frameworks
-  - text: Svelte HTML CSS JavaScript TypeScript
-  - heading "Additional Services" [level=4]
-  - text: Backend Ecommerce API Development Cloud Services AI Integration Maintenance WHAT I'VE DONE SO FAR
-  - heading "Work Experience" [level=2]
-  - text: JourneyApps Product Engineer Building cross-platform sync SDKs for Flutter, React Native, Web, and Kotlin Multiplatform. Optimized PowerSync Flutter plugin performance and authored technical proposals and blog posts on local storage solutions. Flutter SQLite React Native Typescript Javascript Wasm
-  - time: MARCH 2024
-  - text: →
-  - time: PRESENT
-  - text: Entelect Old Mutual Intermediate Software Engineer Developed SMEgo platform using Flutter and Dart. Refactored legacy codebase to improve maintainability and performance, working with Java backends and AWS infrastructure. Flutter Dart Java Postgres AWS Jira Confluence
-  - time: JUN 2023
-  - text: →
-  - time: FEB 2024
-  - time: AUG 2021
-  - text: →
-  - time: JAN 2023
-  - text: Entelect Standard Bank Software Engineer Built business banking mobile applications for iOS and Android using Backbase framework. Developed native features in Swift and Kotlin, delivering cross-platform solutions for enterprise banking clients. Android iOS Swift Kotlin Backbase Jira Confluence Dynex.IT Software Engineer Developed Flutter mobile applications with backend integration. Designed REST APIs and implemented CI/CD pipelines. Built interactive 3D visualizations using Three.js for web platforms. Flutter Dart Javascript Three.js Postgres AWS
-  - time: OCT 2018
-  - text: →
-  - time: DEC 2020
-  - text: GET IN TOUCH
-  - heading "Contact" [level=2]
-  - text: Name
-  - textbox "Name" [required]:
-    - /placeholder: Your name
-  - text: Email
-  - textbox "Email" [required]:
-    - /placeholder: Your email
-  - text: What are you interested in?
-  - combobox "What are you interested in?" [required]:
-    - option "Crossplatform mobile application" [selected]
-    - option "Responsive website"
-    - option "Ecommerce website"
-    - option "Other"
-  - text: Message
-  - textbox "Message" [required]:
-    - /placeholder: Let me know a little about your idea or project...
-  - button "Send Message"
-  - link "Email":
     - /url: mailto:mugikhan@gmail.com
   - link "LinkedIn":
     - /url: https://www.linkedin.com/in/mughees-khan-9261aa15b/
   - link "GitHub":
     - /url: https://github.com/mugikhan
+  - group "What do you need?":
+    - text: What do you need?
+    - radio "A website"
+    - text: A website
+    - radio "An online shop"
+    - text: An online shop
+    - radio "A mobile app"
+    - text: A mobile app
+    - radio "Not sure yet" [checked]
+    - text: Not sure yet
+  - text: What do you have in mind?
+  - textbox "What do you have in mind?" [required]:
+    - /placeholder: I run a bakery and want customers to order online.
+  - text: Your name
+  - textbox "Your name" [required]
+  - text: Your email
+  - textbox "Your email" [required]
+  - button "Send message"

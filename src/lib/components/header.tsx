@@ -1,82 +1,59 @@
 import { Link } from '@tanstack/react-router';
-import { useState } from 'react';
-import logo from '#lib/assets/white-logo-background.webp';
-import { scrollToTarget } from '#lib/utils/scroll.ts';
+import { useEffect, useState } from 'react';
 import { MenuIcon, XIcon } from 'lucide-react';
 
 const navLinks = [
-	{ href: '#about', label: 'About' },
-	{ href: '#services', label: 'Services' },
-	{ href: '#experience', label: 'Experience' },
-	{ href: '#contact', label: 'Contact' }
+	{ href: '/#how-it-works', label: 'How it works' },
+	{ href: '/#services', label: 'What I build' },
+	{ href: '/#experience', label: 'Experience' },
+	{ href: '/#contact', label: 'Get in touch' }
 ];
 
 export function Header() {
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 	const closeMobileMenu = () => setMobileMenuOpen(false);
 
-	return (
-		<header className="header-container sticky top-0 z-50">
-			<nav className="header-nav">
-				<Link to="/" className="logo-link">
-					<img
-						alt="Mugi Khan - Fullstack Developer"
-						className="logo-img"
-						src={logo}
-						loading="eager"
-					/>
-				</Link>
+	useEffect(() => {
+		if (!mobileMenuOpen) return;
+		const closeOnEscape = (event: KeyboardEvent) =>
+			event.key === 'Escape' && setMobileMenuOpen(false);
+		window.addEventListener('keydown', closeOnEscape);
+		return () => window.removeEventListener('keydown', closeOnEscape);
+	}, [mobileMenuOpen]);
 
-				<div className="desktop-nav">
+	return (
+		<header className="site-header">
+			<Link to="/" className="site-name">
+				Mugi Khan
+			</Link>
+
+			<nav className="desktop-nav" aria-label="Main">
+				{navLinks.map((link) => (
+					<a key={link.href} href={link.href}>
+						{link.label}
+					</a>
+				))}
+			</nav>
+
+			<button
+				type="button"
+				className="mobile-menu-btn"
+				onClick={() => setMobileMenuOpen((open) => !open)}
+				aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+				aria-expanded={mobileMenuOpen}
+			>
+				{mobileMenuOpen ? <XIcon size={30} /> : <MenuIcon size={30} />}
+			</button>
+
+			{mobileMenuOpen && (
+				<nav className="mobile-nav" aria-label="Main">
 					{navLinks.map((link) => (
-						<a
-							key={link.href}
-							href={link.href}
-							onClick={scrollToTarget}
-							className="nav-link hover:cursor-pointer"
-						>
+						<a key={link.href} href={link.href} onClick={closeMobileMenu}>
 							{link.label}
 						</a>
 					))}
-				</div>
-
-				<button
-					className="mobile-menu-btn"
-					onClick={() => setMobileMenuOpen((open) => !open)}
-					aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-					aria-expanded={mobileMenuOpen}
-				>
-					{mobileMenuOpen ? <XIcon size={28} /> : <MenuIcon size={28} />}
-				</button>
-			</nav>
-
-			{mobileMenuOpen && (
-				<button
-					className="mobile-overlay"
-					onClick={closeMobileMenu}
-					aria-label="Close menu"
-				></button>
+				</nav>
 			)}
-
-			<div className={mobileMenuOpen ? 'mobile-nav mobile-nav-open' : 'mobile-nav'}>
-				<div className="mobile-nav-content">
-					{navLinks.map((link, i) => (
-						<a
-							key={link.href}
-							href={link.href}
-							className="mobile-nav-link"
-							onClick={(event) => {
-								scrollToTarget(event);
-								closeMobileMenu();
-							}}
-							style={{ animationDelay: `${i * 50}ms` }}
-						>
-							<span className="mobile-nav-number">0{i + 1}</span>{' '}
-							<span className="mobile-nav-label">{link.label}</span>
-						</a>
-					))}
-				</div>
-			</div>
 		</header>
 	);
 }

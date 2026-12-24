@@ -1,53 +1,51 @@
+interface Month {
+	iso: string;
+	label: string;
+}
+
 export interface Experience {
-	companyName: string;
-	subtitle?: string;
+	company: string;
 	position: string;
 	description: string;
-	dateFrom: string;
-	dateTo: string;
+	from: Month;
+	to?: Month;
 	tech: string[];
 }
 
-const dynexIt: Experience = {
-	companyName: 'Dynex.IT',
-	position: 'Software Engineer',
-	description:
-		'Developed Flutter mobile applications with backend integration. Designed REST APIs and implemented CI/CD pipelines. Built interactive 3D visualizations using Three.js for web platforms.',
-	dateFrom: 'OCT 2018',
-	dateTo: 'DEC 2020',
-	tech: ['Flutter', 'Dart', 'Javascript', 'Three.js', 'Postgres', 'AWS']
-};
-
-const entelectStdBank: Experience = {
-	companyName: 'Entelect',
-	subtitle: 'Standard Bank',
-	position: 'Software Engineer',
-	description:
-		'Built business banking mobile applications for iOS and Android using Backbase framework. Developed native features in Swift and Kotlin, delivering cross-platform solutions for enterprise banking clients.',
-	dateFrom: 'AUG 2021',
-	dateTo: 'JAN 2023',
-	tech: ['Android', 'iOS', 'Swift', 'Kotlin', 'Backbase', 'Jira', 'Confluence']
-};
-
-const entelectOM: Experience = {
-	companyName: 'Entelect',
-	subtitle: 'Old Mutual',
-	position: 'Intermediate Software Engineer',
-	description:
-		'Developed SMEgo platform using Flutter and Dart. Refactored legacy codebase to improve maintainability and performance, working with Java backends and AWS infrastructure.',
-	dateFrom: 'JUN 2023',
-	dateTo: 'FEB 2024',
-	tech: ['Flutter', 'Dart', 'Java', 'Postgres', 'AWS', 'Jira', 'Confluence']
-};
-
-const journeyApps: Experience = {
-	companyName: 'JourneyApps',
-	position: 'Product Engineer',
-	description:
-		'Building cross-platform sync SDKs for Flutter, React Native, Web, and Kotlin Multiplatform. Optimized PowerSync Flutter plugin performance and authored technical proposals and blog posts on local storage solutions.',
-	dateFrom: 'MARCH 2024',
-	dateTo: 'PRESENT',
-	tech: ['Flutter', 'SQLite', 'React Native', 'Typescript', 'Javascript', 'Wasm']
-};
-
-export { dynexIt, entelectStdBank, entelectOM, journeyApps };
+export const experiences: Experience[] = [
+	{
+		company: 'Bash (TFG)',
+		position: 'Senior Software Engineer',
+		description:
+			'Building the till, kiosk and store-associate apps in Flutter, with the NestJS backend-for-frontend layer and the Go services behind them. Led in-store payments, a complete rewrite of the sale journey, and the Flutter framework upgrade. Helped define the testing standards, set up CI/CD pipelines, and mentor junior engineers.',
+		from: { iso: '2025-01', label: 'January 2025' },
+		tech: ['Flutter', 'Dart', 'NestJS', 'TypeScript', 'Go', 'Patrol', 'Claude Code', 'Cursor']
+	},
+	{
+		company: 'JourneyApps (PowerSync)',
+		position: 'Product Engineer',
+		description:
+			'Maintained and improved the client SDKs of a sync engine that connects backend databases to SQLite. Worked across the Flutter, React Native, Web and Kotlin Multiplatform SDKs, and optimized the PowerSync Flutter plugin. Wrote technical proposals and blog posts about local storage.',
+		from: { iso: '2024-03', label: 'March 2024' },
+		to: { iso: '2024-12', label: 'December 2024' },
+		tech: ['Flutter', 'React Native', 'Kotlin Multiplatform', 'JavaScript', 'SQLite']
+	},
+	{
+		company: 'Entelect, for Old Mutual and Standard Bank',
+		position: 'Intermediate and Senior Software Engineer',
+		description:
+			'For Old Mutual, developed the SMEgo platform in Flutter and Java, refactored legacy code, and introduced unit testing and development standards. For Standard Bank, built features for the business banking app on iOS and Android with Backbase. Mentored developers on both projects, and completed the AWS Certified Cloud Practitioner certification.',
+		from: { iso: '2021-01', label: 'January 2021' },
+		to: { iso: '2024-02', label: 'February 2024' },
+		tech: ['Flutter', 'Java', 'Swift', 'Kotlin', 'Backbase', 'Jira', 'Confluence']
+	},
+	{
+		company: 'Dynex.IT',
+		position: 'Software Engineer',
+		description:
+			'Developed and deployed the company website, and helped build mobile apps in Ionic and Flutter. Connected the apps to REST APIs and to Google services such as Maps. Automated releases from GitHub to the Google Play Store.',
+		from: { iso: '2018-10', label: 'October 2018' },
+		to: { iso: '2020-12', label: 'December 2020' },
+		tech: ['Flutter', 'Ionic', 'JavaScript', 'REST APIs', 'Google Maps']
+	}
+];

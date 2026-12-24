@@ -26,7 +26,7 @@ export const contactSchema = z.strictObject({
 	message: z
 		.string()
 		.trim()
-		.min(20, 'Please enter message longer than 20 characters')
+		.min(10, 'Please tell me a little about your idea')
 		.max(1000, 'Please enter a message of 1000 characters or fewer')
 		.refine(
 			(message) => !controlCharactersExceptWhitespace.test(message),
