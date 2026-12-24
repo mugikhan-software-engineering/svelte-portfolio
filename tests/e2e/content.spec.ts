@@ -66,7 +66,7 @@ test('sitemap, robots, and favicons are served', async ({ request }) => {
 	expect(sitemap.headers()['cache-control']).toBe('max-age=3600, s-maxage=3600');
 	const locations = [...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
 	expect(locations).toEqual(['https://mugikhan.com', 'https://www.mugikhan.com']);
-	for (const file of ['robots.txt', 'favicons/favicon.ico', 'favicons/site.webmanifest']) {
+	for (const file of ['robots.txt', 'favicon.ico', 'favicons/site.webmanifest']) {
 		expect((await request.get(`/${file}`)).status(), file).toBe(200);
 	}
 });
