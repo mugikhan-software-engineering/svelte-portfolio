@@ -31,7 +31,7 @@ One person builds the whole product: mobile, web, backend, and cloud. A small bu
 - The site is one page, with a contact form that sends email. It has no CMS, accounts, or payments.
 - The contact form keeps its server-side validation and CAPTCHA.
 - Services listed today: mobile development, web development, backend, ecommerce, API development, cloud services, AI integration, and maintenance.
-- State experience as "over 7 years". This is the combined time in the four listed jobs.
+- State experience as "over 8 years". The first job started in October 2018.
 - The list of services and the design of the contact form can change. Visitors must always have a clear way to get in touch.
 - Undecided: prices, availability, and response times. Do not state them.
 
@@ -43,7 +43,7 @@ One person builds the whole product: mobile, web, backend, and cloud. A small bu
 
 ## Evidence on Hand
 
-- Job history in `src/lib/experience.ts`: JourneyApps, Entelect (for Old Mutual and Standard Bank), and Dynex.IT.
+- Job history in `src/lib/experience.ts`: Bash (TFG), JourneyApps, Entelect (for Old Mutual and Standard Bank), and Dynex.IT.
 - Degree: BEngSc in Digital Arts, University of the Witwatersrand.
 - Portrait photos in `src/lib/assets`: `profile.jpg`, `profile.png`, and `profile-2.webp`. Do not use them for now.
 

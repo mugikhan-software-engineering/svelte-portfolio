@@ -24,8 +24,8 @@ test('scrolling builds the shop, and scrolling back takes it apart', async ({ pa
 	await scrollToStep(page, 2);
 	await expect.poll(async () => isBuilt(await opacities(page, 2))).toBe(true);
 	expect(isApart(await opacities(page, 4))).toBe(true);
-	await scrollToStep(page, 5);
-	await expect.poll(async () => isBuilt(await opacities(page, 5))).toBe(true);
+	await scrollToStep(page, 6);
+	await expect.poll(async () => isBuilt(await opacities(page, 6))).toBe(true);
 	await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
 	await expect.poll(async () => isApart(await opacities(page, 2))).toBe(true);
 });
@@ -54,7 +54,7 @@ test('a business name appears on every sign and starts the message', async ({ pa
 test('any business name fits on the sign', async ({ page }) => {
 	await openHome(page);
 	await page.evaluate(() => document.fonts.ready);
-	const sign = page.locator('.story-shop [data-step="5"]');
+	const sign = page.locator('.story-shop [data-step="6"]');
 	for (const name of ['WWWWWWWWWWWWWWWWWWWWWWWW', 'MZANSI PLUMBING AND SONS', 'Bo']) {
 		await page.getByLabel('What is your business called?').fill(name);
 		await expect(sign.locator('text')).toHaveText(name);
@@ -79,7 +79,7 @@ test.describe('with reduced motion', () => {
 	test.use({ contextOptions: { reducedMotion: 'reduce' } });
 	test('the shop is already built', async ({ page }) => {
 		await openHome(page);
-		for (const step of [1, 2, 3, 4, 5]) expect(isBuilt(await opacities(page, step))).toBe(true);
+		for (const step of [1, 2, 3, 4, 5, 6]) expect(isBuilt(await opacities(page, step))).toBe(true);
 	});
 });
 

@@ -91,6 +91,6 @@ test('a visitor whose clock is in another year sees the same footer', async ({ p
 
 test('experience dates keep their spacing', async ({ page }) => {
 	await openHome(page);
-	await expect(page.locator('#experience')).toContainText('June 2023 to February 2024');
-	await expect(page.locator('#experience')).toContainText('March 2024 to today');
+	await expect(page.locator('#experience')).toContainText('January 2021 to February 2024');
+	await expect(page.locator('#experience')).toContainText('January 2025 to today');
 });

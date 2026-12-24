@@ -20,16 +20,16 @@
       - paragraph:
         - strong: "3"
         - text: You open
-  - heading "Seven years of work, in five steps" [level=2]
+  - heading "Eight years of work, in six steps" [level=2]
   - link "Skip the story":
     - /url: "#services"
   - list:
     - listitem:
       - heading "2018 The base" [level=3]
-      - paragraph: At Dynex.IT I built mobile apps, the systems behind them, and interactive 3D for the web.
+      - paragraph: At Dynex.IT I built the company website and mobile apps, and connected them to the systems behind them.
       - paragraph:
         - strong: "For you:"
-        - text: One person who understands your app and everything underneath it.
+        - text: Your website and your app can come from the same person.
     - listitem:
       - heading "2021 The walls" [level=3]
       - paragraph: At Entelect I built banking apps for Standard Bank's business customers, on iPhone and Android.
@@ -38,16 +38,22 @@
         - text: An app from someone who has built for a bank.
     - listitem:
       - heading "2023 The door and the counter" [level=3]
-      - paragraph: For Old Mutual I worked on the SMEgo platform. I reworked older code so it ran better and was easier to change.
+      - paragraph: For Old Mutual I worked on the SMEgo platform. I reworked older code to make it faster and easier to change.
       - paragraph:
         - strong: "For you:"
         - text: Already have a website or an app? I can pick it up and improve it.
     - listitem:
       - heading "2024 The roof" [level=3]
-      - paragraph: At JourneyApps, where I work today, I build tools that keep data in sync across phones and the web. Other developers build their apps with them.
+      - paragraph: At JourneyApps I built tools that keep data in sync across phones and the web. Other developers build their apps with them.
       - paragraph:
         - strong: "For you:"
-        - text: The hard part, keeping every device up to date, is my day job.
+        - text: I know how to keep every phone and screen up to date.
+    - listitem:
+      - heading "2025 The shopfront" [level=3]
+      - paragraph: At Bash, where I work today, I build the apps that run the till, the kiosk and the shop floor. I led the work on in-store payments.
+      - paragraph:
+        - strong: "For you:"
+        - text: I know how a shop sells and takes payment, because I build that every day.
     - listitem:
       - heading "Now Your name on the sign" [level=3]
       - text: What is your business called?
@@ -69,37 +75,37 @@
     - strong: "Also in the box:"
     - text: backend systems, APIs, cloud hosting, AI features, and looking after it all once it's live.
   - heading "Experience" [level=2]
-  - paragraph: Over 7 years across mobile, web, backend and cloud, in teams from 3 people to more than 30. This part is for engineers and hiring managers.
+  - paragraph: Over 8 years across mobile, web, backend and cloud, in teams from 3 people to more than 30. This is the technical detail behind the story.
   - paragraph:
     - strong: "Degree:"
     - text: BEngSc in Digital Arts, University of the Witwatersrand
   - list:
     - listitem:
       - paragraph:
-        - time: March 2024
+        - time: January 2025
         - text: to today
-      - heading "JourneyApps" [level=3]
-      - paragraph: Product Engineer
-      - paragraph: Building cross-platform sync SDKs for Flutter, React Native, Web, and Kotlin Multiplatform. Optimized PowerSync Flutter plugin performance and authored technical proposals and blog posts on local storage solutions.
-      - paragraph: Flutter, SQLite, React Native, TypeScript, JavaScript, Wasm
+      - heading "Bash (TFG)" [level=3]
+      - paragraph: Senior Software Engineer
+      - paragraph: Building the till, kiosk and store-associate apps in Flutter, with the NestJS backend-for-frontend layer and the Go services behind them. Led in-store payments, a complete rewrite of the sale journey, and the Flutter framework upgrade. Helped define the testing standards, set up CI/CD pipelines, and mentor junior engineers.
+      - paragraph: Flutter, Dart, NestJS, TypeScript, Go, Patrol, Claude Code, Cursor
     - listitem:
       - paragraph:
-        - time: June 2023
+        - time: March 2024
+        - text: to
+        - time: December 2024
+      - heading "JourneyApps (PowerSync)" [level=3]
+      - paragraph: Product Engineer
+      - paragraph: Maintained and improved the client SDKs of a sync engine that connects backend databases to SQLite. Worked across the Flutter, React Native, Web and Kotlin Multiplatform SDKs, and optimized the PowerSync Flutter plugin. Wrote technical proposals and blog posts about local storage.
+      - paragraph: Flutter, React Native, Kotlin Multiplatform, JavaScript, SQLite
+    - listitem:
+      - paragraph:
+        - time: January 2021
         - text: to
         - time: February 2024
-      - heading "Entelect, for Old Mutual" [level=3]
-      - paragraph: Intermediate Software Engineer
-      - paragraph: Developed SMEgo platform using Flutter and Dart. Refactored legacy codebase to improve maintainability and performance, working with Java backends and AWS infrastructure.
-      - paragraph: Flutter, Dart, Java, Postgres, AWS, Jira, Confluence
-    - listitem:
-      - paragraph:
-        - time: August 2021
-        - text: to
-        - time: January 2023
-      - heading "Entelect, for Standard Bank" [level=3]
-      - paragraph: Software Engineer
-      - paragraph: Built business banking mobile applications for iOS and Android using Backbase framework. Developed native features in Swift and Kotlin, delivering cross-platform solutions for enterprise banking clients.
-      - paragraph: Android, iOS, Swift, Kotlin, Backbase, Jira, Confluence
+      - heading "Entelect, for Old Mutual and Standard Bank" [level=3]
+      - paragraph: Intermediate and Senior Software Engineer
+      - paragraph: For Old Mutual, developed the SMEgo platform in Flutter and Java, refactored legacy code, and introduced unit testing and development standards. For Standard Bank, built features for the business banking app on iOS and Android with Backbase. Mentored developers on both projects, and completed the AWS Certified Cloud Practitioner certification.
+      - paragraph: Flutter, Java, Swift, Kotlin, Backbase, Jira, Confluence
     - listitem:
       - paragraph:
         - time: October 2018
@@ -107,8 +113,8 @@
         - time: December 2020
       - heading "Dynex.IT" [level=3]
       - paragraph: Software Engineer
-      - paragraph: Developed Flutter mobile applications with backend integration. Designed REST APIs and implemented CI/CD pipelines. Built interactive 3D visualizations using Three.js for web platforms.
-      - paragraph: Flutter, Dart, JavaScript, Three.js, Postgres, AWS
+      - paragraph: Developed and deployed the company website, and helped build mobile apps in Ionic and Flutter. Connected the apps to REST APIs and to Google services such as Maps. Automated releases from GitHub to the Google Play Store.
+      - paragraph: Flutter, Ionic, JavaScript, REST APIs, Google Maps
   - heading "Tell me what you want to build" [level=2]
   - paragraph: A few lines are enough. Your message comes straight to me.
   - link "Email":

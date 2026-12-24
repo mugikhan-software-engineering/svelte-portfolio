@@ -56,13 +56,13 @@ const layers: Brick[][] = [
 			...at(1, z === 1 ? [box(8, 6, z, 1, 1, wood)] : []),
 			...at(1, z === 2 || z === 3 ? [box(8, 6, z, 1, 1, green)] : []),
 			...at(
-				4,
+				5,
 				z === 4 ? [0, 1, 2, 3, 4, 5, 6].map((i) => box(1 + i, 6, z, 1, 1, i % 2 ? white : red)) : []
 			)
 		];
 	}),
 	at(4, [box(1, 1, 5, 7, 5, red)]),
-	at(5, [{ ...box(1, 5, 6, 7, 1, white), h: 1.5, studs: false, isSign: true }])
+	at(6, [{ ...box(1, 5, 6, 7, 1, white), h: 1.5, studs: false, isSign: true }])
 ];
 
 export const shop = layers.flat();

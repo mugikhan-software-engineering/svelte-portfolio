@@ -7,8 +7,8 @@ const steps = [
 		year: '2018',
 		part: 'The base',
 		story:
-			'At Dynex.IT I built mobile apps, the systems behind them, and interactive 3D for the web.',
-		forYou: 'One person who understands your app and everything underneath it.'
+			'At Dynex.IT I built the company website and mobile apps, and connected them to the systems behind them.',
+		forYou: 'Your website and your app can come from the same person.'
 	},
 	{
 		year: '2021',
@@ -21,15 +21,22 @@ const steps = [
 		year: '2023',
 		part: 'The door and the counter',
 		story:
-			'For Old Mutual I worked on the SMEgo platform. I reworked older code so it ran better and was easier to change.',
+			'For Old Mutual I worked on the SMEgo platform. I reworked older code to make it faster and easier to change.',
 		forYou: 'Already have a website or an app? I can pick it up and improve it.'
 	},
 	{
 		year: '2024',
 		part: 'The roof',
 		story:
-			'At JourneyApps, where I work today, I build tools that keep data in sync across phones and the web. Other developers build their apps with them.',
-		forYou: 'The hard part, keeping every device up to date, is my day job.'
+			'At JourneyApps I built tools that keep data in sync across phones and the web. Other developers build their apps with them.',
+		forYou: 'I know how to keep every phone and screen up to date.'
+	},
+	{
+		year: '2025',
+		part: 'The shopfront',
+		story:
+			'At Bash, where I work today, I build the apps that run the till, the kiosk and the shop floor. I led the work on in-store payments.',
+		forYou: 'I know how a shop sells and takes payment, because I build that every day.'
 	}
 ];
 
@@ -60,7 +67,7 @@ export function Story({ sign, businessName, onBusinessNameChange }: Props) {
 
 	return (
 		<section id="story" ref={section} className="story">
-			<h2 className="story-title">Seven years of work, in five steps</h2>
+			<h2 className="story-title">Eight years of work, in six steps</h2>
 
 			<div className="story-stage">
 				<BrickModel bricks={shop} sign={sign} isAnimated className="story-shop" />
@@ -81,7 +88,7 @@ export function Story({ sign, businessName, onBusinessNameChange }: Props) {
 						</p>
 					</li>
 				))}
-				<li className="story-step" data-builds={5}>
+				<li className="story-step" data-builds={steps.length + 1}>
 					<h3>
 						<span className="story-year">Now</span> Your name on the sign
 					</h3>
