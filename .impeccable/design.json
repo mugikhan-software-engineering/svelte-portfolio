@@ -192,6 +192,11 @@
 				"name": "brick-drop",
 				"value": "power3.out",
 				"purpose": "Bricks land as the visitor scrolls (GSAP)."
+			},
+			{
+				"name": "brick-ripple",
+				"value": "canvas",
+				"purpose": "Waves cross the hero floor when a part lands, the app takes a payment, or the visitor taps."
 			}
 		],
 		"breakpoints": [
@@ -263,7 +268,8 @@
 		"dos": [
 			"Do build new illustrations with `createDrawing` and `BrickModel`.",
 			"Do show every model whole.",
-			"Do keep the finished phone visible with reduced motion and without JavaScript."
+			"Do keep the finished phone visible with reduced motion and without JavaScript.",
+			"Do keep the hero's brick floor clear of the text, and keep its pause button."
 		],
 		"donts": [
 			"Don't use the LEGO name, logo, or figures.",

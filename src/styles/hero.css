@@ -1,5 +1,8 @@
 .hero {
 	position: relative;
+	overflow: hidden;
+	-webkit-user-select: none;
+	user-select: none;
 	padding: 1.5rem var(--gutter) 2.5rem;
 }
 
@@ -14,6 +17,38 @@
 	display: block;
 }
 
+.hero-floor {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.hero-offer {
+	position: relative;
+	z-index: 1;
+}
+
+.hero-pause {
+	position: absolute;
+	right: var(--gutter);
+	bottom: 1.25rem;
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border: 3px solid var(--ink);
+	border-radius: 50%;
+	background: #fff;
+	transition: background-color 0.2s;
+}
+
+.hero-pause:hover {
+	background: var(--yellow);
+}
+
 .hero-offer p {
 	max-width: 27rem;
 	margin-block: 1.4rem 1.8rem;
@@ -23,8 +58,9 @@
 }
 
 .hero-phone {
+	position: relative;
 	width: 100%;
-	margin-top: 2rem;
+	margin-top: 4rem;
 }
 
 @media (min-width: 900px) {
@@ -33,8 +69,6 @@
 	}
 
 	.hero-offer {
-		position: relative;
-		z-index: 1;
 		width: 32vw;
 	}
 

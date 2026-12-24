@@ -165,6 +165,7 @@ A toy box that stands on a dark shelf. Its button selects the matching option in
 - **Do** build new illustrations with `createDrawing` and `BrickModel`.
 - **Do** show every model whole.
 - **Do** keep the finished phone visible with reduced motion and without JavaScript.
+- **Do** keep the hero's brick floor clear of the text, and keep its pause button.
 
 ### Don't:
 

@@ -10,7 +10,7 @@ related_targets: []
 - **Mode:** persuade. **Audience:** small local businesses first, hiring managers second.
 - **Job:** understand the offer, see how a project comes together, and send an enquiry.
 - **Proof:** the four jobs in `src/lib/experience.ts`. No client projects or quotes exist, so the page shows none. Employers appear only in the experience section.
-- **Constraints:** no portrait photo for now. No LEGO name, logo, or figures. The build section never blocks scrolling, and a skip link stays in view. Reduced motion shows the finished phone. Every model shows whole.
+- **Constraints:** no portrait photo for now. No LEGO name, logo, or figures. The build section never blocks scrolling, and a skip link stays in view. Reduced motion shows the finished phone and a still hero floor. The hero animation has a pause button. Every model shows whole.
 - **Untouched:** name, contact details, the dedication, server validation, and CAPTCHA.
 
 ## Direction contract

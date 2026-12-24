@@ -3,6 +3,7 @@
   - paragraph: I'm Mugi Khan, a software engineer in Cape Town. I build apps, websites and online shops, from the first screen to the servers behind it.
   - link "Tell me your idea":
     - /url: "#contact"
+  - button "Pause animation"
   - heading "How your app comes together" [level=2]
   - paragraph: Five parts, one person. Websites and online shops go together the same way.
   - link "Skip this part":

@@ -17,7 +17,12 @@ export const colors = {
 type Point = readonly [number, number];
 type Point3 = readonly [number, number, number];
 
-export interface PathShape {
+interface Labelled {
+	/** Names a shape that an animation shows or hides. */
+	label?: 'pay' | 'paid';
+}
+
+export interface PathShape extends Labelled {
 	d: string;
 	fill: string;
 	stroke?: string;
@@ -25,7 +30,7 @@ export interface PathShape {
 	strokeDasharray?: string;
 }
 
-export interface TextShape {
+export interface TextShape extends Labelled {
 	text: string;
 	transform: string;
 	size: number;
@@ -40,6 +45,12 @@ export type Shape = PathShape | TextShape;
 export interface Part {
 	step: number;
 	shapes: Shape[];
+	/** Names a part that an animation moves. */
+	name?: string;
+	/** Moves the part down the page, in drawing units. */
+	offset?: number;
+	/** Hides whatever sinks below the surface that the part stands on. */
+	clip?: string;
 }
 
 export interface Model {
@@ -54,12 +65,14 @@ interface Surface {
 	studHeight: number;
 }
 
+/** One stud on the page: half its width, half its depth, and its height. */
+export const unit = { x: 30, y: 17.32, z: 36 };
 const unitLength = 34.64;
 const studRadius = 0.29;
 
 const isometric = (x: number, y: number, z: number): Point => [
-	(x - y) * 30,
-	(x + y) * 17.32 - z * 36
+	(x - y) * unit.x,
+	(x + y) * unit.y - z * unit.z
 ];
 
 export const floor = (x = 0, y = 0, z = 0): Surface => ({
@@ -118,7 +131,7 @@ export function roundedBox(
 
 const round = (value: number) => Math.round(value * 10) / 10;
 
-function toPath(points: Point[]) {
+function toPath(points: Point[], isOpen = points.length < 3) {
 	let [x, y] = points[0].map(round);
 	let d = `M${x} ${y}`;
 	for (const point of points.slice(1)) {
@@ -126,7 +139,7 @@ function toPath(points: Point[]) {
 		d += `l${round(nextX - x)} ${round(nextY - y)}`;
 		[x, y] = [nextX, nextY];
 	}
-	return points.length > 2 ? `${d}z` : d;
+	return isOpen ? d : `${d}z`;
 }
 
 function getOutline(points: Point[]) {
@@ -172,6 +185,13 @@ export function createDrawing() {
 		parts.push({ step, shapes: shapes.flat() });
 	};
 
+	const addMoving = (
+		part: Omit<Part, 'shapes'> & { name: string },
+		...shapes: (Shape | Shape[])[]
+	) => {
+		parts.push({ ...part, shapes: shapes.flat() });
+	};
+
 	const drawOn = ({ project, isVisible, studHeight }: Surface) => {
 		const place = (u: number, v: number, n: number) => {
 			const [x, y] = project(u, v, n);
@@ -183,8 +203,15 @@ export function createDrawing() {
 		};
 		const raise = (outline: Point[], n: number) => outline.map(([u, v]) => place(u, v, n));
 
-		const face = (points: Point3[], fill: string, style?: Partial<PathShape>): PathShape => ({
-			d: toPath(points.map((point) => place(...point))),
+		const face = (
+			points: Point3[],
+			fill: string,
+			{ isOpen, ...style }: Partial<PathShape> & { isOpen?: boolean } = {}
+		): PathShape => ({
+			d: toPath(
+				points.map((point) => place(...point)),
+				isOpen
+			),
 			fill,
 			...style
 		});
@@ -257,7 +284,13 @@ export function createDrawing() {
 			return { text: value, transform, size, fill, anchor, fit: fit && fit * unitLength };
 		};
 
-		return { block, face, print, studs, text, tile };
+		/** Outlines the space above a shape, from the surface upwards. */
+		const spaceAbove = (outline: Point[], from: number) => {
+			const raiseTo = (n: number) => outline.map(([u, v]) => project(u, v, n));
+			return toPath(getOutline([...raiseTo(from), ...raiseTo(from + 6)]));
+		};
+
+		return { block, face, print, spaceAbove, studs, text, tile };
 	};
 
 	const finish = (): Model => {
@@ -267,5 +300,5 @@ export function createDrawing() {
 		return { viewBox: box.map(round).join(' '), parts };
 	};
 
-	return { add, drawOn, finish };
+	return { add, addMoving, drawOn, finish };
 }
