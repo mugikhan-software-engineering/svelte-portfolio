@@ -38,7 +38,7 @@ One person builds the whole product: mobile, web, backend, and cloud. A small bu
 ## Brand Commitments
 
 - The name on the site is "Mugi Khan".
-- The current logo stays: `src/lib/assets/white-logo-background.webp`.
+- The site has no logo. The header shows the name in the site typeface, and the icons show a brick.
 - The dedication to Ayesha stays. It opens from Mugi's name in the footer.
 
 ## Evidence on Hand

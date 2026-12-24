@@ -1,6 +1,5 @@
 import { Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import logo from '#lib/assets/white-logo-background.webp';
 import { MenuIcon, XIcon } from 'lucide-react';
 
 const navLinks = [
@@ -24,8 +23,8 @@ export function Header() {
 
 	return (
 		<header className="site-header">
-			<Link to="/" className="logo-link">
-				<img alt="Mugi Khan, Software Engineer" src={logo} width={3129} height={963} />
+			<Link to="/" className="site-name">
+				Mugi Khan
 			</Link>
 
 			<nav className="desktop-nav" aria-label="Main">

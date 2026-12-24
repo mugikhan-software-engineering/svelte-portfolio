@@ -1,7 +1,10 @@
-import { shop } from '#lib/bricks.ts';
+import { colors, shop } from '#lib/bricks.ts';
 import { BrickModel } from '#lib/components/brick_model.tsx';
 
-const mugi = [{ x: 0, y: 0, z: 0, w: 2, d: 2, color: '#ffd400' }];
+const parts = [
+	{ name: 'Your idea', bricks: [{ x: 0, y: 0, z: 0, w: 1, d: 1, color: colors.yellow }] },
+	{ name: 'Mugi Khan', bricks: [{ x: 0, y: 0, z: 0, w: 4, d: 2, color: colors.red }] }
+];
 const base = shop.filter(({ step }) => step === 1);
 const walls = shop.filter(({ step = 0 }) => step <= 2);
 
@@ -21,15 +24,17 @@ export function Hero({ sign }: { sign: string }) {
 			</div>
 
 			<div className="parts-box">
-				<div className="parts-brick">
-					<BrickModel bricks={mugi} />
-					<svg viewBox="0 0 34 26" className="parts-mark" aria-hidden="true">
-						<path d="M10 5 2 13l8 8M24 5l8 8-8 8M20 2l-6 22" />
-					</svg>
-				</div>
-				<p>
-					Parts you need <strong>1×</strong> Mugi Khan
-				</p>
+				<h2>Parts you need</h2>
+				<ul>
+					{parts.map(({ name, bricks }) => (
+						<li key={name}>
+							<BrickModel bricks={bricks} />
+							<p>
+								<strong>1×</strong> {name}
+							</p>
+						</li>
+					))}
+				</ul>
 			</div>
 
 			<ol className="hero-steps">

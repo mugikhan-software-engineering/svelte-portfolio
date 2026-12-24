@@ -3,10 +3,16 @@
   - paragraph: I'm Mugi Khan, a software engineer in Cape Town. I build apps, websites and online shops, and I do every step myself.
   - link "Start with your idea":
     - /url: "#contact"
-  - paragraph:
-    - text: Parts you need
-    - strong: 1×
-    - text: Mugi Khan
+  - heading "Parts you need" [level=2]
+  - list:
+    - listitem:
+      - paragraph:
+        - strong: 1×
+        - text: Your idea
+    - listitem:
+      - paragraph:
+        - strong: 1×
+        - text: Mugi Khan
   - list:
     - listitem:
       - paragraph:
