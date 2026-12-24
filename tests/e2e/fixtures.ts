@@ -46,4 +46,16 @@ export async function openHome(page: Page) {
 	await expect(page.locator('input[name="cf-turnstile-response"]')).toBeAttached();
 }
 
+/** Waits for the hero floor, which loads after the first render. */
+export async function floorIsDrawn(page: Page) {
+	await expect
+		.poll(() =>
+			page.locator('.hero-floor').evaluate((canvas: HTMLCanvasElement) => {
+				const { width, height } = canvas;
+				return canvas.getContext('2d')!.getImageData(width / 2, height - 4, 1, 1).data[3];
+			})
+		)
+		.toBe(255);
+}
+
 export { expect };

@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, openHome, test } from './fixtures';
+import { expect, floorIsDrawn, openHome, test } from './fixtures';
 
 // Reduced motion shows the finished phone, so the capture does not depend on scroll timing.
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -9,6 +9,7 @@ const footerText = (page: Page) => page.locator('.site-footer > div');
 test('home page looks the same', async ({ page }) => {
 	await openHome(page);
 	await page.evaluate(() => document.fonts.ready);
+	await floorIsDrawn(page);
 	await expect(page).toHaveScreenshot('home.png', { fullPage: true, mask: [footerText(page)] });
 });
 
