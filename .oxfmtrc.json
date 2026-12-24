@@ -5,10 +5,10 @@
 	"trailingComma": "none",
 	"printWidth": 100,
 	"sortPackageJson": false,
-	"svelte": {},
 	"ignorePatterns": [
 		"package-lock.json",
 		"src/lib/assets/ProgrammingComputer.json",
-		"tests/e2e/snapshots"
+		"tests/e2e/snapshots",
+		"src/routeTree.gen.ts"
 	]
 }

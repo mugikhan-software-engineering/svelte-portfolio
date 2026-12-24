@@ -7,15 +7,14 @@
 	},
 	"scripts": {
 		"build": "node scripts/build.ts",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+		"check": "tsc --noEmit",
 		"check:infra": "tsc -p tsconfig.infra.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"check:watch": "tsc --noEmit --watch",
 		"dev": "vite dev",
 		"format": "oxfmt",
 		"postinstall": "patch-package --error-on-fail",
 		"lint": "oxfmt --check && oxlint",
 		"preview": "vite preview",
-		"sso": "aws sso login --sso-session=mugi",
 		"test:e2e": "playwright test"
 	},
 	"devDependencies": {
@@ -24,19 +23,13 @@
 		"@aws-sdk/client-ssm": "^3.1197.0",
 		"@playwright/test": "^1.66.1",
 		"@skeletonlabs/skeleton": "^5.0.7",
-		"@skeletonlabs/skeleton-svelte": "^5.0.7",
-		"@sveltejs/enhanced-img": "^1.0.2",
-		"@sveltejs/kit": "^3.7.0",
-		"@sveltejs/ts-content-mapper": "^0.2.2",
-		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@types/node": "^26.6.12",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.4.0",
 		"oxfmt": "^0.84.0",
 		"oxlint": "^1.99.0",
 		"patch-package": "^8.0.1",
-		"svelte": "^5.63.0",
-		"svelte-check": "^4.8.2",
-		"svelte-loading-spinners": "^0.3.6",
-		"svelte-turnstile": "^0.11.0",
 		"tailwindcss": "^4.1.18",
 		"typescript": "^7.1.2",
 		"vite": "^8.4.6"
@@ -46,16 +39,20 @@
 		"@alchemy.run/aws": "2.0.0-beta.88",
 		"@effect/platform-node": "~4.2.0",
 		"@fontsource/montserrat": "^5.3.1",
-		"@lucide/svelte": "^1.96.0",
+		"@marsidev/react-turnstile": "^1.7.0",
 		"@tailwindcss/vite": "^4.3.5",
+		"@tanstack/react-form": "^1.33.6",
+		"@tanstack/react-router": "^1.172.1",
+		"@tanstack/react-start": "^1.170.3",
 		"alchemy": "2.0.0-beta.88",
 		"effect": "~4.2.0",
-		"highlight.js": "^11.13.0",
-		"svelte-french-toast": "^2.0.0-alpha.0",
-		"svelte-inview": "^4.0.5"
+		"lucide-react": "^1.96.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"react-hot-toast": "^2.6.1",
+		"zod": "^4.6.7"
 	},
 	"imports": {
-		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*"
 	}
 }

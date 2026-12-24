@@ -10,7 +10,7 @@ async function fillForm(page: Page, email: string) {
 	await page.getByLabel('Message').fill(message);
 }
 
-// A failed form action returns its real status, which the browser logs.
+// The contact endpoint returns its real status, which the browser logs.
 const failedRequest = (status: number) =>
 	expect.stringContaining(`the server responded with a status of ${status}`);
 
@@ -29,6 +29,26 @@ test('sends the message and resets the form', async ({ page, request }, { projec
 	const emails: { email: string }[] = await (await request.get('/__e2e/emails')).json();
 	expect(emails.filter((sent) => sent.email === email)).toEqual([
 		{ name: 'Test Person', email, service: 'Ecommerce website', message }
+	]);
+});
+
+test('escapes HTML before it reaches the email', async ({ page, request }, { project }) => {
+	const email = `html-${project.name}-${Date.now()}@example.com`;
+	await openHome(page);
+	await fillForm(page, email);
+	await page.getByLabel('Name').fill('<b>Test</b>');
+	await page.getByLabel('Message').fill('<a href="https://evil.example">Tom & Jerry\'s</a>');
+	await submit(page);
+	await expect(page.getByText('Your email has been sent!')).toBeVisible();
+
+	const emails: { email: string }[] = await (await request.get('/__e2e/emails')).json();
+	expect(emails.filter((sent) => sent.email === email)).toEqual([
+		{
+			name: '&lt;b&gt;Test&lt;/b&gt;',
+			email,
+			service: 'Ecommerce website',
+			message: '&lt;a href=&quot;https://evil.example&quot;&gt;Tom &amp; Jerry&#39;s&lt;/a&gt;'
+		}
 	]);
 });
 
@@ -77,12 +97,4 @@ test('shows an error under each invalid field', async ({ page }) => {
 	await page.getByLabel('Name').focus();
 	await expect(emailError).toBeHidden();
 	await expect(messageError).toBeHidden();
-});
-
-test('the server rejects missing fields', async ({ request, baseURL }) => {
-	const response = await request.post('/?/sendEmail', {
-		headers: { origin: baseURL!, accept: 'application/json' },
-		form: { name: 'Test Person', 'cf-turnstile-response': 'e2e-pass' }
-	});
-	expect(await response.json()).toMatchObject({ type: 'failure', status: 422 });
 });
