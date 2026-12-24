@@ -1,0 +1,308 @@
+{
+	"schemaVersion": 2,
+	"generatedAt": "2026-12-24T17:21:44.076780+00:00",
+	"title": "Design System: Mugi Khan",
+	"extensions": {
+		"colorMeta": {
+			"sky": {
+				"role": "sky",
+				"displayName": "Sky",
+				"canonical": "#62c6ff",
+				"tonalRamp": [
+					"oklch(15% 0.052 235)",
+					"oklch(27% 0.091 235)",
+					"oklch(38% 0.117 235)",
+					"oklch(50% 0.13 235)",
+					"oklch(61% 0.13 235)",
+					"oklch(73% 0.104 235)",
+					"oklch(84% 0.065 235)",
+					"oklch(95% 0.026 235)"
+				]
+			},
+			"yellow": {
+				"role": "yellow",
+				"displayName": "Yellow",
+				"canonical": "#ffd400",
+				"tonalRamp": [
+					"oklch(15% 0.072 96)",
+					"oklch(27% 0.126 96)",
+					"oklch(38% 0.162 96)",
+					"oklch(50% 0.18 96)",
+					"oklch(61% 0.18 96)",
+					"oklch(73% 0.144 96)",
+					"oklch(84% 0.09 96)",
+					"oklch(95% 0.036 96)"
+				]
+			},
+			"green": {
+				"role": "green",
+				"displayName": "Green",
+				"canonical": "#2fbf6b",
+				"tonalRamp": [
+					"oklch(15% 0.068 153)",
+					"oklch(27% 0.119 153)",
+					"oklch(38% 0.153 153)",
+					"oklch(50% 0.17 153)",
+					"oklch(61% 0.17 153)",
+					"oklch(73% 0.136 153)",
+					"oklch(84% 0.085 153)",
+					"oklch(95% 0.034 153)"
+				]
+			},
+			"blue": {
+				"role": "blue",
+				"displayName": "Blue",
+				"canonical": "#1259d0",
+				"tonalRamp": [
+					"oklch(15% 0.076 260)",
+					"oklch(27% 0.133 260)",
+					"oklch(38% 0.171 260)",
+					"oklch(50% 0.19 260)",
+					"oklch(61% 0.19 260)",
+					"oklch(73% 0.152 260)",
+					"oklch(84% 0.095 260)",
+					"oklch(95% 0.038 260)"
+				]
+			},
+			"red": {
+				"role": "red",
+				"displayName": "Red",
+				"canonical": "#d3221a",
+				"tonalRamp": [
+					"oklch(15% 0.084 29)",
+					"oklch(27% 0.147 29)",
+					"oklch(38% 0.189 29)",
+					"oklch(50% 0.21 29)",
+					"oklch(61% 0.21 29)",
+					"oklch(73% 0.168 29)",
+					"oklch(84% 0.105 29)",
+					"oklch(95% 0.042 29)"
+				]
+			},
+			"red-dark": {
+				"role": "red-dark",
+				"displayName": "Dark red",
+				"canonical": "#ab1710",
+				"tonalRamp": [
+					"oklch(15% 0.072 29)",
+					"oklch(27% 0.126 29)",
+					"oklch(38% 0.162 29)",
+					"oklch(50% 0.18 29)",
+					"oklch(61% 0.18 29)",
+					"oklch(73% 0.144 29)",
+					"oklch(84% 0.09 29)",
+					"oklch(95% 0.036 29)"
+				]
+			},
+			"ink": {
+				"role": "ink",
+				"displayName": "Ink",
+				"canonical": "#12203a",
+				"tonalRamp": [
+					"oklch(15% 0.022 262)",
+					"oklch(27% 0.038 262)",
+					"oklch(38% 0.05 262)",
+					"oklch(50% 0.055 262)",
+					"oklch(61% 0.055 262)",
+					"oklch(73% 0.044 262)",
+					"oklch(84% 0.028 262)",
+					"oklch(95% 0.011 262)"
+				]
+			},
+			"white": {
+				"role": "white",
+				"displayName": "White",
+				"canonical": "#ffffff",
+				"tonalRamp": [
+					"oklch(15% 0.0 0)",
+					"oklch(27% 0.0 0)",
+					"oklch(38% 0.0 0)",
+					"oklch(50% 0 0)",
+					"oklch(61% 0 0)",
+					"oklch(73% 0.0 0)",
+					"oklch(84% 0.0 0)",
+					"oklch(95% 0.0 0)"
+				]
+			},
+			"muted": {
+				"role": "muted",
+				"displayName": "Muted",
+				"canonical": "#56637c",
+				"tonalRamp": [
+					"oklch(15% 0.016 262)",
+					"oklch(27% 0.028 262)",
+					"oklch(38% 0.036 262)",
+					"oklch(50% 0.04 262)",
+					"oklch(61% 0.04 262)",
+					"oklch(73% 0.032 262)",
+					"oklch(84% 0.02 262)",
+					"oklch(95% 0.008 262)"
+				]
+			},
+			"disabled": {
+				"role": "disabled",
+				"displayName": "Disabled",
+				"canonical": "#dde4ee",
+				"tonalRamp": [
+					"oklch(15% 0.006 255)",
+					"oklch(27% 0.01 255)",
+					"oklch(38% 0.013 255)",
+					"oklch(50% 0.015 255)",
+					"oklch(61% 0.015 255)",
+					"oklch(73% 0.012 255)",
+					"oklch(84% 0.007 255)",
+					"oklch(95% 0.003 255)"
+				]
+			},
+			"disabled-text": {
+				"role": "disabled-text",
+				"displayName": "Disabled text",
+				"canonical": "#4b5871",
+				"tonalRamp": [
+					"oklch(15% 0.016 262)",
+					"oklch(27% 0.028 262)",
+					"oklch(38% 0.036 262)",
+					"oklch(50% 0.04 262)",
+					"oklch(61% 0.04 262)",
+					"oklch(73% 0.032 262)",
+					"oklch(84% 0.02 262)",
+					"oklch(95% 0.008 262)"
+				]
+			},
+			"error": {
+				"role": "error",
+				"displayName": "Error",
+				"canonical": "#b3150e",
+				"tonalRamp": [
+					"oklch(15% 0.076 29)",
+					"oklch(27% 0.133 29)",
+					"oklch(38% 0.171 29)",
+					"oklch(50% 0.19 29)",
+					"oklch(61% 0.19 29)",
+					"oklch(73% 0.152 29)",
+					"oklch(84% 0.095 29)",
+					"oklch(95% 0.038 29)"
+				]
+			}
+		},
+		"typographyMeta": {
+			"display": {
+				"displayName": "Display",
+				"purpose": "The page headline."
+			},
+			"headline": {
+				"displayName": "Headline",
+				"purpose": "Section titles."
+			},
+			"numeral": {
+				"displayName": "Numeral",
+				"purpose": "Years and step numbers."
+			},
+			"title": {
+				"displayName": "Title",
+				"purpose": "Headings inside a section."
+			},
+			"lede": {
+				"displayName": "Lede",
+				"purpose": "Story text and introductions."
+			},
+			"body": {
+				"displayName": "Body",
+				"purpose": "Running text."
+			}
+		},
+		"shadows": [],
+		"motion": [
+			{
+				"name": "ease-out",
+				"value": "cubic-bezier(0.16, 1, 0.3, 1)",
+				"purpose": "Button press and dialog entry."
+			},
+			{
+				"name": "brick-drop",
+				"value": "power3.out",
+				"purpose": "Bricks land as the visitor scrolls (GSAP)."
+			}
+		],
+		"breakpoints": [
+			{
+				"name": "menu",
+				"value": "768px"
+			},
+			{
+				"name": "columns",
+				"value": "900px"
+			}
+		]
+	},
+	"components": [
+		{
+			"name": "Primary button",
+			"kind": "button",
+			"refersTo": "button-primary",
+			"description": "The main action.",
+			"html": "<button class=\"ds-button\">Start with your idea</button>",
+			"css": ".ds-button{font-family:'M PLUS Rounded 1c',sans-serif;padding:1rem 1.75rem;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:900;font-size:1.375rem;transition:background-color .2s,transform .2s cubic-bezier(.16,1,.3,1)}.ds-button:hover{background:var(--red-dark)}.ds-button:active{transform:translateY(3px)}.ds-button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}"
+		},
+		{
+			"name": "Field",
+			"kind": "input",
+			"refersTo": "field",
+			"description": "A label with its input.",
+			"html": "<label class=\"ds-field\">Name<input placeholder=\"Your name\"></label>",
+			"css": ".ds-field{font-family:'M PLUS Rounded 1c',sans-serif;display:flex;flex-direction:column;gap:.4rem;font-weight:700;color:var(--ink)}.ds-field input{padding:.8rem 1rem;border:3px solid var(--ink);border-radius:12px;background:#fff;font:inherit;font-weight:500}.ds-field input:focus-visible{outline:4px solid var(--sky);outline-offset:3px}"
+		},
+		{
+			"name": "Navigation link",
+			"kind": "nav",
+			"description": "A header link.",
+			"html": "<a class=\"ds-nav\" href=\"#\">My story</a>",
+			"css": ".ds-nav{font-family:'M PLUS Rounded 1c',sans-serif;color:var(--ink);font-weight:700;text-decoration:underline 3px transparent;text-underline-offset:.35em}.ds-nav:hover{text-decoration-color:var(--ink)}.ds-nav:focus-visible{outline:4px solid var(--ink);outline-offset:3px}"
+		},
+		{
+			"name": "Parts box",
+			"kind": "card",
+			"refersTo": "parts-box",
+			"description": "The list of parts in the first section.",
+			"html": "<div class=\"ds-parts\">Parts you need <strong>1×</strong> Mugi Khan</div>",
+			"css": ".ds-parts{font-family:'M PLUS Rounded 1c',sans-serif;padding:1rem 1.25rem;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:18px;font-weight:700}.ds-parts strong{display:block;font-size:3.25rem;line-height:1;font-weight:900}"
+		},
+		{
+			"name": "Build step",
+			"kind": "custom",
+			"description": "One dated step in the story.",
+			"html": "<h3 class=\"ds-step\"><span>2018</span> The base</h3>",
+			"css": ".ds-step{font-family:'M PLUS Rounded 1c',sans-serif;margin:0;color:var(--ink);font-weight:900;font-size:2.6rem;line-height:1.04;letter-spacing:-.035em}.ds-step span{display:block;font-size:8rem;line-height:.95}"
+		}
+	],
+	"narrative": {
+		"northStar": "The Building Instructions",
+		"overview": "The site looks like the booklet inside a box of toy bricks. Each section is one flat page of colour. Brick models carry the pictures, and large numbers show the order.",
+		"keyCharacteristics": [
+			"One flat colour fills each section.",
+			"Isometric bricks with navy outlines are the only illustration.",
+			"One rounded typeface does every job, at weights 500, 700, and 900."
+		],
+		"rules": [
+			{
+				"name": "The Red Button Rule",
+				"body": "Use the red button only for a main action.",
+				"section": "colors"
+			}
+		],
+		"dos": [
+			"Do build new illustrations from `BrickModel`.",
+			"Do keep the finished shop visible with reduced motion and without JavaScript."
+		],
+		"donts": [
+			"Don't use the LEGO name, logo, or figures.",
+			"Don't add shadows or gradients.",
+			"Don't let motion block scrolling."
+		]
+	},
+	"designMdFingerprint": {
+		"algorithm": "sha256",
+		"normalization": "lf-v1",
+		"digest": "d2b0e75fd8f97f8866d374fcaa9fe2a555d876827dcd34c91288143d6ba2383f"
+	}
+}

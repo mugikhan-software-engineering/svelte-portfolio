@@ -4,10 +4,10 @@ import logo from '#lib/assets/white-logo-background.webp';
 import { MenuIcon, XIcon } from 'lucide-react';
 
 const navLinks = [
-	{ href: '#story', label: 'My story' },
-	{ href: '#services', label: 'What I build' },
-	{ href: '#experience', label: 'Experience' },
-	{ href: '#contact', label: 'Get in touch' }
+	{ href: '/#story', label: 'My story' },
+	{ href: '/#services', label: 'What I build' },
+	{ href: '/#experience', label: 'Experience' },
+	{ href: '/#contact', label: 'Get in touch' }
 ];
 
 export function Header() {

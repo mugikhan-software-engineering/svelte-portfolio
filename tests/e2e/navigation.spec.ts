@@ -65,3 +65,16 @@ test('footer dialog closes when the backdrop is clicked', async ({ page }) => {
 	await page.mouse.click(10, 10);
 	await expect(dialog).toBeHidden();
 });
+
+test('the 404 page menu leads back to the home page sections', async ({
+	page,
+	isMobile,
+	browserErrors
+}) => {
+	await page.goto('/missing');
+	browserErrors.length = 0;
+	if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click();
+	await page.locator('.site-header').getByRole('link', { name: 'Experience' }).click();
+	await expect(page).toHaveURL('/#experience');
+	await expect(page.locator('#experience h2')).toBeInViewport();
+});
