@@ -14,10 +14,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
+        id: node
         with:
           node-version-file: .nvmrc
 
+      - name: Reuse installed packages
+        id: packages
+        uses: actions/cache@v6
+        with:
+          path: node_modules
+          key: packages-${{ runner.os }}-node${{ steps.node.outputs.node-version }}-${{ hashFiles('package-lock.json', 'patches/**') }}
+
       - name: Install dependencies
+        if: steps.packages.outputs.cache-hit != 'true'
         run: npm ci
 
       - name: Check app types
@@ -38,15 +47,31 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
+        id: node
         with:
           # Match Alchemy's default Lambda runtime, since the tests run the Lambda bundle.
           node-version: 24.x
 
+      - name: Reuse installed packages
+        id: packages
+        uses: actions/cache@v6
+        with:
+          path: node_modules
+          key: packages-${{ runner.os }}-node${{ steps.node.outputs.node-version }}-${{ hashFiles('package-lock.json', 'patches/**') }}
+
       - name: Install dependencies
+        if: steps.packages.outputs.cache-hit != 'true'
         run: npm ci
 
+      - name: Reuse the browser
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      # The runner already has Chrome's system libraries, and the package mirror can take minutes.
       - name: Install browser
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --only-shell chromium
 
       - name: Build
         run: npm run build

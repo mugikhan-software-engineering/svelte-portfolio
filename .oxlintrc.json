@@ -14,5 +14,5 @@
 		"unicorn/no-empty-file": "off",
 		"unicorn/require-module-specifiers": "off"
 	},
-	"ignorePatterns": ["src/routeTree.gen.ts"]
+	"ignorePatterns": [".claude", "src/routeTree.gen.ts"]
 }

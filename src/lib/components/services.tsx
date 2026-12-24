@@ -1,98 +1,59 @@
-import {
-	SmartphoneIcon,
-	GlobeIcon,
-	ServerIcon,
-	ShoppingCartIcon,
-	ZapIcon,
-	CloudIcon,
-	SparklesIcon,
-	WrenchIcon
-} from 'lucide-react';
-import { useDelayedMount } from '#lib/utils/use_delayed_mount.ts';
-import { useInView } from '#lib/utils/use_in_view.ts';
+import { laptop, onlineShop, standingPhone } from '#lib/brick_models.ts';
+import { BrickModel } from '#lib/components/brick_model.tsx';
+import type { Contact } from '#lib/contact.ts';
 
-const primaryServices = [
+const boxes = [
 	{
-		name: 'Mobile Development',
-		description: 'Native and cross-platform mobile applications for iOS and Android',
-		icon: SmartphoneIcon,
-		color: '#5ba9fd',
-		features: ['Flutter', 'iOS', 'Android', 'React Native']
+		title: 'Website',
+		detail: 'Looks right on every screen',
+		action: 'Build my website',
+		service: 'Responsive website',
+		model: laptop,
+		className: 'box-website'
 	},
 	{
-		name: 'Web Development',
-		description: 'Modern, responsive web applications with cutting-edge frameworks',
-		icon: GlobeIcon,
-		color: '#FF3E00',
-		features: ['Svelte', 'HTML', 'CSS', 'JavaScript', 'TypeScript']
+		title: 'Mobile app',
+		detail: 'iPhone and Android',
+		action: 'Build my app',
+		service: 'Crossplatform mobile application',
+		model: standingPhone,
+		className: 'box-app'
+	},
+	{
+		title: 'Online shop',
+		detail: 'Sell and take payments',
+		action: 'Build my shop',
+		service: 'Ecommerce website',
+		model: onlineShop,
+		className: 'box-shop'
 	}
-];
+] as const;
 
-const secondaryServices = [
-	{ name: 'Backend', icon: ServerIcon, color: '#3178C6' },
-	{ name: 'Ecommerce', icon: ShoppingCartIcon, color: '#FF9900' },
-	{ name: 'API Development', icon: ZapIcon, color: '#FA7343' },
-	{ name: 'Cloud Services', icon: CloudIcon, color: '#339933' },
-	{ name: 'AI Integration', icon: SparklesIcon, color: '#FF3E00' },
-	{ name: 'Maintenance', icon: WrenchIcon, color: '#9d0aff' }
-];
+interface Props {
+	appName: string;
+	onChoose: (service: Contact['service']) => void;
+}
 
-export function Services() {
-	const mounted = useDelayedMount(100);
-	const { ref, isInView } = useInView<HTMLDivElement>();
-
+export function Services({ appName, onChoose }: Props) {
 	return (
-		<div className="services-section">
-			<div className={mounted ? 'services-container animate-in' : 'services-container'} ref={ref}>
-				<div className="primary-services">
-					{primaryServices.map((service, i) => (
-						<div
-							key={service.name}
-							className={isInView ? 'primary-card card-visible' : 'primary-card'}
-							style={{ '--delay': `${i * 0.15}s`, '--card-color': service.color }}
-						>
-							<div className="card-glow" style={{ '--glow-color': service.color }}></div>
-							<div className="card-header">
-								<div className="icon-wrapper" style={{ '--icon-color': service.color }}>
-									<service.icon size={32} />
-								</div>
-								<h3 className="card-title">{service.name}</h3>
-							</div>
-							<p className="card-description">{service.description}</p>
-							<div className="card-features">
-								{service.features.map((feature) => (
-									<span key={feature} className="feature-tag">
-										{feature}
-									</span>
-								))}
-							</div>
-							<div className="card-accent" style={{ '--accent-color': service.color }}></div>
-						</div>
-					))}
-				</div>
-
-				<div className="secondary-services">
-					<div className="secondary-header">
-						<span className="header-line"></span>
-						<h4 className="header-title">Additional Services</h4>
-						<span className="header-line"></span>
-					</div>
-					<div className="secondary-grid">
-						{secondaryServices.map((service, i) => (
-							<div
-								key={service.name}
-								className={isInView ? 'secondary-card card-visible' : 'secondary-card'}
-								style={{ '--delay': `${0.3 + i * 0.05}s`, '--card-color': service.color }}
-							>
-								<div className="secondary-icon-wrapper" style={{ '--icon-color': service.color }}>
-									<service.icon size={20} />
-								</div>
-								<span className="secondary-label">{service.name}</span>
-							</div>
-						))}
-					</div>
-				</div>
+		<section id="services" className="services">
+			<h2>What should I build for you?</h2>
+			<div className="shelf">
+				{boxes.map(({ title, detail, action, service, model, className }) => (
+					<article key={title} className={`box ${className}`}>
+						<h3>{title}</h3>
+						<p>{detail}</p>
+						<BrickModel model={model} name={appName} isBelowFold />
+						<a href="#contact" className="button" onClick={() => onChoose(service)}>
+							{action}
+						</a>
+					</article>
+				))}
 			</div>
-		</div>
+			<p className="services-more">
+				<strong>I also do</strong> backend systems, APIs, cloud hosting, AI features, and looking
+				after it all once it&apos;s live.
+			</p>
+		</section>
 	);
 }

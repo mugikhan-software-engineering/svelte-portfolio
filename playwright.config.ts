@@ -6,6 +6,7 @@ export default defineConfig({
 	testDir: 'tests/e2e',
 	fullyParallel: true,
 	forbidOnly: !!process.env.CI,
+	workers: process.env.CI ? '100%' : undefined,
 	reporter: process.env.CI ? [['github'], ['list'], ['html', { open: 'never' }]] : 'list',
 	snapshotPathTemplate: '{testDir}/snapshots/{arg}-{projectName}{ext}',
 	expect: {

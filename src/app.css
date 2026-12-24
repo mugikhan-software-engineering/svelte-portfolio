@@ -1,22 +1,15 @@
 @import 'tailwindcss';
 
-@import '@skeletonlabs/skeleton';
-@import '@skeletonlabs/skeleton/themes/terminus';
+@import '@fontsource/m-plus-rounded-1c/latin-500.css';
+@import '@fontsource/m-plus-rounded-1c/latin-700.css';
+@import '@fontsource/m-plus-rounded-1c/latin-900.css';
 
-@import '@fontsource/montserrat';
-
+@import './styles/base.css';
 @import './styles/header.css';
 @import './styles/hero.css';
-@import './styles/section_title.css';
-@import './styles/about_me.css';
+@import './styles/story.css';
 @import './styles/services.css';
-@import './styles/experience_card.css';
-@import './styles/contact_form.css';
-
-[data-theme='terminus'] {
-	--typo-heading--font-family: 'Montserrat', sans-serif;
-	--typo-base--font-family: 'Montserrat', sans-serif;
-	--typo-anchor--font-family: 'inherit';
-}
-
-@custom-variant dark (&:where(.dark, .dark *));
+@import './styles/experience.css';
+@import './styles/contact.css';
+@import './styles/footer.css';
+@import './styles/not_found.css';
