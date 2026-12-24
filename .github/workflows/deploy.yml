@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - '**/*.md'
+      - '.cursor/**'
+      - '.vscode/**'
   workflow_dispatch:
 
 # permission can be added at job level or workflow level

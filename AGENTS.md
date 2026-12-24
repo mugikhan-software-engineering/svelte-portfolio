@@ -64,7 +64,8 @@ GH_TOKEN=$(gh auth token --user mugikhan) gh api user --jq .login   # must print
 ## Branches and deploys
 
 `develop` is the working branch. `main` is production.
-Every push to `main`, including a PR merge, runs `.github/workflows/deploy.yml` and deploys the `production` stage.
+A push to `main`, including a PR merge, runs `.github/workflows/deploy.yml` and deploys the `production` stage.
+The workflow skips a push that changes only `.md` files, `.cursor/`, or `.vscode/`.
 
 - Start each branch from `develop`, and open its PR against `develop`. GitHub defaults to `main`, so pass the base:
 
