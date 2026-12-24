@@ -1,0 +1,15 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"useTabs": true,
+	"singleQuote": true,
+	"trailingComma": "none",
+	"printWidth": 100,
+	"sortPackageJson": false,
+	"svelte": {},
+	"ignorePatterns": [
+		"package-lock.json",
+		"sst-env.d.ts",
+		"src/lib/assets/ProgrammingComputer.json",
+		"tests/e2e/snapshots"
+	]
+}

@@ -10,13 +10,14 @@
 		"skipLibCheck": true,
 		"sourceMap": true,
 		"strict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
 		"module": "ES2022",
 		"moduleResolution": "bundler"
 	},
 	"include": [
 		"ambient.d.ts",
 		"non-ambient.d.ts",
-		"eslint.config.js",
 		"./types/**/$types.d.ts",
 		"./playwright.config.ts",
 		"./vite.config.js",
