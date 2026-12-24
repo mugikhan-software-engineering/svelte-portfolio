@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 2,
-	"generatedAt": "2026-12-24T18:20:28.334499+00:00",
+	"generatedAt": "2026-12-24T19:02:18.223757+00:00",
 	"title": "Design System: Mugi Khan",
 	"extensions": {
 		"colorMeta": {
@@ -153,6 +153,96 @@
 					"oklch(84% 0.095 29)",
 					"oklch(95% 0.038 29)"
 				]
+			},
+			"slate": {
+				"role": "slate",
+				"displayName": "Slate",
+				"canonical": "#3a507a",
+				"tonalRamp": [
+					"oklch(15% 0.03 262)",
+					"oklch(27% 0.052 262)",
+					"oklch(38% 0.068 262)",
+					"oklch(50% 0.075 262)",
+					"oklch(61% 0.075 262)",
+					"oklch(73% 0.06 262)",
+					"oklch(84% 0.037 262)",
+					"oklch(95% 0.015 262)"
+				]
+			},
+			"hover-sky": {
+				"role": "hover-sky",
+				"displayName": "Hover sky",
+				"canonical": "#e3f5ff",
+				"tonalRamp": [
+					"oklch(15% 0.032 233)",
+					"oklch(27% 0.056 233)",
+					"oklch(38% 0.072 233)",
+					"oklch(50% 0.08 233)",
+					"oklch(61% 0.08 233)",
+					"oklch(73% 0.064 233)",
+					"oklch(84% 0.04 233)",
+					"oklch(95% 0.016 233)"
+				]
+			},
+			"brick-red": {
+				"role": "brick-red",
+				"displayName": "Brick red",
+				"canonical": "#ee2e24",
+				"tonalRamp": [
+					"oklch(15% 0.088 29)",
+					"oklch(27% 0.154 29)",
+					"oklch(38% 0.198 29)",
+					"oklch(50% 0.22 29)",
+					"oklch(61% 0.22 29)",
+					"oklch(73% 0.176 29)",
+					"oklch(84% 0.11 29)",
+					"oklch(95% 0.044 29)"
+				]
+			},
+			"brick-blue": {
+				"role": "brick-blue",
+				"displayName": "Brick blue",
+				"canonical": "#1467e0",
+				"tonalRamp": [
+					"oklch(15% 0.076 259)",
+					"oklch(27% 0.133 259)",
+					"oklch(38% 0.171 259)",
+					"oklch(50% 0.19 259)",
+					"oklch(61% 0.19 259)",
+					"oklch(73% 0.152 259)",
+					"oklch(84% 0.095 259)",
+					"oklch(95% 0.038 259)"
+				]
+			},
+			"metal": {
+				"role": "metal",
+				"displayName": "Metal",
+				"canonical": "#c3cfdd",
+				"tonalRamp": [
+					"oklch(15% 0.012 250)",
+					"oklch(27% 0.021 250)",
+					"oklch(38% 0.027 250)",
+					"oklch(50% 0.03 250)",
+					"oklch(61% 0.03 250)",
+					"oklch(73% 0.024 250)",
+					"oklch(84% 0.015 250)",
+					"oklch(95% 0.006 250)"
+				]
+			},
+			"screen": {
+				"role": "screen",
+				"displayName": "Screen",
+				"canonical": "#1b2c4d",
+				"tonalRamp": [
+					"oklch(15% 0.024 262)",
+					"oklch(27% 0.042 262)",
+					"oklch(38% 0.054 262)",
+					"oklch(50% 0.06 262)",
+					"oklch(61% 0.06 262)",
+					"oklch(73% 0.048 262)",
+					"oklch(84% 0.03 262)",
+					"oklch(95% 0.012 262)"
+				]
 			}
 		},
 		"typographyMeta": {
@@ -179,6 +269,10 @@
 			"body": {
 				"displayName": "Body",
 				"purpose": "Running text."
+			},
+			"label": {
+				"displayName": "Label",
+				"purpose": "Form labels, links, dates, and job titles."
 			}
 		},
 		"shadows": [],
@@ -192,6 +286,11 @@
 				"name": "brick-drop",
 				"value": "power3.out",
 				"purpose": "Bricks land as the visitor scrolls (GSAP)."
+			},
+			{
+				"name": "brick-ripple",
+				"value": "canvas",
+				"purpose": "Waves cross the hero floor when a part lands, the app takes a payment, or the visitor taps."
 			}
 		],
 		"breakpoints": [
@@ -243,15 +342,32 @@
 			"description": "One numbered step in the build section.",
 			"html": "<h3 class=\"ds-step\"><span>1</span> The plan</h3>",
 			"css": ".ds-step{font-family:'M PLUS Rounded 1c',sans-serif;margin:0;color:var(--ink);font-weight:900;font-size:2.6rem;line-height:1.04;letter-spacing:-.035em}.ds-step span{display:block;font-size:8rem;line-height:.95}"
+		},
+		{
+			"name": "Choice",
+			"kind": "chip",
+			"refersTo": "choice",
+			"description": "One option in the contact form's radio group.",
+			"html": "<label class=\"ds-choice\"><input type=\"radio\" checked>A website</label>",
+			"css": ".ds-choice{font-family:'M PLUS Rounded 1c',sans-serif;position:relative;display:inline-grid;place-items:center;padding:.8rem 1.5rem;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font-weight:700;line-height:1.2;cursor:pointer;transition:background-color .2s}.ds-choice input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.ds-choice:hover{background:#e3f5ff}.ds-choice:has(:checked){background:var(--yellow)}.ds-choice:has(:focus-visible){outline:4px solid var(--sky);outline-offset:3px}"
+		},
+		{
+			"name": "Pause button",
+			"kind": "button",
+			"refersTo": "pause-button",
+			"description": "Stops the hero animation.",
+			"html": "<button class=\"ds-pause\" aria-label=\"Pause animation\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/></svg></button>",
+			"css": ".ds-pause{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:3px solid var(--ink);border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;transition:background-color .2s}.ds-pause:hover{background:var(--yellow)}.ds-pause:focus-visible{outline:4px solid var(--ink);outline-offset:3px}"
 		}
 	],
 	"narrative": {
 		"northStar": "The Building Instructions",
-		"overview": "The site looks like the booklet inside a box of toy bricks. Each section is one flat page of colour. Modern devices carry the pictures, with apps and websites built from bricks on their screens. Large numbers show the order.",
+		"overview": "The site looks like the booklet inside a box of toy bricks. Each section is one flat page of colour. Modern devices carry the pictures, with apps and websites built from bricks on their screens. Large numbers show the order.\n\nThe page moves where a toy would. Bricks drop, snap into place, and send ripples across the floor. The words stay still.",
 		"keyCharacteristics": [
 			"One flat colour fills each section.",
 			"Isometric devices and bricks with navy outlines are the only illustration.",
-			"One rounded typeface does every job, at weights 500, 700, and 900."
+			"One rounded typeface does every job, at weights 500, 700, and 900.",
+			"Motion belongs to the bricks and devices."
 		],
 		"rules": [
 			{
@@ -263,17 +379,20 @@
 		"dos": [
 			"Do build new illustrations with `createDrawing` and `BrickModel`.",
 			"Do show every model whole.",
-			"Do keep the finished phone visible with reduced motion and without JavaScript."
+			"Do keep the finished phone visible with reduced motion and without JavaScript.",
+			"Do keep the hero's brick floor clear of the text, and keep its pause button.",
+			"Do name past employers only in the experience section."
 		],
 		"donts": [
 			"Don't use the LEGO name, logo, or figures.",
-			"Don't add shadows or gradients.",
-			"Don't let motion block scrolling."
+			"Don't add shadows or gradients as decoration.",
+			"Don't let motion block scrolling.",
+			"Don't animate the headline, the text, or the main action."
 		]
 	},
 	"designMdFingerprint": {
 		"algorithm": "sha256",
 		"normalization": "lf-v1",
-		"digest": "b873a219562714997f5dde146ffffb0613edb6976eebd53d78af57e44ced827c"
+		"digest": "a70f9c526ffee9bd54fc8d1a84832841b2b31f97ab3a0f297ac9a5e811f182e3"
 	}
 }

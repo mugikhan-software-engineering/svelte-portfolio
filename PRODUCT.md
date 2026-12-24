@@ -23,14 +23,14 @@ One person builds the whole product: mobile, web, backend, and cloud. A small bu
 
 ## Operating Context
 
-- Visitors reach Mugi through the contact form or by email.
+- Visitors reach Mugi through the contact form, by email, or on LinkedIn. The contact section also links to GitHub.
 - The contact form sends each message to Mugi by email.
 
 ## Capabilities and Constraints
 
 - The site is one page, with a contact form that sends email. It has no CMS, accounts, or payments.
 - The contact form keeps its server-side validation and CAPTCHA.
-- Services listed today: mobile development, web development, backend, ecommerce, API development, cloud services, AI integration, and maintenance.
+- The page offers three main services: a website, a mobile app, and an online shop. It also lists backend systems, APIs, cloud hosting, AI features, and maintenance.
 - State experience as "over 8 years". The first job started in October 2018.
 - The list of services and the design of the contact form can change. Visitors must always have a clear way to get in touch.
 - Undecided: prices, availability, and response times. Do not state them.

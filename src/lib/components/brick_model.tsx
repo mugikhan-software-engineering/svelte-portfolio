@@ -1,15 +1,17 @@
-import { useSyncExternalStore } from 'react';
+import { useId, useSyncExternalStore } from 'react';
 import { ink, type Model, type Shape, type TextShape } from '#lib/brick_drawing.ts';
 
 const estimateWidth = (text: string) =>
 	[...text].reduce((width, letter) => width + (/[A-Z&@%]|[mw]/.test(letter) ? 0.9 : 0.62), 0);
 
 function ModelText({ shape, name }: { shape: TextShape; name: string }) {
-	const { transform, size, fill, anchor, fit } = shape;
+	const { transform, size, fill, anchor, fit, label } = shape;
 	const text = fit ? name : shape.text;
 	return (
 		<text
 			className={fit ? 'app-name' : undefined}
+			data-label={label}
+			opacity={label === 'paid' ? 0 : undefined}
 			transform={transform}
 			textAnchor={anchor}
 			dominantBaseline="central"
@@ -24,11 +26,9 @@ function ModelText({ shape, name }: { shape: TextShape; name: string }) {
 }
 
 function renderShape(shape: Shape, key: number, name: string) {
-	return 'd' in shape ? (
-		<path key={key} {...shape} />
-	) : (
-		<ModelText key={key} shape={shape} name={name} />
-	);
+	if (!('d' in shape)) return <ModelText key={key} shape={shape} name={name} />;
+	const { label, ...path } = shape;
+	return <path key={key} {...path} data-label={label} opacity={label === 'paid' ? 0 : undefined} />;
 }
 
 const subscribeToNothing = () => () => {};
@@ -56,6 +56,7 @@ export function BrickModel({
 	isBelowFold = false,
 	className
 }: Props) {
+	const id = useId();
 	const isHydrated = useIsHydrated();
 	const parts = isBelowFold && !isHydrated ? [] : model.parts;
 	return (
@@ -68,10 +69,21 @@ export function BrickModel({
 			aria-hidden="true"
 		>
 			{parts.map(
-				({ step, shapes }, i) =>
+				({ step, shapes, name: part, offset, clip }, i) =>
 					step <= lastStep && (
-						<g key={i} data-step={step}>
-							{shapes.map((shape, j) => renderShape(shape, j, name))}
+						<g key={i} data-step={step} clipPath={clip && `url(#${id}${i})`}>
+							{clip && (
+								<clipPath id={`${id}${i}`}>
+									<path d={clip} />
+								</clipPath>
+							)}
+							{part ? (
+								<g data-part={part} transform={offset ? `translate(0 ${offset})` : undefined}>
+									{shapes.map((shape, j) => renderShape(shape, j, name))}
+								</g>
+							) : (
+								shapes.map((shape, j) => renderShape(shape, j, name))
+							)}
 						</g>
 					)
 			)}

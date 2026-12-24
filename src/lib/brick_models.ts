@@ -2,6 +2,7 @@ import {
 	colors,
 	createDrawing,
 	floor,
+	unit,
 	ink,
 	rightEdge,
 	roundedBox,
@@ -38,6 +39,25 @@ const drawPicture = (
 	);
 
 const phoneScreen = { w: 10, d: 21.6 };
+const phoneFrame = 0.5;
+const phoneThickness = 1.1;
+
+/** The floor space under the phone that lies flat. */
+export const phoneFootprint = {
+	left: -phoneFrame,
+	top: -phoneFrame,
+	right: phoneScreen.w + phoneFrame,
+	bottom: phoneScreen.d + phoneFrame,
+	z: -phoneThickness
+};
+
+/** The centers of the parts that hang above the unfinished phone. */
+export const slots = { card: { u: 8, v: 11 }, pay: { u: 5, v: 17.85 } };
+
+const tallestBar = 3;
+const barStep = 0.6;
+/** How far to sink a full bar so that it shows a number of steps. */
+export const barLift = (steps: number) => (tallestBar - steps) * barStep * unit.z;
 
 interface PhoneOptions {
 	isStanding?: boolean;
@@ -46,13 +66,13 @@ interface PhoneOptions {
 }
 
 function drawPhone({ isStanding = false, isUnfinished = false }: PhoneOptions = {}) {
-	const { add, drawOn, finish } = createDrawing();
+	const { add, addMoving, drawOn, finish } = createDrawing();
 	const surface = isStanding ? wall() : floor();
 	const tools = drawOn(surface);
-	const { block, face, print, studs, text, tile } = tools;
+	const { block, face, print, spaceAbove, studs, text, tile } = tools;
 	const { w, d } = phoneScreen;
-	const frame = 0.5;
-	const thickness = 1.1;
+	const frame = phoneFrame;
+	const thickness = phoneThickness;
 	// Thin plates keep the layout square when the screen faces the viewer.
 	const plate = isStanding ? 0.12 : 0.25;
 
@@ -144,7 +164,6 @@ function drawPhone({ isStanding = false, isUnfinished = false }: PhoneOptions = 
 	];
 	add(2, card(cards[0], colors.red));
 	add(2, card(cards[1], colors.yellow));
-	if (!isUnfinished) add(2, card(cards[2], colors.sky));
 
 	const guide = (u: number, v: number, height: number) =>
 		face(
@@ -155,8 +174,17 @@ function drawPhone({ isStanding = false, isUnfinished = false }: PhoneOptions = 
 			'none',
 			{ stroke: '#fff', strokeWidth: 3, strokeDasharray: '7 8' }
 		);
-	// Draw these before the chart, which stands in front of them.
-	if (isUnfinished) add(1, guide(6.7, 12.6, 2.6), guide(9.3, 12.6, 2.6), guide(9.3, 9.4, 2.6));
+	if (isUnfinished) {
+		addMoving(
+			{ step: 1, name: 'card-guide' },
+			guide(6.7, 12.6, 2.6),
+			guide(9.3, 12.6, 2.6),
+			guide(9.3, 9.4, 2.6)
+		);
+		addMoving({ step: 1, name: 'card', offset: -2.6 * unit.z }, card(cards[2], colors.sky));
+	} else {
+		add(2, card(cards[2], colors.sky));
+	}
 
 	add(3, tile(chart, colors.slate, { h: plate }));
 	[1, 2, 1, 2, 2, 3].forEach((amount, i) => {
@@ -169,18 +197,22 @@ function drawPhone({ isStanding = false, isUnfinished = false }: PhoneOptions = 
 			add(3, bricks.flat());
 			return;
 		}
-		add(
-			3,
-			tile([u, 14.3, 1, 1], color, { at: plate, h: amount * 0.6, r: 0, hasStuds: true }),
-			print(roundedBox(u + 0.15, 15.85, 0.7, 0.2, 0.1), '#fff', plate)
-		);
+		const bar = (steps: number) =>
+			tile([u, 14.3, 1, 1], color, { at: plate, h: steps * barStep, r: 0, hasStuds: true });
+		if (isUnfinished) {
+			const clip = spaceAbove(roundedBox(u - 0.04, 14.26, 1.08, 1.08), plate);
+			addMoving({ step: 3, name: 'bar', offset: barLift(amount), clip }, bar(tallestBar));
+		} else {
+			add(3, bar(amount));
+		}
+		add(3, print(roundedBox(u + 0.15, 15.85, 0.7, 0.2, 0.1), '#fff', plate));
 	});
 
-	const payButton = (at = 0) => [
-		...tile(button, colors.green, { at, h: 1.6 * plate, r: 0.5 }),
-		text('Pay now', [5, 17.85], { size: 32, fill: ink, at: at + 1.6 * plate, anchor: 'middle' })
-	];
-	if (!isUnfinished) add(4, payButton());
+	const payTop = 1.6 * plate;
+	const payButton = tile(button, colors.green, { h: payTop, r: 0.5 });
+	const payText = (value: string, u = 5) =>
+		text(value, [u, 17.85], { size: 32, fill: ink, at: payTop, anchor: 'middle' });
+	if (!isUnfinished) add(4, payButton, payText('Pay now'));
 
 	add(
 		1,
@@ -191,8 +223,28 @@ function drawPhone({ isStanding = false, isUnfinished = false }: PhoneOptions = 
 	);
 
 	if (isUnfinished) {
-		add(1, card(cards[2], colors.sky, 2.6));
-		add(1, guide(0.85, 18.25, 2.1), guide(9.15, 18.25, 2.1), payButton(2.1));
+		const tick = [
+			[6.3, 17.75],
+			[6.75, 18.25],
+			[7.3, 17.2]
+		] as const;
+		addMoving({ step: 1, name: 'pay-guide' }, guide(0.85, 18.25, 2.1), guide(9.15, 18.25, 2.1));
+		addMoving(
+			{
+				step: 1,
+				name: 'pay',
+				offset: -2.1 * unit.z,
+				clip: spaceAbove(roundedBox(0.46, 17.06, 9.08, 1.58, 0.53, 8), 0)
+			},
+			payButton,
+			{ ...payText('Pay now'), label: 'pay' },
+			{ ...payText('Paid', 4.6), label: 'paid' },
+			face(
+				tick.map(([u, v]) => [u, v, payTop]),
+				'none',
+				{ strokeWidth: 5.5, label: 'paid', isOpen: true }
+			)
+		);
 	}
 
 	return finish();

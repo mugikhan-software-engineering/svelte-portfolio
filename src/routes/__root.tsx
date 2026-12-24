@@ -23,7 +23,7 @@ export const Route = createRootRoute({
 			{ rel: 'apple-touch-icon', sizes: '180x180', href: '/favicons/apple-touch-icon.png' },
 			{ rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicons/favicon-32x32.png' },
 			{ rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicons/favicon-16x16.png' },
-			{ rel: 'shortcut icon', href: '/favicons/favicon.ico' },
+			{ rel: 'shortcut icon', href: '/favicon.ico' },
 			{ rel: 'manifest', href: '/favicons/site.webmanifest' },
 			{ rel: 'canonical', href: 'https://mugikhan.com/' }
 		]
@@ -41,7 +41,8 @@ function Document({ children }: { children: ReactNode }) {
 			<head>
 				<HeadContent />
 			</head>
-			<body>
+			{/* Browser extensions such as Grammarly add attributes to the body before React loads. */}
+			<body suppressHydrationWarning>
 				{children}
 				<Scripts />
 			</body>
