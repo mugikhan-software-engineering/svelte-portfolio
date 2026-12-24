@@ -27,7 +27,8 @@ export default Alchemy.Stack(
 			server: 'function',
 			domain: domains[stage],
 			// Pages from the old server need the old files until the new server is live.
-			assets: { purge: false },
+			// The CDN's file list lags behind a deploy, so send these folders straight to S3.
+			assets: { purge: false, routes: ['/_app', '/assets'] },
 			env: {
 				CONTACT_EMAIL: contactEmail,
 				EMAIL_TEMPLATE: emailTemplate,
