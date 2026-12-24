@@ -4,26 +4,40 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - '**/*.md'
+      - '.cursor/**'
+      - '.vscode/**'
   workflow_dispatch:
+
+# Never cancel a running deploy: SST can leave its state locked.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 
 # permission can be added at job level or workflow level
 permissions:
   id-token: write # This is required for requesting the JWT
   contents: read # This is required for actions/checkout
 jobs:
+  Checks:
+    uses: ./.github/workflows/checks.yml
+
   DeployApp:
+    needs: Checks
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Git clone the repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 24.x
           registry-url: 'https://registry.npmjs.org'
 
       - name: Configure aws credentials
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::542425556337:role/GitHub
           aws-region: af-south-1
@@ -32,8 +46,9 @@ jobs:
         run: npm ci
 
       - name: Set SST secrets
-        run: |
-          npx sst secret set CLOUDFLARE_SECRET_KEY ${{ secrets.CLOUDFLARE_SECRET_KEY }} --stage production
+        env:
+          CLOUDFLARE_SECRET_KEY: ${{ secrets.CLOUDFLARE_SECRET_KEY }}
+        run: npx sst secret set CLOUDFLARE_SECRET_KEY "$CLOUDFLARE_SECRET_KEY" --stage production
 
       - name: Deploy app
         run: |

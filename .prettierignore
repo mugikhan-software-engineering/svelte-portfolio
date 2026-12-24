@@ -11,3 +11,7 @@ node_modules
 pnpm-lock.yaml
 package-lock.json
 yarn.lock
+
+# Generated
+sst-env.d.ts
+src/lib/assets/ProgrammingComputer.json

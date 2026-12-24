@@ -19,10 +19,6 @@
 	function closeMobileMenu() {
 		mobileMenuOpen = false;
 	}
-
-	function handleNavClick(e: MouseEvent) {
-		closeMobileMenu();
-	}
 </script>
 
 <header class="header-container sticky top-0 z-50">
@@ -69,7 +65,7 @@
 					href={link.href}
 					use:scrollIntoView
 					class="mobile-nav-link"
-					onclick={handleNavClick}
+					onclick={closeMobileMenu}
 					style="animation-delay: {i * 50}ms"
 				>
 					<span class="mobile-nav-number">0{i + 1}</span>
