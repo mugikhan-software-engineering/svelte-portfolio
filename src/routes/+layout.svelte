@@ -1,8 +1,8 @@
 <script lang="ts">
 	import '../app.css';
 
-	import Header from '$lib/components/header.svelte';
-	import InfoDialog from '$lib/components/info_dialog.svelte';
+	import Header from '#lib/components/header.svelte';
+	import InfoDialog from '#lib/components/info_dialog.svelte';
 
 	import { Toaster } from 'svelte-french-toast';
 

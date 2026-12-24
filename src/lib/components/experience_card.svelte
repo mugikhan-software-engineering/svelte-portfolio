@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Experience } from '$lib/experience';
+	import type { Experience } from '#lib/experience.ts';
 
 	let { experience, order }: { experience: Experience; order: string } = $props();
 </script>

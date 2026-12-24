@@ -1,10 +1,9 @@
 <script lang="ts">
-	import { enhance, applyAction } from '$app/forms';
-	import type { SubmitFunction } from '@sveltejs/kit';
+	import { enhance, applyAction, type SubmitFunction } from '$app/forms';
 	import { fromAction } from 'svelte/attachments';
 	import { SyncLoader } from 'svelte-loading-spinners';
 	import { Turnstile } from 'svelte-turnstile';
-	import { showErrorToast, showSuccessToast } from '$lib/toasts/toaster-svelte';
+	import { showErrorToast, showSuccessToast } from '#lib/toasts/toaster-svelte.ts';
 	import { AtSignIcon, LinkedinIcon, GithubIcon, Send } from '@lucide/svelte';
 
 	let email = $state('');
@@ -118,9 +117,9 @@
 	<!-- Social Links -->
 	<div class="social-links">
 		<a href="mailto:mugikhan@gmail.com" class="social-link">
-			<AtSignIcon size={24} />
-			<span>Email</span>
+			<AtSignIcon size={24} /> <span>Email</span>
 		</a>
+
 		<a
 			href="https://www.linkedin.com/in/mughees-khan-9261aa15b/"
 			target="_blank"

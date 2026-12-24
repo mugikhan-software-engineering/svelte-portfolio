@@ -10,6 +10,10 @@ async function fillForm(page: Page, email: string) {
 	await page.getByLabel('Message').fill(message);
 }
 
+// A failed form action returns its real status, which the browser logs.
+const failedRequest = (status: number) =>
+	expect.stringContaining(`the server responded with a status of ${status}`);
+
 const submit = (page: Page) => page.getByRole('button', { name: 'Send Message' }).click();
 
 test('sends the message and resets the form', async ({ page, request }, { project }) => {
@@ -35,14 +39,15 @@ test('shows an error when the CAPTCHA fails', async ({ page, browserErrors }) =>
 	await submit(page);
 	await expect(page.getByText('Invalid CAPTCHA')).toBeVisible();
 	await expect(page.getByLabel('Message')).toHaveValue(message);
-	expect(browserErrors).toEqual([]);
+	expect(browserErrors.splice(0)).toEqual([failedRequest(401)]);
 });
 
-test('shows an error when the email API fails', async ({ page }) => {
+test('shows an error when the email API fails', async ({ page, browserErrors }) => {
 	await openHome(page);
 	await fillForm(page, 'api-failure@example.com');
 	await submit(page);
 	await expect(page.getByText('Your email failed to send!')).toBeVisible();
+	expect(browserErrors.splice(0)).toEqual([failedRequest(400)]);
 });
 
 test('blocks the submit button until every field is valid', async ({ page }) => {
