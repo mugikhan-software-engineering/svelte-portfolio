@@ -27,6 +27,7 @@
 		"@skeletonlabs/skeleton-svelte": "^5.0.7",
 		"@sveltejs/enhanced-img": "^1.0.2",
 		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/ts-content-mapper": "^0.2.2",
 		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@types/node": "^26.6.12",
 		"oxfmt": "^0.84.0",
@@ -37,7 +38,7 @@
 		"svelte-loading-spinners": "^0.3.6",
 		"svelte-turnstile": "^0.11.0",
 		"tailwindcss": "^4.1.18",
-		"typescript": "^6.0.3",
+		"typescript": "^7.1.2",
 		"vite": "^8.4.6"
 	},
 	"type": "module",
