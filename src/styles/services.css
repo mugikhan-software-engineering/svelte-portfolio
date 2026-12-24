@@ -8,15 +8,17 @@
 }
 
 .shelf {
+	--depth: 30px;
+
 	display: grid;
 	gap: 4rem;
-	padding: 4.5rem calc(var(--gutter) + 30px) 0 var(--gutter);
+	padding: 4.5rem calc(var(--gutter) + var(--depth)) 0 var(--gutter);
+	/* The top of the shelf is as deep as the boxes that stand on it. */
+	background: linear-gradient(var(--ink) 4px, #3a507a 4px) bottom / 100% var(--depth) no-repeat;
 }
 
 /* The lid and side fold back from the front face, which keeps a full border. */
 .box {
-	--depth: 30px;
-
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -43,7 +45,9 @@
 		100% 0,
 		100% calc(100% - var(--depth)),
 		calc(100% - var(--depth)) 100%,
-		calc(100% - var(--depth)) var(--depth)
+		calc(100% - var(--depth) - 2px) 100%,
+		calc(100% - var(--depth) - 2px) calc(var(--depth) + 2px),
+		0 calc(var(--depth) + 2px)
 	);
 }
 
@@ -55,7 +59,7 @@
 				var(--ink) calc(50% - 2px) calc(50% + 2px),
 				var(--side) calc(50% + 2px)
 			)
-			top right / var(--depth) var(--depth) no-repeat,
+			top right / calc(var(--depth) + 4px) calc(var(--depth) + 4px) no-repeat,
 		linear-gradient(var(--side), var(--side)) right / var(--depth) 100% no-repeat,
 		var(--lid);
 	clip-path: polygon(
