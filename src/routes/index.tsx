@@ -5,20 +5,22 @@ import { Hero } from '#lib/components/hero.tsx';
 import { Services } from '#lib/components/services.tsx';
 import { Story } from '#lib/components/story.tsx';
 import { WorkExperience } from '#lib/components/work_experience.tsx';
+import type { Contact } from '#lib/contact.ts';
 
 export const Route = createFileRoute('/')({ component: Home });
 
 function Home() {
-	const [businessName, setBusinessName] = useState('');
-	const sign = businessName.trim() || 'Your shop';
+	const [typedName, setTypedName] = useState('');
+	const [choice, setChoice] = useState<{ service: Contact['service'] }>();
+	const appName = typedName.trim() || 'Your app';
 
 	return (
 		<>
-			<Hero sign={sign} />
-			<Story sign={sign} businessName={businessName} onBusinessNameChange={setBusinessName} />
-			<Services />
+			<Hero appName={appName} />
+			<Story appName={appName} typedName={typedName} onNameChange={setTypedName} />
+			<Services appName={appName} onChoose={(service) => setChoice({ service })} />
 			<WorkExperience />
-			<ContactForm sign={sign} businessName={businessName} />
+			<ContactForm appName={appName} typedName={typedName} choice={choice} />
 		</>
 	);
 }

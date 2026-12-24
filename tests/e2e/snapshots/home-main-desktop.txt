@@ -1,87 +1,57 @@
 - main:
-  - heading "Your business, built piece by piece." [level=1]
-  - paragraph: I'm Mugi Khan, a software engineer in Cape Town. I build apps, websites and online shops, and I do every step myself.
-  - link "Start with your idea":
+  - heading "You bring the idea. I build the tech." [level=1]
+  - paragraph: I'm Mugi Khan, a software engineer in Cape Town. I build apps, websites and online shops, from the first screen to the servers behind it.
+  - link "Tell me your idea":
     - /url: "#contact"
-  - heading "Parts you need" [level=2]
-  - list:
-    - listitem:
-      - paragraph:
-        - strong: 1×
-        - text: Your idea
-    - listitem:
-      - paragraph:
-        - strong: 1×
-        - text: Mugi Khan
-  - list:
-    - listitem:
-      - paragraph:
-        - strong: "1"
-        - text: Your idea
-    - listitem:
-      - paragraph:
-        - strong: "2"
-        - text: I build it
-    - listitem:
-      - paragraph:
-        - strong: "3"
-        - text: You open
-  - heading "Eight years of work, in six steps" [level=2]
-  - link "Skip the story":
+  - heading "How your app comes together" [level=2]
+  - paragraph: Five parts, one person. Websites and online shops go together the same way.
+  - link "Skip this part":
     - /url: "#services"
   - list:
     - listitem:
-      - heading "2018 The base" [level=3]
-      - paragraph: At Dynex.IT I built the company website and mobile apps, and connected them to the systems behind them.
-      - paragraph:
-        - strong: "For you:"
-        - text: Your website and your app can come from the same person.
+      - heading "1 The plan" [level=3]
+      - paragraph: You tell me what you need. I turn it into a clear plan, and you know what gets built before I start.
+      - paragraph: It is much easier to move a box on a plan than in a finished app.
     - listitem:
-      - heading "2021 The walls" [level=3]
-      - paragraph: At Entelect I built banking apps for Standard Bank's business customers, on iPhone and Android.
-      - paragraph:
-        - strong: "For you:"
-        - text: An app from someone who has built for a bank.
+      - heading "2 The screens" [level=3]
+      - paragraph: What your customers see and tap. It should make sense the first time they open it.
+      - paragraph: Clear words, big buttons, and one obvious next step on every screen.
     - listitem:
-      - heading "2023 The door and the counter" [level=3]
-      - paragraph: For Old Mutual I worked on the SMEgo platform. I reworked older code to make it faster and easier to change.
-      - paragraph:
-        - strong: "For you:"
-        - text: Already have a website or an app? I can pick it up and improve it.
+      - heading "3 The data" [level=3]
+      - paragraph: Everything stays up to date, on every phone and every screen.
+      - paragraph: Orders, stock and customer details live in one place, so you always see the same numbers.
     - listitem:
-      - heading "2024 The roof" [level=3]
-      - paragraph: At JourneyApps I built tools that keep data in sync across phones and the web. Other developers build their apps with them.
-      - paragraph:
-        - strong: "For you:"
-        - text: I know how to keep every phone and screen up to date.
+      - heading "4 The payments" [level=3]
+      - paragraph: Customers can order and pay, and you can see what came in.
+      - paragraph: The fewer taps it takes to pay, the better.
     - listitem:
-      - heading "2025 The shopfront" [level=3]
-      - paragraph: At Bash, where I work today, I build the apps that run the till, the kiosk and the shop floor. I led the work on in-store payments.
-      - paragraph:
-        - strong: "For you:"
-        - text: I know how a shop sells and takes payment, because I build that every day.
-    - listitem:
-      - heading "Now Your name on the sign" [level=3]
-      - text: What is your business called?
-      - textbox "What is your business called?":
-        - /placeholder: Your shop
-      - link "Tell me about it":
-        - /url: "#contact"
-  - heading "What I build" [level=2]
+      - heading "5 The launch" [level=3]
+      - paragraph: Your app goes live with your name on it.
+      - text: What will you call it?
+      - textbox "What will you call it?":
+        - /placeholder: Your app
+      - paragraph: After that, I can look after it and add new parts as you grow.
+  - heading "What should I build for you?" [level=2]
   - article:
-    - heading "Mobile apps" [level=3]
-    - paragraph: One app that works on iPhone and Android, in your customers' pockets.
+    - heading "Website" [level=3]
+    - paragraph: Looks right on every screen
+    - link "Build my website":
+      - /url: "#contact"
   - article:
-    - heading "Websites" [level=3]
-    - paragraph: A modern site that looks right on every screen, from a phone to a desktop.
+    - heading "Mobile app" [level=3]
+    - paragraph: iPhone and Android
+    - link "Build my app":
+      - /url: "#contact"
   - article:
-    - heading "Online shops" [level=3]
-    - paragraph: A place for customers to browse and buy from you online.
+    - heading "Online shop" [level=3]
+    - paragraph: Sell and take payments
+    - link "Build my shop":
+      - /url: "#contact"
   - paragraph:
-    - strong: "Also in the box:"
+    - strong: I also do
     - text: backend systems, APIs, cloud hosting, AI features, and looking after it all once it's live.
   - heading "Experience" [level=2]
-  - paragraph: Over 8 years across mobile, web, backend and cloud, in teams from 3 people to more than 30. This is the technical detail behind the story.
+  - paragraph: Over 8 years across mobile, web, backend and cloud, in teams from 3 people to more than 30.
   - paragraph:
     - strong: "Degree:"
     - text: BEngSc in Digital Arts, University of the Witwatersrand

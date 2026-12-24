@@ -3,7 +3,7 @@ import { expect, openHome, test } from './fixtures';
 
 const opacities = (page: Page, step: number) =>
 	page
-		.locator(`.story-shop [data-step="${step}"]`)
+		.locator(`.story-phone [data-step="${step}"]`)
 		.evaluateAll((bricks) => bricks.map((brick) => Number(getComputedStyle(brick).opacity)));
 
 const scrollToStep = (page: Page, step: number) =>
@@ -18,14 +18,14 @@ const scrollToStep = (page: Page, step: number) =>
 const isBuilt = (values: number[]) => values.every((value) => value === 1);
 const isApart = (values: number[]) => values.every((value) => value === 0);
 
-test('scrolling builds the shop, and scrolling back takes it apart', async ({ page }) => {
+test('scrolling builds the app, and scrolling back takes it apart', async ({ page }) => {
 	await openHome(page);
 	await expect.poll(async () => isApart(await opacities(page, 2))).toBe(true);
 	await scrollToStep(page, 2);
 	await expect.poll(async () => isBuilt(await opacities(page, 2))).toBe(true);
 	expect(isApart(await opacities(page, 4))).toBe(true);
-	await scrollToStep(page, 6);
-	await expect.poll(async () => isBuilt(await opacities(page, 6))).toBe(true);
+	await scrollToStep(page, 5);
+	await expect.poll(async () => isBuilt(await opacities(page, 5))).toBe(true);
 	await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
 	await expect.poll(async () => isApart(await opacities(page, 2))).toBe(true);
 });
@@ -33,57 +33,73 @@ test('scrolling builds the shop, and scrolling back takes it apart', async ({ pa
 test('the skip link leaves the story', async ({ page }) => {
 	await openHome(page);
 	await scrollToStep(page, 1);
-	await page.getByRole('link', { name: 'Skip the story' }).click();
-	await expect(page.getByRole('heading', { name: 'What I build' })).toBeInViewport();
+	await page.getByRole('link', { name: 'Skip this part' }).click();
+	await expect(
+		page.getByRole('heading', { name: 'What should I build for you?' })
+	).toBeInViewport();
 });
 
-test('a business name appears on every sign and starts the message', async ({ page }) => {
+const nameField = (page: Page) => page.getByLabel('What will you call it?');
+const messageField = (page: Page) =>
+	page.locator('#contact').getByLabel('What do you have in mind?');
+
+test('an app name appears on every phone and starts the message', async ({ page }) => {
 	await openHome(page);
-	const signs = page.locator('.sign-text');
-	const message = page.locator('#contact').getByLabel('What do you have in mind?');
-	await expect(signs).toHaveText(['Your shop', 'Your shop', 'Your shop']);
-	const name = page.getByLabel('What is your business called?');
-	await name.fill("Joe's <b>Café</b>");
-	await expect(signs).toHaveText(Array(3).fill("Joe's <b>Café</b>"));
-	await expect(message).toHaveValue("My business is called Joe's <b>Café</b>. ");
-	await name.fill('');
-	await expect(signs).toHaveText(Array(3).fill('Your shop'));
-	await expect(message).toHaveValue('');
+	const names = page.locator('.app-name');
+	await expect(names).toHaveText(Array(4).fill('Your app'));
+	await nameField(page).fill("Joe's <b>Café</b>");
+	await expect(names).toHaveText(Array(4).fill("Joe's <b>Café</b>"));
+	await expect(messageField(page)).toHaveValue("I want to call it Joe's <b>Café</b>. ");
+	await nameField(page).fill('');
+	await expect(names).toHaveText(Array(4).fill('Your app'));
+	await expect(messageField(page)).toHaveValue('');
 });
 
-test('any business name fits on the sign', async ({ page }) => {
+test('any app name fits on the screen', async ({ page }) => {
 	await openHome(page);
 	await page.evaluate(() => document.fonts.ready);
-	const sign = page.locator('.story-shop [data-step="6"]');
-	for (const name of ['WWWWWWWWWWWWWWWWWWWWWWWW', 'MZANSI PLUMBING AND SONS', 'Bo']) {
-		await page.getByLabel('What is your business called?').fill(name);
-		await expect(sign.locator('text')).toHaveText(name);
-		const [board, text] = await sign.evaluate((element) => [
-			element.querySelector('polygon')!.getBoundingClientRect().width,
-			element.querySelector('text')!.getBoundingClientRect().width
-		]);
-		expect(text, name).toBeLessThan(board);
+	const name = page.locator('.story-phone .app-name');
+	const longest = 7.1 * 34.64;
+	for (const value of ['WWWWWWWWWWWWWWWWWWWWWWWW', 'MZANSI PLUMBING AND SONS', 'Bo']) {
+		await nameField(page).fill(value);
+		await expect(name).toHaveText(value);
+		const width = await name.evaluate((element) => (element as SVGTextElement).getBBox().width);
+		expect(width, value).toBeLessThan(longest);
 	}
 });
 
-test('a new business name keeps a message the visitor has edited', async ({ page }) => {
+test('a new app name keeps a message the visitor has edited', async ({ page }) => {
 	await openHome(page);
-	const message = page.locator('#contact').getByLabel('What do you have in mind?');
-	await message.fill('I need an online shop for my bakery.');
-	await page.getByLabel('What is your business called?').fill('Bakery');
-	await expect(page.locator('.sign-text').first()).toHaveText('Bakery');
-	await expect(message).toHaveValue('I need an online shop for my bakery.');
+	await messageField(page).fill('I need an online shop for my bakery.');
+	await nameField(page).fill('Bakery');
+	await expect(page.locator('.app-name').first()).toHaveText('Bakery');
+	await expect(messageField(page)).toHaveValue('I need an online shop for my bakery.');
+});
+
+test('each box picks its option in the contact form', async ({ page }) => {
+	await openHome(page);
+	const contact = page.locator('#contact');
+	for (const [button, option] of [
+		['Build my website', 'A website'],
+		['Build my app', 'A mobile app'],
+		['Build my shop', 'An online shop']
+	]) {
+		await page.getByRole('link', { name: button }).click();
+		await expect(contact.getByRole('radio', { name: option })).toBeChecked();
+		await expect(contact.locator('form')).toBeInViewport();
+		await contact.getByRole('radio', { name: 'Not sure yet' }).check();
+	}
 });
 
 test.describe('with reduced motion', () => {
 	test.use({ contextOptions: { reducedMotion: 'reduce' } });
-	test('the shop is already built', async ({ page }) => {
+	test('the app is already built', async ({ page }) => {
 		await openHome(page);
-		for (const step of [1, 2, 3, 4, 5, 6]) expect(isBuilt(await opacities(page, step))).toBe(true);
+		for (const step of [1, 2, 3, 4, 5]) expect(isBuilt(await opacities(page, step))).toBe(true);
 	});
 });
 
-test('every shop in the first section shows whole', async ({ page }) => {
+test('the first section shows the whole phone beside the text', async ({ page }) => {
 	for (const [width, height] of [
 		[390, 844],
 		[900, 700],
@@ -95,10 +111,12 @@ test('every shop in the first section shows whole', async ({ page }) => {
 		await openHome(page);
 		const gaps = await page.locator('.hero').evaluate((hero) => {
 			const section = hero.getBoundingClientRect();
-			return [...hero.querySelectorAll('.hero-steps svg')].map((svg) => {
-				const model = svg.getBoundingClientRect();
-				return Math.min(section.bottom - model.bottom, section.right - model.right);
-			});
+			const phone = hero.querySelector('.hero-phone')!.getBoundingClientRect();
+			return [
+				phone.left - section.left,
+				section.right - phone.right,
+				section.bottom - phone.bottom
+			];
 		});
 		expect(Math.min(...gaps), `${width}x${height}`).toBeGreaterThan(0);
 	}

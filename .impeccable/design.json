@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 2,
-	"generatedAt": "2026-12-24T17:54:24.112361+00:00",
+	"generatedAt": "2026-12-24T18:20:28.334499+00:00",
 	"title": "Design System: Mugi Khan",
 	"extensions": {
 		"colorMeta": {
@@ -166,7 +166,7 @@
 			},
 			"numeral": {
 				"displayName": "Numeral",
-				"purpose": "Years and step numbers."
+				"purpose": "Step numbers."
 			},
 			"title": {
 				"displayName": "Title",
@@ -211,7 +211,7 @@
 			"kind": "button",
 			"refersTo": "button-primary",
 			"description": "The main action.",
-			"html": "<button class=\"ds-button\">Start with your idea</button>",
+			"html": "<button class=\"ds-button\">Tell me your idea</button>",
 			"css": ".ds-button{font-family:'M PLUS Rounded 1c',sans-serif;padding:1rem 1.75rem;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:900;font-size:1.375rem;transition:background-color .2s,transform .2s cubic-bezier(.16,1,.3,1)}.ds-button:hover{background:var(--red-dark)}.ds-button:active{transform:translateY(3px)}.ds-button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}"
 		},
 		{
@@ -226,31 +226,31 @@
 			"name": "Navigation link",
 			"kind": "nav",
 			"description": "A header link.",
-			"html": "<a class=\"ds-nav\" href=\"#\">My story</a>",
+			"html": "<a class=\"ds-nav\" href=\"#\">How it works</a>",
 			"css": ".ds-nav{font-family:'M PLUS Rounded 1c',sans-serif;color:var(--ink);font-weight:700;text-decoration:underline 3px transparent;text-underline-offset:.35em}.ds-nav:hover{text-decoration-color:var(--ink)}.ds-nav:focus-visible{outline:4px solid var(--ink);outline-offset:3px}"
 		},
 		{
-			"name": "Parts box",
+			"name": "Service box",
 			"kind": "card",
-			"refersTo": "parts-box",
-			"description": "The list of parts in the first section.",
-			"html": "<div class=\"ds-parts\">Parts you need <strong>1×</strong> Mugi Khan</div>",
-			"css": ".ds-parts{font-family:'M PLUS Rounded 1c',sans-serif;padding:1rem 1.25rem;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:18px;font-weight:700}.ds-parts strong{display:block;font-size:3.25rem;line-height:1;font-weight:900}"
+			"refersTo": "service-box",
+			"description": "The front of a toy box for one service.",
+			"html": "<div class=\"ds-box\"><strong>Website</strong> Looks right on every screen</div>",
+			"css": ".ds-box{font-family:'M PLUS Rounded 1c',sans-serif;padding:1.1rem 1.4rem 1.4rem;background:var(--sky);color:var(--ink);border:4px solid var(--ink);font-weight:700}.ds-box strong{display:block;font-size:2.75rem;line-height:1.04;font-weight:900;letter-spacing:-.035em}"
 		},
 		{
 			"name": "Build step",
 			"kind": "custom",
-			"description": "One dated step in the story.",
-			"html": "<h3 class=\"ds-step\"><span>2018</span> The base</h3>",
+			"description": "One numbered step in the build section.",
+			"html": "<h3 class=\"ds-step\"><span>1</span> The plan</h3>",
 			"css": ".ds-step{font-family:'M PLUS Rounded 1c',sans-serif;margin:0;color:var(--ink);font-weight:900;font-size:2.6rem;line-height:1.04;letter-spacing:-.035em}.ds-step span{display:block;font-size:8rem;line-height:.95}"
 		}
 	],
 	"narrative": {
 		"northStar": "The Building Instructions",
-		"overview": "The site looks like the booklet inside a box of toy bricks. Each section is one flat page of colour. Brick models carry the pictures, and large numbers show the order.",
+		"overview": "The site looks like the booklet inside a box of toy bricks. Each section is one flat page of colour. Modern devices carry the pictures, with apps and websites built from bricks on their screens. Large numbers show the order.",
 		"keyCharacteristics": [
 			"One flat colour fills each section.",
-			"Isometric bricks with navy outlines are the only illustration.",
+			"Isometric devices and bricks with navy outlines are the only illustration.",
 			"One rounded typeface does every job, at weights 500, 700, and 900."
 		],
 		"rules": [
@@ -261,8 +261,9 @@
 			}
 		],
 		"dos": [
-			"Do build new illustrations from `BrickModel`.",
-			"Do keep the finished shop visible with reduced motion and without JavaScript."
+			"Do build new illustrations with `createDrawing` and `BrickModel`.",
+			"Do show every model whole.",
+			"Do keep the finished phone visible with reduced motion and without JavaScript."
 		],
 		"donts": [
 			"Don't use the LEGO name, logo, or figures.",
@@ -273,6 +274,6 @@
 	"designMdFingerprint": {
 		"algorithm": "sha256",
 		"normalization": "lf-v1",
-		"digest": "dd1e3d4e0ccdc60473e8307dc4efe33594b2917e6c92e4bbd80b0d0767f72ad9"
+		"digest": "b873a219562714997f5dde146ffffb0613edb6976eebd53d78af57e44ced827c"
 	}
 }

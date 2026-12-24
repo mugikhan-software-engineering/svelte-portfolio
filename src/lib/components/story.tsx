@@ -1,42 +1,33 @@
 import { useEffect, useRef } from 'react';
-import { shop } from '#lib/bricks.ts';
+import { phone } from '#lib/brick_models.ts';
 import { BrickModel } from '#lib/components/brick_model.tsx';
 
 const steps = [
 	{
-		year: '2018',
-		part: 'The base',
-		story:
-			'At Dynex.IT I built the company website and mobile apps, and connected them to the systems behind them.',
-		forYou: 'Your website and your app can come from the same person.'
+		title: 'The plan',
+		body: 'You tell me what you need. I turn it into a clear plan, and you know what gets built before I start.',
+		detail: 'It is much easier to move a box on a plan than in a finished app.'
 	},
 	{
-		year: '2021',
-		part: 'The walls',
-		story:
-			"At Entelect I built banking apps for Standard Bank's business customers, on iPhone and Android.",
-		forYou: 'An app from someone who has built for a bank.'
+		title: 'The screens',
+		body: 'What your customers see and tap. It should make sense the first time they open it.',
+		detail: 'Clear words, big buttons, and one obvious next step on every screen.'
 	},
 	{
-		year: '2023',
-		part: 'The door and the counter',
-		story:
-			'For Old Mutual I worked on the SMEgo platform. I reworked older code to make it faster and easier to change.',
-		forYou: 'Already have a website or an app? I can pick it up and improve it.'
+		title: 'The data',
+		body: 'Everything stays up to date, on every phone and every screen.',
+		detail:
+			'Orders, stock and customer details live in one place, so you always see the same numbers.'
 	},
 	{
-		year: '2024',
-		part: 'The roof',
-		story:
-			'At JourneyApps I built tools that keep data in sync across phones and the web. Other developers build their apps with them.',
-		forYou: 'I know how to keep every phone and screen up to date.'
+		title: 'The payments',
+		body: 'Customers can order and pay, and you can see what came in.',
+		detail: 'The fewer taps it takes to pay, the better.'
 	},
 	{
-		year: '2025',
-		part: 'The shopfront',
-		story:
-			'At Bash, where I work today, I build the apps that run the till, the kiosk and the shop floor. I led the work on in-store payments.',
-		forYou: 'I know how a shop sells and takes payment, because I build that every day.'
+		title: 'The launch',
+		body: 'Your app goes live with your name on it.',
+		detail: 'After that, I can look after it and add new parts as you grow.'
 	}
 ];
 
@@ -56,57 +47,52 @@ function useBuildOnScroll(section: React.RefObject<HTMLElement | null>) {
 }
 
 interface Props {
-	sign: string;
-	businessName: string;
-	onBusinessNameChange: (name: string) => void;
+	appName: string;
+	typedName: string;
+	onNameChange: (name: string) => void;
 }
 
-export function Story({ sign, businessName, onBusinessNameChange }: Props) {
+export function Story({ appName, typedName, onNameChange }: Props) {
 	const section = useRef<HTMLElement>(null);
 	useBuildOnScroll(section);
 
 	return (
-		<section id="story" ref={section} className="story">
-			<h2 className="story-title">Eight years of work, in six steps</h2>
+		<section id="how-it-works" ref={section} className="story">
+			<header className="story-intro">
+				<h2>How your app comes together</h2>
+				<p>Five parts, one person. Websites and online shops go together the same way.</p>
+			</header>
 
 			<div className="story-stage">
-				<BrickModel bricks={shop} sign={sign} isAnimated className="story-shop" />
+				<BrickModel model={phone} name={appName} className="story-phone" />
 				<a href="#services" className="story-skip">
-					Skip the story
+					Skip this part
 				</a>
 			</div>
 
 			<ol className="story-steps">
-				{steps.map(({ year, part, story, forYou }, i) => (
-					<li key={year} className="story-step" data-builds={i + 1}>
+				{steps.map(({ title, body, detail }, i) => (
+					<li key={title} className="story-step" data-builds={i + 1}>
 						<h3>
-							<span className="story-year">{year}</span> {part}
+							<span className="story-number">{i + 1}</span> {title}
 						</h3>
-						<p>{story}</p>
-						<p className="story-for-you">
-							<strong>For you:</strong> {forYou}
-						</p>
+						<p>{body}</p>
+						{i === steps.length - 1 && (
+							<label className="field">
+								What will you call it?
+								<input
+									type="text"
+									maxLength={24}
+									autoComplete="off"
+									placeholder="Your app"
+									value={typedName}
+									onChange={(event) => onNameChange(event.target.value)}
+								/>
+							</label>
+						)}
+						<p className="story-detail">{detail}</p>
 					</li>
 				))}
-				<li className="story-step" data-builds={steps.length + 1}>
-					<h3>
-						<span className="story-year">Now</span> Your name on the sign
-					</h3>
-					<label className="field">
-						What is your business called?
-						<input
-							type="text"
-							maxLength={24}
-							autoComplete="organization"
-							placeholder="Your shop"
-							value={businessName}
-							onChange={(event) => onBusinessNameChange(event.target.value)}
-						/>
-					</label>
-					<a href="#contact" className="button">
-						Tell me about it
-					</a>
-				</li>
 			</ol>
 		</section>
 	);

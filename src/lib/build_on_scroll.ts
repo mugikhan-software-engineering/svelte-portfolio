@@ -12,7 +12,7 @@ async function pageIsStill() {
 	}
 }
 
-/** Drops each part of the shop into place as its step scrolls into view. */
+/** Drops each part of the app into place as its step scrolls into view. */
 export function buildOnScroll(section: HTMLElement) {
 	let isStopped = false;
 	const media = gsap.matchMedia(section);
@@ -26,14 +26,14 @@ export function buildOnScroll(section: HTMLElement) {
 		if (isStopped) return;
 		media.add(conditions, ({ conditions: matches }) => {
 			if (!matches?.isMoving) return;
-			// On a narrow screen the text sits below the shop, so each part must land earlier.
+			// On a narrow screen the text sits below the phone, so each part must land earlier.
 			const [start, end] = matches.isWide ? ['top 85%', 'top 30%'] : ['top 105%', 'top 62%'];
-			for (const step of section.querySelectorAll<HTMLElement>('.story-step')) {
-				gsap.from(`.story-shop [data-step="${step.dataset.builds}"]`, {
+			for (const step of section.querySelectorAll<HTMLElement>('.story-step:not(:first-child)')) {
+				gsap.from(`.story-phone [data-step="${step.dataset.builds}"]`, {
 					y: -260,
 					opacity: 0,
 					ease: 'power3.out',
-					stagger: 0.12,
+					stagger: 0.06,
 					scrollTrigger: { trigger: step, start, end, scrub: 0.4 }
 				});
 			}

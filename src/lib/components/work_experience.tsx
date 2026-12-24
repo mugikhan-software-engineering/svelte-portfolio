@@ -7,7 +7,7 @@ export function WorkExperience() {
 				<h2>Experience</h2>
 				<p>
 					Over 8 years across mobile, web, backend and cloud, in teams from 3 people to more than
-					30. This is the technical detail behind the story.
+					30.
 				</p>
 				<p>
 					<strong>Degree:</strong> BEngSc in Digital Arts, University of the Witwatersrand

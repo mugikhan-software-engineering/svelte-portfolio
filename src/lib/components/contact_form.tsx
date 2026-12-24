@@ -2,7 +2,7 @@ import { useForm, useStore } from '@tanstack/react-form';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { AtSignIcon, Send } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type ComponentProps } from 'react';
-import { shop } from '#lib/bricks.ts';
+import { phone } from '#lib/brick_models.ts';
 import { BrickModel } from '#lib/components/brick_model.tsx';
 import { GithubIcon } from '#lib/components/github_icon.tsx';
 import { LinkedinIcon } from '#lib/components/linkedin_icon.tsx';
@@ -91,13 +91,20 @@ function SentMessage({ contact, onReset }: { contact: Contact; onReset: () => vo
 	);
 }
 
-const introduce = (businessName: string) =>
-	businessName.trim() && `My business is called ${businessName.trim()}. `;
+const introduce = (typedName: string) =>
+	typedName.trim() && `I want to call it ${typedName.trim()}. `;
 
-export function ContactForm({ sign, businessName }: { sign: string; businessName: string }) {
+interface Props {
+	appName: string;
+	typedName: string;
+	/** A new object for each choice, so the same choice can apply twice. */
+	choice?: { service: Contact['service'] };
+}
+
+export function ContactForm({ appName, typedName, choice }: Props) {
 	const formElement = useRef<HTMLFormElement>(null);
 	const turnstile = useRef<TurnstileInstance>(null);
-	const [sent, setSent] = useState<Contact>();
+	const [sent, setSent] = useState<{ contact: Contact; choice: Props['choice'] }>();
 	const [failure, setFailure] = useState('');
 
 	const form = useForm({
@@ -117,7 +124,7 @@ export function ContactForm({ sign, businessName }: { sign: string; businessName
 			}
 			const { success, description } = await sendContact(value, token);
 			if (success) {
-				setSent(value);
+				setSent({ contact: value, choice });
 				form.reset();
 				return;
 			}
@@ -131,13 +138,17 @@ export function ContactForm({ sign, businessName }: { sign: string; businessName
 
 	const introduction = useRef('');
 	useEffect(() => {
-		const next = introduce(businessName);
+		const next = introduce(typedName);
 		// Keep a message the visitor has already edited.
 		if (form.getFieldValue('message') === introduction.current) {
 			form.setFieldValue('message', next);
 		}
 		introduction.current = next;
-	}, [businessName, form]);
+	}, [typedName, form]);
+
+	useEffect(() => {
+		if (choice) form.setFieldValue('service', choice.service);
+	}, [choice, form]);
 
 	const errorFor = (meta: { errors: ({ message: string } | undefined)[] }) =>
 		hasTriedToSend ? meta.errors[0]?.message : undefined;
@@ -170,11 +181,11 @@ export function ContactForm({ sign, businessName }: { sign: string; businessName
 						<span>GitHub</span>
 					</a>
 				</div>
-				<BrickModel bricks={shop} sign={sign} className="contact-shop" />
+				<BrickModel model={phone} name={appName} isBelowFold className="contact-phone" />
 			</div>
 
-			{sent ? (
-				<SentMessage contact={sent} onReset={() => setSent(undefined)} />
+			{sent?.choice === choice && sent ? (
+				<SentMessage contact={sent.contact} onReset={() => setSent(undefined)} />
 			) : (
 				<form
 					ref={formElement}

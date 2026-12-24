@@ -75,8 +75,7 @@ svg {
 	overflow: visible;
 }
 
-.sign-text {
-	font-weight: 900;
+.app-name {
 	letter-spacing: -0.02em;
 }
 

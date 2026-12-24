@@ -1,68 +1,132 @@
 .services {
-	padding: var(--section-space) var(--gutter);
-	background: var(--green);
+	padding: var(--section-space) 0 0;
+	background: #fff;
 }
 
-.services-models {
+.services h2 {
+	padding-inline: var(--gutter);
+}
+
+.shelf {
 	display: grid;
-	gap: 3.5rem;
-	margin-top: 3rem;
+	gap: 4rem;
+	padding: 4.5rem calc(var(--gutter) + 30px) 0 var(--gutter);
 }
 
-.services article {
-	display: grid;
-	justify-items: start;
-	gap: 0.75rem;
+/* The lid and side fold back from the front face, which keeps a full border. */
+.box {
+	--depth: 30px;
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	height: 32rem;
+	padding: 1.1rem 1.4rem 1.4rem;
+	border: 4px solid var(--ink);
+	background: var(--front);
 }
 
-.services article svg {
-	height: 15rem;
-	max-width: 100%;
+.box::before,
+.box::after {
+	content: '';
+	position: absolute;
+	inset: calc(-4px - var(--depth)) calc(-4px - var(--depth)) -4px -4px;
+	pointer-events: none;
 }
 
-.services h3 {
-	margin-top: 0.75rem;
-	font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+.box::before {
+	background: var(--ink);
+	clip-path: polygon(
+		0 var(--depth),
+		var(--depth) 0,
+		100% 0,
+		100% calc(100% - var(--depth)),
+		calc(100% - var(--depth)) 100%,
+		calc(100% - var(--depth)) var(--depth)
+	);
 }
 
-.services article p {
-	max-width: 26rem;
+.box::after {
+	background:
+		linear-gradient(
+				to bottom right,
+				var(--lid) calc(50% - 2px),
+				var(--ink) calc(50% - 2px) calc(50% + 2px),
+				var(--side) calc(50% + 2px)
+			)
+			top right / var(--depth) var(--depth) no-repeat,
+		linear-gradient(var(--side), var(--side)) right / var(--depth) 100% no-repeat,
+		var(--lid);
+	clip-path: polygon(
+		5.7px var(--depth),
+		calc(var(--depth) + 1.7px) 4px,
+		calc(100% - 4px) 4px,
+		calc(100% - 4px) calc(100% - var(--depth) - 2px),
+		calc(100% - var(--depth)) calc(100% - 6px),
+		calc(100% - var(--depth)) var(--depth)
+	);
+}
+
+.box-website {
+	--front: var(--sky);
+	--lid: #8fd8ff;
+	--side: #4aa3d6;
+}
+
+.box-app {
+	--front: var(--green);
+	--lid: #5fd492;
+	--side: #249a55;
+}
+
+.box-shop {
+	--front: var(--yellow);
+	--lid: #ffe25c;
+	--side: #cfab00;
+}
+
+.box h3 {
+	font-size: clamp(1.7rem, 3vw, 2.75rem);
+}
+
+.box p {
 	font-weight: 700;
+}
+
+.box svg {
+	flex: 1;
+	min-height: 0;
+	width: 100%;
+	margin-block: 0.75rem 1rem;
+}
+
+.box .button {
+	font-size: 1.15rem;
+	padding: 0.75rem 1.2rem;
+	white-space: nowrap;
 }
 
 .services-more {
-	max-width: 52rem;
-	margin-top: clamp(3rem, 6vw, 5rem);
-	font-size: clamp(1.375rem, 2.4vw, 2rem);
-	font-weight: 700;
-	line-height: 1.35;
+	padding: 1.5rem var(--gutter);
+	background: var(--ink);
+	color: #fff;
+	font-size: 1.25rem;
+	line-height: 1.4;
 }
 
 @media (min-width: 900px) {
-	.services-models {
-		grid-template-columns: 0.8fr 1.35fr 1fr;
+	.shelf {
+		grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.05fr) minmax(0, 1.25fr);
 		align-items: end;
-		gap: 2.5rem;
+		column-gap: clamp(3.25rem, 5vw, 4.5rem);
 	}
 
-	.services article {
-		grid-template-rows: 1fr auto 5rem;
+	.box-website {
+		height: 34rem;
 	}
 
-	.services article svg {
-		align-self: end;
-		height: auto;
-	}
-
-	.service-apps svg {
-		width: 50%;
-	}
-
-	.service-websites svg {
-		width: 66%;
-	}
-
-	.service-shops svg {
-		width: 66%;
+	.box-app {
+		height: 37rem;
 	}
 }

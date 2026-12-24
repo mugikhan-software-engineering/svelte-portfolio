@@ -55,7 +55,7 @@ test('unknown pages show the 404 page and link home', async ({ page, browserErro
 		await page.getByRole('link', { name: 'Back to home' }).click();
 		await expect(page).toHaveURL('/', { timeout: 1000 });
 	}).toPass();
-	await expect(page.getByRole('heading', { level: 1 })).toContainText('Your business');
+	await expect(page.getByRole('heading', { level: 1 })).toContainText('You bring the idea');
 	const expected = browserErrors.findIndex((error) => error.includes('404'));
 	if (expected >= 0) browserErrors.splice(expected, 1);
 });
@@ -75,7 +75,7 @@ test.describe('without JavaScript', () => {
 	test.use({ javaScriptEnabled: false });
 	test('the server renders every section', async ({ page }) => {
 		await page.goto('/');
-		for (const id of ['story', 'services', 'experience', 'contact']) {
+		for (const id of ['how-it-works', 'services', 'experience', 'contact']) {
 			await expect(page.locator(`#${id} h2`).first()).toBeAttached();
 		}
 		await expect(page.locator('.job')).toHaveCount(4);

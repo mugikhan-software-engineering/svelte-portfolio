@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { MenuIcon, XIcon } from 'lucide-react';
 
 const navLinks = [
-	{ href: '/#story', label: 'My story' },
+	{ href: '/#how-it-works', label: 'How it works' },
 	{ href: '/#services', label: 'What I build' },
 	{ href: '/#experience', label: 'Experience' },
 	{ href: '/#contact', label: 'Get in touch' }

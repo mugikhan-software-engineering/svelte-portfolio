@@ -1,7 +1,7 @@
 import { expect, openHome, test } from './fixtures';
 
 const sections = {
-	'My story': '#story',
+	'How it works': '#how-it-works',
 	'What I build': '#services',
 	Experience: '#experience',
 	'Get in touch': '#contact'
@@ -23,14 +23,14 @@ for (const [name, target] of Object.entries(sections)) {
 
 test('hero button scrolls to the contact form', async ({ page }) => {
 	await openHome(page);
-	await page.getByRole('link', { name: 'Start with your idea' }).click();
+	await page.getByRole('link', { name: 'Tell me your idea' }).click();
 	await expect(page.locator('#contact form')).toBeInViewport();
 });
 
 test('mobile menu opens and closes', async ({ page, isMobile }) => {
 	test.skip(!isMobile, 'The menu button shows only on small screens');
 	await openHome(page);
-	const link = page.locator('.site-header').getByRole('link', { name: 'My story' });
+	const link = page.locator('.site-header').getByRole('link', { name: 'How it works' });
 	await expect(link).toBeHidden();
 	await page.getByRole('button', { name: 'Open menu' }).click();
 	await expect(link).toBeVisible();

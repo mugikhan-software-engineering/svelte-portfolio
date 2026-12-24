@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, openHome, test } from './fixtures';
 
-// Reduced motion shows the finished shop, so the capture does not depend on scroll timing.
+// Reduced motion shows the finished phone, so the capture does not depend on scroll timing.
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
 const footerText = (page: Page) => page.locator('.site-footer > div');

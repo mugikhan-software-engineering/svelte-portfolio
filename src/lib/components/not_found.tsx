@@ -1,8 +1,6 @@
 import { Link } from '@tanstack/react-router';
-import { shop } from '#lib/bricks.ts';
+import { phone } from '#lib/brick_models.ts';
 import { BrickModel } from '#lib/components/brick_model.tsx';
-
-const unfinishedShop = shop.filter(({ step = 0 }) => step <= 2);
 
 export function NotFound() {
 	return (
@@ -14,7 +12,7 @@ export function NotFound() {
 					Back to home
 				</Link>
 			</div>
-			<BrickModel bricks={unfinishedShop} />
+			<BrickModel model={phone} lastStep={2} />
 		</section>
 	);
 }

@@ -8,20 +8,20 @@ related_targets: []
 # Homepage
 
 - **Mode:** persuade. **Audience:** small local businesses first, hiring managers second.
-- **Job:** understand the offer, see the journey behind it, and send an enquiry.
-- **Proof:** the four jobs in `src/lib/experience.ts`. No client projects or quotes exist, so the page shows none.
-- **Constraints:** no portrait photo for now. No LEGO name, logo, or figures. The story never blocks scrolling, and a skip link stays in view. Reduced motion shows the finished shop.
+- **Job:** understand the offer, see how a project comes together, and send an enquiry.
+- **Proof:** the four jobs in `src/lib/experience.ts`. No client projects or quotes exist, so the page shows none. Employers appear only in the experience section.
+- **Constraints:** no portrait photo for now. No LEGO name, logo, or figures. The build section never blocks scrolling, and a skip link stays in view. Reduced motion shows the finished phone. Every model shows whole.
 - **Untouched:** name, contact details, the dedication, server validation, and CAPTCHA.
 
 ## Direction contract
 
-- **THESIS:** The page is a toy-brick instruction booklet. Mugi's jobs are the steps that build the visitor's shop. It refuses the dark developer portfolio with skill badges.
-- **OWN-WORLD:** Flat fields of sky, yellow, green, white, and blue. Isometric bricks with navy outlines. Heavy rounded type, large step numbers, and white parts boxes with navy borders.
-- **STORY:** The visitor sees a shop built by one person, learns what each job adds, puts their own name on the sign, and writes a message.
-- **FIRST VIEWPORT:** An 88px headline top left, a red action below it, and a parts box top right that lists "1× Your idea" and "1× Mugi Khan". Three shops grow along the bottom, and the largest runs off the bottom right.
-- **FORM:** Grounded candidate 1 of 7, second hand. seed:4f677ab13d15c561
+- **THESIS:** The page is a toy-brick instruction booklet. Five steps build the visitor's app on a modern phone. It refuses the dark developer portfolio with skill badges, and any picture that is not tech.
+- **OWN-WORLD:** Flat fields of sky, yellow, green, white, and blue. Isometric phones, laptops, and tablets with brick-built screens and navy outlines. Heavy rounded type, large step numbers, and toy boxes on a shelf.
+- **STORY:** The visitor sees an app built by one person, learns what each part does, names the app, picks a box, and writes a message.
+- **FIRST VIEWPORT:** An 88px headline top left, with the offer and a red action below it. A large phone lies at the bottom right, and its last two parts hover above the screen.
+- **FORM:** Dealt structure 1 of 3, chosen by the user after a full-page preview. seed:48c42eebdf2e24b0
 - **FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 
 ## Signature interaction
 
-Bricks drop into place as the visitor scrolls. The visitor types a business name, and it appears on the shop sign and in the message.
+Bricks drop into place as the visitor scrolls. The visitor types an app name, and it appears on every phone and in the message.
