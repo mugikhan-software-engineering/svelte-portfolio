@@ -16,20 +16,16 @@ export function Hero() {
 
 	return (
 		<section className="hero-section">
-			{/* Animated background layers */}
 			<div className="hero-bg-layer"></div>
 			<div className="hero-gradient-overlay"></div>
 
-			{/* Floating geometric elements */}
 			<div className="floating-elements" aria-hidden="true">
 				<div className="float-element float-1"></div>
 				<div className="float-element float-2"></div>
 				<div className="float-element float-3"></div>
 			</div>
 
-			{/* Main hero content - single column, centered */}
 			<div className="hero-content">
-				{/* Orbiting service icons at top */}
 				<div className={mounted ? 'hero-visual animate-in' : 'hero-visual'}>
 					<div className="visual-container">
 						<div className="orbit-container">
@@ -45,21 +41,17 @@ export function Hero() {
 								</div>
 							))}
 						</div>
-						{/* Center glow */}
 						<div className="center-glow"></div>
 					</div>
 				</div>
 
-				{/* Text content below */}
 				<div className={mounted ? 'hero-text-container animate-in' : 'hero-text-container'}>
-					{/* Eyebrow text */}
 					<div className="eyebrow">
 						<span className="eyebrow-line"></span>
 						<span className="eyebrow-text">Fullstack Developer</span>
 						<span className="eyebrow-line"></span>
 					</div>
 
-					{/* Main heading */}
 					<h1 className="hero-heading">
 						<span className="greeting">Hi, I&apos;m</span>{' '}
 						<span className="name-wrapper">
@@ -68,14 +60,12 @@ export function Hero() {
 						</span>
 					</h1>
 
-					{/* Tagline */}
 					<p className="hero-tagline">
 						I craft <span className="highlight">mobile</span>,{' '}
 						<span className="highlight">web</span>, and <span className="highlight">backend</span>{' '}
 						experiences that solve real problems.
 					</p>
 
-					{/* CTA Buttons */}
 					<div className="hero-cta">
 						<a href="#contact" onClick={scrollToTarget} className="cta-primary">
 							<span>Let&apos;s Work Together</span>
@@ -96,7 +86,6 @@ export function Hero() {
 				</div>
 			</div>
 
-			{/* Scroll indicator */}
 			<div className={mounted ? 'scroll-indicator animate-in' : 'scroll-indicator'}>
 				<a href="#about" onClick={scrollToTarget} aria-label="Scroll to about section">
 					<div className="scroll-mouse">

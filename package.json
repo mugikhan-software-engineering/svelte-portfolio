@@ -15,7 +15,6 @@
 		"postinstall": "patch-package --error-on-fail",
 		"lint": "oxfmt --check && oxlint",
 		"preview": "vite preview",
-		"sso": "aws sso login --sso-session=mugi",
 		"test:e2e": "playwright test"
 	},
 	"devDependencies": {

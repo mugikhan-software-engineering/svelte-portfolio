@@ -44,7 +44,6 @@ export function Services() {
 	return (
 		<div className="services-section">
 			<div className={mounted ? 'services-container animate-in' : 'services-container'} ref={ref}>
-				{/* Primary Services - Mobile & Web */}
 				<div className="primary-services">
 					{primaryServices.map((service, i) => (
 						<div
@@ -72,7 +71,6 @@ export function Services() {
 					))}
 				</div>
 
-				{/* Secondary Services Grid */}
 				<div className="secondary-services">
 					<div className="secondary-header">
 						<span className="header-line"></span>

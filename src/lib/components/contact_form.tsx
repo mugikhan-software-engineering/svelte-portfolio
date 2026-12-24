@@ -174,7 +174,6 @@ export function ContactForm() {
 				</div>
 			</form>
 
-			{/* Social Links */}
 			<div className="social-links">
 				<a href="mailto:mugikhan@gmail.com" className="social-link">
 					<AtSignIcon size={24} /> <span>Email</span>

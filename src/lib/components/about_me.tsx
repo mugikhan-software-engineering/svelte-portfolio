@@ -29,7 +29,6 @@ export function AboutMe() {
 	return (
 		<div className="about-section">
 			<div className={mounted ? 'about-container animate-in' : 'about-container'}>
-				{/* Main Introduction */}
 				<div className="intro-card">
 					<div className="intro-header">
 						<div className="intro-accent"></div>
@@ -42,9 +41,7 @@ export function AboutMe() {
 					</div>
 				</div>
 
-				{/* Info Cards Grid */}
 				<div className="info-grid">
-					{/* Location Card */}
 					<div className="info-card" style={{ '--delay': '0.1s' }}>
 						<div className="card-icon-wrapper" style={{ '--card-color': '#5ba9fd' }}>
 							<MapPinIcon size={24} />
@@ -55,7 +52,6 @@ export function AboutMe() {
 						</div>
 					</div>
 
-					{/* Education Card */}
 					<div className="info-card" style={{ '--delay': '0.2s' }}>
 						<div className="card-icon-wrapper" style={{ '--card-color': '#3781d9' }}>
 							<GraduationCapIcon size={24} />
@@ -67,7 +63,6 @@ export function AboutMe() {
 						</div>
 					</div>
 
-					{/* Contact Card */}
 					<div className="info-card" style={{ '--delay': '0.3s' }}>
 						<div className="card-icon-wrapper" style={{ '--card-color': '#FF9900' }}>
 							<MailIcon size={24} />
@@ -81,7 +76,6 @@ export function AboutMe() {
 						</div>
 					</div>
 
-					{/* Interests Card */}
 					<div className="info-card" style={{ '--delay': '0.4s' }}>
 						<div className="card-icon-wrapper" style={{ '--card-color': '#FA7343' }}>
 							<HeartIcon size={24} />

@@ -18,7 +18,6 @@ export function Header() {
 	return (
 		<header className="header-container sticky top-0 z-50">
 			<nav className="header-nav">
-				{/* Logo */}
 				<Link to="/" className="logo-link">
 					<img
 						alt="Mugi Khan - Fullstack Developer"
@@ -28,7 +27,6 @@ export function Header() {
 					/>
 				</Link>
 
-				{/* Desktop Navigation */}
 				<div className="desktop-nav">
 					{navLinks.map((link) => (
 						<a
@@ -42,7 +40,6 @@ export function Header() {
 					))}
 				</div>
 
-				{/* Mobile Menu Button */}
 				<button
 					className="mobile-menu-btn"
 					onClick={() => setMobileMenuOpen((open) => !open)}
@@ -53,7 +50,6 @@ export function Header() {
 				</button>
 			</nav>
 
-			{/* Mobile Navigation Overlay */}
 			{mobileMenuOpen && (
 				<button
 					className="mobile-overlay"
@@ -62,7 +58,6 @@ export function Header() {
 				></button>
 			)}
 
-			{/* Mobile Navigation Panel */}
 			<div className={mobileMenuOpen ? 'mobile-nav mobile-nav-open' : 'mobile-nav'}>
 				<div className="mobile-nav-content">
 					{navLinks.map((link, i) => (
