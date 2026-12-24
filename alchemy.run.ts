@@ -26,6 +26,8 @@ export default Alchemy.Stack(
 		const site = yield* AWS.Website.SvelteKit('Site', {
 			server: 'function',
 			domain: domains[stage],
+			// Pages from the old server need the old files until the new server is live.
+			assets: { purge: false },
 			env: {
 				CONTACT_EMAIL: contactEmail,
 				EMAIL_TEMPLATE: emailTemplate,
