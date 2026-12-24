@@ -15,7 +15,7 @@ test('home page looks the same', async ({ page }) => {
 	await settle(page);
 	await expect(page).toHaveScreenshot('home.png', {
 		fullPage: true,
-		mask: [page.locator('footer p')]
+		mask: [page.locator('footer .text-md')]
 	});
 });
 
@@ -28,6 +28,6 @@ test('footer dialog looks the same', async ({ page }) => {
 test('404 page looks the same', async ({ page, browserErrors }) => {
 	await page.goto('/does-not-exist');
 	await page.evaluate(() => document.fonts.ready);
-	await expect(page).toHaveScreenshot('not-found.png', { mask: [page.locator('footer p')] });
+	await expect(page).toHaveScreenshot('not-found.png', { mask: [page.locator('footer .text-md')] });
 	browserErrors.length = 0;
 });

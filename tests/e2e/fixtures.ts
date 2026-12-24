@@ -19,7 +19,8 @@ export const test = base.extend<{ browserErrors: string[] }>({
 			const errors: string[] = [];
 			page.on('pageerror', (error) => errors.push(error.message));
 			page.on('console', (message) => {
-				if (message.type() === 'error') errors.push(message.text());
+				const failedHydration = message.text().includes('Failed to hydrate');
+				if (message.type() === 'error' || failedHydration) errors.push(message.text());
 			});
 			await page.route(
 				(url) => url.origin !== baseURL,
