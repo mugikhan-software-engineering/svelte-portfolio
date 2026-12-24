@@ -7,9 +7,9 @@
 @import '@fontsource/montserrat';
 
 [data-theme='terminus'] {
-	--heading-font-family: 'Montserrat', sans-serif;
-	--base-font-family: 'Montserrat', sans-serif;
-	--anchor-font-family: 'inherit';
+	--typo-heading--font-family: 'Montserrat', sans-serif;
+	--typo-base--font-family: 'Montserrat', sans-serif;
+	--typo-anchor--font-family: 'inherit';
 }
 
 @custom-variant dark (&:where(.dark, .dark *));

@@ -23,8 +23,8 @@
 	"devDependencies": {
 		"@aws-sdk/client-sesv2": "^3.1197.0",
 		"@playwright/test": "^1.66.1",
-		"@skeletonlabs/skeleton": "^4.15.2",
-		"@skeletonlabs/skeleton-svelte": "^4.15.2",
+		"@skeletonlabs/skeleton": "^5.0.7",
+		"@skeletonlabs/skeleton-svelte": "^5.0.7",
 		"@sveltejs/enhanced-img": "^1.0.2",
 		"@sveltejs/kit": "^3.7.0",
 		"@sveltejs/vite-plugin-svelte": "^7.4.0",
@@ -44,7 +44,7 @@
 	"type": "module",
 	"dependencies": {
 		"@fontsource/montserrat": "^5.3.1",
-		"@lucide/svelte": "^0.562.0",
+		"@lucide/svelte": "^1.96.0",
 		"@tailwindcss/vite": "^4.3.5",
 		"highlight.js": "^11.13.0",
 		"sst": "3.17.25",

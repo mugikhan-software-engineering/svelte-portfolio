@@ -18,7 +18,9 @@
 			>
 				<header class="flex justify-between items-center">
 					<Dialog.Title class="text-lg font-bold">For the love of my life, Ayesha ❤️</Dialog.Title>
-					<Dialog.CloseTrigger class="btn-icon hover:preset-tonal">
+					<Dialog.CloseTrigger
+						class="btn-icon hover:preset-tonal box-content size-(--text-base) p-2"
+					>
 						<XIcon class="size-4" />
 					</Dialog.CloseTrigger>
 				</header>
