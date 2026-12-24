@@ -100,7 +100,7 @@
 						<path d="M5 12h14M12 5l7 7-7 7" />
 					</svg>
 				</a>
-				<a href="#services" use:scrollIntoView class="cta-secondary"> View Services </a>
+				<a href="#services" use:scrollIntoView class="cta-secondary">View Services</a>
 			</div>
 		</div>
 	</div>
