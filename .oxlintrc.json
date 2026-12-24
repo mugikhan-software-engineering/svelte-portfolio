@@ -10,6 +10,5 @@
 		"import/no-unassigned-import": "off",
 		"unicorn/no-empty-file": "off",
 		"unicorn/require-module-specifiers": "off"
-	},
-	"ignorePatterns": ["sst-env.d.ts", "sst.config.ts"]
+	}
 }

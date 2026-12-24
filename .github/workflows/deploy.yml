@@ -10,7 +10,7 @@ on:
       - '.vscode/**'
   workflow_dispatch:
 
-# Never cancel a running deploy: SST can leave its state locked.
+# Never cancel a running deploy: it can leave resources half updated.
 concurrency:
   group: deploy-production
   cancel-in-progress: false
@@ -45,11 +45,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Set SST secrets
+      - name: Deploy app
         env:
           CLOUDFLARE_SECRET_KEY: ${{ secrets.CLOUDFLARE_SECRET_KEY }}
-        run: npx sst secret set CLOUDFLARE_SECRET_KEY "$CLOUDFLARE_SECRET_KEY" --stage production
-
-      - name: Deploy app
-        run: |
-          npx sst deploy --stage production
+        run: npx alchemy deploy --stage prod --yes

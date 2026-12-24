@@ -1,7 +1,7 @@
 {
 	"extends": "$app/tsconfig",
 	"compilerOptions": {
-		"types": ["$app/types", "./sst-env.d.ts"],
+		"types": ["$app/types"],
 		"sourceMap": true,
 		"strict": true,
 		"noUnusedLocals": true,
@@ -9,7 +9,6 @@
 		"module": "ES2022"
 	},
 	"include": [
-		"./adapter/*",
 		"ambient.d.ts",
 		"non-ambient.d.ts",
 		"./types/**/$types.d.ts",
@@ -21,7 +20,6 @@
 		"./src/**/*.svelte",
 		"./tests/**/*.js",
 		"./tests/**/*.ts",
-		"./tests/**/*.svelte",
-		"./packages/functions/src/**/*.ts"
+		"./tests/**/*.svelte"
 	]
 }
