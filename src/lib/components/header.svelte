@@ -31,7 +31,7 @@
 		<!-- Desktop Navigation -->
 		<div class="desktop-nav">
 			{#each navLinks as link (link.href)}
-				<a href={link.href} use:scrollIntoView class="nav-link hover:cursor-pointer">
+				<a href={link.href} {@attach scrollIntoView} class="nav-link hover:cursor-pointer">
 					{link.label}
 				</a>
 			{/each}
@@ -58,12 +58,12 @@
 	{/if}
 
 	<!-- Mobile Navigation Panel -->
-	<div class="mobile-nav" class:mobile-nav-open={mobileMenuOpen}>
+	<div class={['mobile-nav', { 'mobile-nav-open': mobileMenuOpen }]}>
 		<div class="mobile-nav-content">
 			{#each navLinks as link, i (link.href)}
 				<a
 					href={link.href}
-					use:scrollIntoView
+					{@attach scrollIntoView}
 					class="mobile-nav-link"
 					onclick={closeMobileMenu}
 					style="animation-delay: {i * 50}ms"

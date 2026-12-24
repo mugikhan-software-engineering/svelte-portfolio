@@ -2,8 +2,8 @@
 	import Hero from '$lib/components/hero.svelte';
 	import Services from '$lib/components/services.svelte';
 	import SectionTitle from '$lib/components/section_title.svelte';
-	import timeline from '$lib/timeline.svelte';
-	import aboutMe from '$lib/components/about_me.svelte';
+	import Timeline from '$lib/timeline.svelte';
+	import AboutMe from '$lib/components/about_me.svelte';
 	import ContactForm from '$lib/components/contact_form.svelte';
 </script>
 
@@ -13,7 +13,7 @@
 <div class="container">
 	<section id="about" class="my-12 flex h-fit w-screen flex-col">
 		<SectionTitle title="INTRODUCTION" subtitle="Overview" />
-		<svelte:component this={aboutMe} />
+		<AboutMe />
 	</section>
 
 	<section id="services" class="flex h-fit w-screen flex-col">
@@ -45,7 +45,7 @@
 
 	<section id="experience" class="flex h-fit w-screen flex-col">
 		<SectionTitle title="WHAT I'VE DONE SO FAR" subtitle="Work Experience" />
-		<svelte:component this={timeline} />
+		<Timeline />
 	</section>
 
 	<section id="contact" class="my-8 flex h-fit w-screen flex-col">

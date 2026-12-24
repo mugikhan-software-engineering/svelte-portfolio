@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { fromAction } from 'svelte/attachments';
 	import {
 		SmartphoneIcon,
 		GlobeIcon,
@@ -54,9 +55,8 @@
 
 <div class="services-section">
 	<div
-		class="services-container"
-		class:animate-in={mounted}
-		use:inview={options}
+		class={['services-container', { 'animate-in': mounted }]}
+		{@attach fromAction(inview, () => options)}
 		oninview_change={(event) => {
 			isInView = event.detail.inView;
 		}}
@@ -64,16 +64,14 @@
 		<!-- Primary Services - Mobile & Web -->
 		<div class="primary-services">
 			{#each primaryServices as service, i (service.name)}
-				{@const Icon = service.icon}
 				<div
-					class="primary-card"
-					class:card-visible={isInView}
+					class={['primary-card', { 'card-visible': isInView }]}
 					style="--delay: {i * 0.15}s; --card-color: {service.color}"
 				>
 					<div class="card-glow" style="--glow-color: {service.color}"></div>
 					<div class="card-header">
 						<div class="icon-wrapper" style="--icon-color: {service.color}">
-							<Icon size={32} />
+							<service.icon size={32} />
 						</div>
 						<h3 class="card-title">{service.name}</h3>
 					</div>
@@ -97,14 +95,12 @@
 			</div>
 			<div class="secondary-grid">
 				{#each secondaryServices as service, i (service.name)}
-					{@const Icon = service.icon}
 					<div
-						class="secondary-card"
-						class:card-visible={isInView}
+						class={['secondary-card', { 'card-visible': isInView }]}
 						style="--delay: {0.3 + i * 0.05}s; --card-color: {service.color}"
 					>
 						<div class="secondary-icon-wrapper" style="--icon-color: {service.color}">
-							<Icon size={20} />
+							<service.icon size={20} />
 						</div>
 						<span class="secondary-label">{service.name}</span>
 					</div>
