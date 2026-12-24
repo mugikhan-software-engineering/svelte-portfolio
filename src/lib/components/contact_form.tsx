@@ -1,7 +1,9 @@
 import { useForm, useStore } from '@tanstack/react-form';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { AtSignIcon, Send } from 'lucide-react';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import { shop } from '#lib/bricks.ts';
+import { BrickModel } from '#lib/components/brick_model.tsx';
 import { GithubIcon } from '#lib/components/github_icon.tsx';
 import { LinkedinIcon } from '#lib/components/linkedin_icon.tsx';
 import { contactSchema, services, type Contact, type ContactResponse } from '#lib/contact.ts';
@@ -27,7 +29,10 @@ function ErrorMessage({ errors }: { errors: ({ message: string } | undefined)[] 
 	return message && <span className="error-message">{message}</span>;
 }
 
-export function ContactForm() {
+const introduce = (businessName: string) =>
+	businessName.trim() && `My business is called ${businessName.trim()}. `;
+
+export function ContactForm({ sign, businessName }: { sign: string; businessName: string }) {
 	const formElement = useRef<HTMLFormElement>(null);
 	const turnstile = useRef<TurnstileInstance>(null);
 
@@ -50,8 +55,48 @@ export function ContactForm() {
 	const isComplete = useStore(form.store, ({ values }) => contactSchema.safeParse(values).success);
 	const isSubmitting = useStore(form.store, (state) => state.isSubmitting);
 
+	const introduction = useRef('');
+	useEffect(() => {
+		const next = introduce(businessName);
+		// Keep a message the visitor has already edited.
+		if (form.getFieldValue('message') === introduction.current) {
+			form.setFieldValue('message', next);
+		}
+		introduction.current = next;
+	}, [businessName, form]);
+
 	return (
-		<div className="contact-form-container">
+		<section id="contact" className="contact">
+			<div className="contact-intro">
+				<h2>Tell me what you want to build</h2>
+				<p>A few lines are enough. Your message comes straight to me.</p>
+				<div className="contact-links">
+					<a href="mailto:mugikhan@gmail.com" className="contact-link">
+						<AtSignIcon size={24} /> <span>Email</span>
+					</a>
+
+					<a
+						href="https://www.linkedin.com/in/mughees-khan-9261aa15b/"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="contact-link"
+					>
+						<LinkedinIcon />
+						<span>LinkedIn</span>
+					</a>
+					<a
+						href="https://github.com/mugikhan"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="contact-link"
+					>
+						<GithubIcon />
+						<span>GitHub</span>
+					</a>
+				</div>
+				<BrickModel bricks={shop} sign={sign} className="contact-shop" />
+			</div>
+
 			<form
 				ref={formElement}
 				noValidate
@@ -66,11 +111,10 @@ export function ContactForm() {
 				<div className="form-row">
 					<form.Field name="name">
 						{(field) => (
-							<label className="form-label">
+							<label className="field">
 								<span className="label-text">Name</span>
 								<input
 									name={field.name}
-									className="form-input"
 									type="text"
 									placeholder="Your name"
 									required
@@ -85,11 +129,10 @@ export function ContactForm() {
 					</form.Field>
 					<form.Field name="email">
 						{(field) => (
-							<label className="form-label">
+							<label className="field">
 								<span className="label-text">Email</span>
 								<input
 									name={field.name}
-									className="form-input"
 									type="email"
 									placeholder="Your email"
 									autoComplete="email"
@@ -107,11 +150,10 @@ export function ContactForm() {
 
 				<form.Field name="service">
 					{(field) => (
-						<label className="form-label">
+						<label className="field">
 							<span className="label-text">What are you interested in?</span>
 							<select
 								name={field.name}
-								className="form-select"
 								required
 								value={field.state.value}
 								onChange={(event) => field.handleChange(event.target.value as Contact['service'])}
@@ -128,33 +170,35 @@ export function ContactForm() {
 				</form.Field>
 				<form.Field name="message">
 					{(field) => (
-						<label className="form-label">
+						<label className="field">
 							<span className="label-text">Message</span>
-							<div className="textarea-wrapper">
-								<textarea
-									name={field.name}
-									className="form-textarea"
-									rows={4}
-									required
-									maxLength={1000}
-									placeholder="Let me know a little about your idea or project..."
-									value={field.state.value}
-									onChange={(event) => field.handleChange(event.target.value)}
-									onBlur={field.handleBlur}
-									data-invalid={!field.state.meta.isValid}
-								/>
-								<ErrorMessage errors={field.state.meta.errors} />
-							</div>
+
+							<textarea
+								name={field.name}
+								rows={4}
+								required
+								maxLength={1000}
+								placeholder="Let me know a little about your idea or project..."
+								value={field.state.value}
+								onChange={(event) => field.handleChange(event.target.value)}
+								onBlur={field.handleBlur}
+								data-invalid={!field.state.meta.isValid}
+							/>
+							<ErrorMessage errors={field.state.meta.errors} />
 						</label>
 					)}
 				</form.Field>
 				<div className="turnstile-wrapper">
-					<Turnstile ref={turnstile} siteKey="0x4AAAAAAAevj-w71wPNa1Ya" />
+					<Turnstile
+						ref={turnstile}
+						siteKey="0x4AAAAAAAevj-w71wPNa1Ya"
+						options={{ theme: 'light', size: 'flexible' }}
+					/>
 				</div>
 				<div
-					className={`submit-wrapper ${isComplete && !isSubmitting ? '' : 'pointer-events-none opacity-30'}`}
+					className={isComplete && !isSubmitting ? 'submit-wrapper' : 'submit-wrapper is-blocked'}
 				>
-					<button type="submit" className="submit-button text-center" disabled={isSubmitting}>
+					<button type="submit" className="button" disabled={isSubmitting}>
 						{isSubmitting ? (
 							<>
 								<span className="button-text">Sending</span>
@@ -173,31 +217,6 @@ export function ContactForm() {
 					</button>
 				</div>
 			</form>
-
-			<div className="social-links">
-				<a href="mailto:mugikhan@gmail.com" className="social-link">
-					<AtSignIcon size={24} /> <span>Email</span>
-				</a>
-
-				<a
-					href="https://www.linkedin.com/in/mughees-khan-9261aa15b/"
-					target="_blank"
-					rel="noopener noreferrer"
-					className="social-link"
-				>
-					<LinkedinIcon />
-					<span>LinkedIn</span>
-				</a>
-				<a
-					href="https://github.com/mugikhan"
-					target="_blank"
-					rel="noopener noreferrer"
-					className="social-link"
-				>
-					<GithubIcon />
-					<span>GitHub</span>
-				</a>
-			</div>
-		</div>
+		</section>
 	);
 }

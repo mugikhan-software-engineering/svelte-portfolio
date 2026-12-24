@@ -11,11 +11,12 @@ export const Route = createRootRoute({
 		meta: [
 			{ charSet: 'utf-8' },
 			{ name: 'viewport', content: 'width=device-width, initial-scale=1' },
+			{ name: 'theme-color', content: '#62c6ff' },
 			{ title: 'Mugi Khan: Software Engineer' },
 			{
 				name: 'description',
 				content:
-					'A portfolio website made with TanStack Start for Mugi Khan. It showcases my current and previous project experience as well as the services I currently offer.'
+					'Mugi Khan is a software engineer in Cape Town who builds apps, websites and online shops for small businesses, from first idea to launch.'
 			}
 		],
 		links: [
@@ -37,7 +38,7 @@ export const Route = createRootRoute({
 
 function Document({ children }: { children: ReactNode }) {
 	return (
-		<html lang="en" className="dark scroll-smooth" data-theme="terminus">
+		<html lang="en">
 			<head>
 				<HeadContent />
 			</head>
@@ -54,22 +55,16 @@ function Layout() {
 	return (
 		<>
 			<Toaster />
-			<div className="min-h-screen grid grid-rows-[auto_1fr_auto]">
-				<Header />
-				<main>
-					<Outlet />
-				</main>
-				<footer>
-					<div className="mb-1 flex w-full flex-col items-center justify-center md:flex-row">
-						<div className="flex flex-col items-center justify-center md:flex-row">
-							{/* Not a <p>: the dialog contains a <div>, which breaks hydration inside one. */}
-							<div className="text-md">
-								Copyright © {year}. All Rights Reserved. Website by <InfoDialog />
-							</div>
-						</div>
-					</div>
-				</footer>
-			</div>
+			<Header />
+			<main>
+				<Outlet />
+			</main>
+			<footer className="site-footer">
+				{/* Not a <p>: the dialog contains a <div>, which breaks hydration inside one. */}
+				<div>
+					Copyright © {year}. All Rights Reserved. Website by <InfoDialog />
+				</div>
+			</footer>
 		</>
 	);
 }

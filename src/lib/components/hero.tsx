@@ -1,99 +1,57 @@
-import { scrollToTarget } from '#lib/utils/scroll.ts';
-import { useDelayedMount } from '#lib/utils/use_delayed_mount.ts';
+import { shop } from '#lib/bricks.ts';
+import { BrickModel } from '#lib/components/brick_model.tsx';
 
-const services = [
-	{ name: 'Mobile', color: '#5ba9fd', icon: '📱' },
-	{ name: 'Frontend', color: '#FF3E00', icon: '🎨' },
-	{ name: 'Backend', color: '#3178C6', icon: '⚙️' },
-	{ name: 'Ecommerce', color: '#FF9900', icon: '🛒' },
-	{ name: 'API', color: '#FA7343', icon: '🔌' },
-	{ name: 'Cloud', color: '#339933', icon: '☁️' },
-	{ name: 'AI', color: '#FF3E00', icon: '🤖' }
-];
+const mugi = [{ x: 0, y: 0, z: 0, w: 2, d: 2, color: '#ffd400' }];
+const base = shop.filter(({ step }) => step === 1);
+const walls = shop.filter(({ step = 0 }) => step <= 2);
 
-export function Hero() {
-	const mounted = useDelayedMount(100);
-
+export function Hero({ sign }: { sign: string }) {
 	return (
-		<section className="hero-section">
-			<div className="hero-bg-layer"></div>
-			<div className="hero-gradient-overlay"></div>
+		<section className="hero">
+			<h1 className="hero-title">Your business, built piece by piece.</h1>
 
-			<div className="floating-elements" aria-hidden="true">
-				<div className="float-element float-1"></div>
-				<div className="float-element float-2"></div>
-				<div className="float-element float-3"></div>
-			</div>
-
-			<div className="hero-content">
-				<div className={mounted ? 'hero-visual animate-in' : 'hero-visual'}>
-					<div className="visual-container">
-						<div className="orbit-container">
-							{services.map((service, i) => (
-								<div
-									key={service.name}
-									className="orbit-item"
-									style={{ '--delay': `${i * -4}s`, '--color': service.color }}
-									title={service.name}
-								>
-									<span className="orbit-icon">{service.icon}</span>
-									<span className="orbit-label">{service.name}</span>
-								</div>
-							))}
-						</div>
-						<div className="center-glow"></div>
-					</div>
-				</div>
-
-				<div className={mounted ? 'hero-text-container animate-in' : 'hero-text-container'}>
-					<div className="eyebrow">
-						<span className="eyebrow-line"></span>
-						<span className="eyebrow-text">Fullstack Developer</span>
-						<span className="eyebrow-line"></span>
-					</div>
-
-					<h1 className="hero-heading">
-						<span className="greeting">Hi, I&apos;m</span>{' '}
-						<span className="name-wrapper">
-							<span className="name">Mugi</span>
-							<span className="name-accent"></span>
-						</span>
-					</h1>
-
-					<p className="hero-tagline">
-						I craft <span className="highlight">mobile</span>,{' '}
-						<span className="highlight">web</span>, and <span className="highlight">backend</span>{' '}
-						experiences that solve real problems.
-					</p>
-
-					<div className="hero-cta">
-						<a href="#contact" onClick={scrollToTarget} className="cta-primary">
-							<span>Let&apos;s Work Together</span>
-							<svg
-								className="cta-arrow"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="2"
-							>
-								<path d="M5 12h14M12 5l7 7-7 7" />
-							</svg>
-						</a>
-						<a href="#services" onClick={scrollToTarget} className="cta-secondary">
-							View Services
-						</a>
-					</div>
-				</div>
-			</div>
-
-			<div className={mounted ? 'scroll-indicator animate-in' : 'scroll-indicator'}>
-				<a href="#about" onClick={scrollToTarget} aria-label="Scroll to about section">
-					<div className="scroll-mouse">
-						<div className="scroll-wheel"></div>
-					</div>
-					<span className="scroll-text">Scroll</span>
+			<div className="hero-offer">
+				<p>
+					I&apos;m Mugi Khan, a software engineer in Cape Town. I build apps, websites and online
+					shops, and I do every step myself.
+				</p>
+				<a href="#contact" className="button">
+					Start with your idea
 				</a>
 			</div>
+
+			<div className="parts-box">
+				<div className="parts-brick">
+					<BrickModel bricks={mugi} />
+					<svg viewBox="0 0 34 26" className="parts-mark" aria-hidden="true">
+						<path d="M10 5 2 13l8 8M24 5l8 8-8 8M20 2l-6 22" />
+					</svg>
+				</div>
+				<p>
+					Parts you need <strong>1×</strong> Mugi Khan
+				</p>
+			</div>
+
+			<ol className="hero-steps">
+				<li>
+					<p>
+						<strong>1</strong> Your idea
+					</p>
+					<BrickModel bricks={base} />
+				</li>
+				<li>
+					<p>
+						<strong>2</strong> I build it
+					</p>
+					<BrickModel bricks={walls} />
+				</li>
+				<li>
+					<p>
+						<strong>3</strong> You open
+					</p>
+					<BrickModel bricks={shop} sign={sign} />
+				</li>
+			</ol>
 		</section>
 	);
 }

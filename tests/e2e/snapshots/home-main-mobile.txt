@@ -1,61 +1,122 @@
 - main:
-  - text: 📱 Mobile 🎨 Frontend ⚙️ Backend 🛒 Ecommerce 🔌 API ☁️ Cloud 🤖 AI Fullstack Developer
-  - heading "Hi, I'm Mugi" [level=1]
-  - paragraph: I craft mobile, web, and backend experiences that solve real problems.
-  - link "Let's Work Together":
+  - heading "Your business, built piece by piece." [level=1]
+  - paragraph: I'm Mugi Khan, a software engineer in Cape Town. I build apps, websites and online shops, and I do every step myself.
+  - link "Start with your idea":
     - /url: "#contact"
-    - text: Let's Work Together
-    - img
-  - link "View Services":
+  - paragraph:
+    - text: Parts you need
+    - strong: 1×
+    - text: Mugi Khan
+  - list:
+    - listitem:
+      - paragraph:
+        - strong: "1"
+        - text: Your idea
+    - listitem:
+      - paragraph:
+        - strong: "2"
+        - text: I build it
+    - listitem:
+      - paragraph:
+        - strong: "3"
+        - text: You open
+  - heading "Seven years of work, in five steps" [level=2]
+  - link "Skip the story":
     - /url: "#services"
-  - link "Scroll to about section":
-    - /url: "#about"
-    - text: Scroll
-  - text: INTRODUCTION
-  - heading "Overview" [level=2]
-  - heading "About Me" [level=2]
-  - paragraph: With over 5 years of experience as a fullstack developer, I've had the privilege of working across diverse environments—from agile startups to established corporate clients. My journey has taken me through teams ranging from tight-knit groups of 3 to larger organizations with 30+ members, each experience enriching my understanding of collaborative development.
-  - paragraph: I'm passionate about staying at the forefront of technology, continuously exploring modern frameworks like Flutter, and Svelte.
-  - paragraph: Whether you're looking to build a mobile app, launch an e-commerce platform, or scale your backend infrastructure, I bring a holistic approach that considers both technical excellence and business objectives. Let's collaborate to bring your vision to life.
-  - heading "Location" [level=3]
-  - paragraph: Cape Town, South Africa
-  - heading "Education" [level=3]
-  - paragraph: BEngSc - Digital Arts
-  - paragraph: University of the Witwatersrand
-  - heading "Get In Touch" [level=3]
-  - link "mugikhan@gmail.com":
+  - list:
+    - listitem:
+      - heading "2018 The base" [level=3]
+      - paragraph: At Dynex.IT I built mobile apps, the systems behind them, and interactive 3D for the web.
+      - paragraph:
+        - strong: "For you:"
+        - text: One person who understands your app and everything underneath it.
+    - listitem:
+      - heading "2021 The walls" [level=3]
+      - paragraph: At Entelect I built banking apps for Standard Bank's business customers, on iPhone and Android.
+      - paragraph:
+        - strong: "For you:"
+        - text: An app from someone who has built for a bank.
+    - listitem:
+      - heading "2023 The door and the counter" [level=3]
+      - paragraph: For Old Mutual I worked on the SMEgo platform. I reworked older code so it ran better and was easier to change.
+      - paragraph:
+        - strong: "For you:"
+        - text: Already have a website or an app? I can pick it up and improve it.
+    - listitem:
+      - heading "2024 The roof" [level=3]
+      - paragraph: At JourneyApps, where I work today, I build tools that keep data in sync across phones and the web. Other developers build their apps with them.
+      - paragraph:
+        - strong: "For you:"
+        - text: The hard part, keeping every device up to date, is my day job.
+    - listitem:
+      - heading "Now Your name on the sign" [level=3]
+      - text: What is your business called?
+      - textbox "What is your business called?":
+        - /placeholder: Your shop
+      - link "Tell me about it":
+        - /url: "#contact"
+  - heading "What I build" [level=2]
+  - article:
+    - heading "Mobile apps" [level=3]
+    - paragraph: One app that works on iPhone and Android, in your customers' pockets.
+  - article:
+    - heading "Websites" [level=3]
+    - paragraph: A modern site that looks right on every screen, from a phone to a desktop.
+  - article:
+    - heading "Online shops" [level=3]
+    - paragraph: A place for customers to browse and buy from you online.
+  - paragraph:
+    - strong: "Also in the box:"
+    - text: backend systems, APIs, cloud hosting, AI features, and looking after it all once it's live.
+  - heading "Experience" [level=2]
+  - paragraph: Over 7 years across mobile, web, backend and cloud, in teams from 3 people to more than 30. This part is for engineers and hiring managers.
+  - paragraph:
+    - strong: "Degree:"
+    - text: BEngSc in Digital Arts, University of the Witwatersrand
+  - list:
+    - listitem:
+      - paragraph:
+        - time: March 2024
+        - text: to today
+      - heading "JourneyApps" [level=3]
+      - paragraph: Product Engineer
+      - paragraph: Building cross-platform sync SDKs for Flutter, React Native, Web, and Kotlin Multiplatform. Optimized PowerSync Flutter plugin performance and authored technical proposals and blog posts on local storage solutions.
+      - paragraph: Flutter, SQLite, React Native, TypeScript, JavaScript, Wasm
+    - listitem:
+      - paragraph:
+        - time: June 2023
+        - text: to
+        - time: February 2024
+      - heading "Entelect, for Old Mutual" [level=3]
+      - paragraph: Intermediate Software Engineer
+      - paragraph: Developed SMEgo platform using Flutter and Dart. Refactored legacy codebase to improve maintainability and performance, working with Java backends and AWS infrastructure.
+      - paragraph: Flutter, Dart, Java, Postgres, AWS, Jira, Confluence
+    - listitem:
+      - paragraph:
+        - time: August 2021
+        - text: to
+        - time: January 2023
+      - heading "Entelect, for Standard Bank" [level=3]
+      - paragraph: Software Engineer
+      - paragraph: Built business banking mobile applications for iOS and Android using Backbase framework. Developed native features in Swift and Kotlin, delivering cross-platform solutions for enterprise banking clients.
+      - paragraph: Android, iOS, Swift, Kotlin, Backbase, Jira, Confluence
+    - listitem:
+      - paragraph:
+        - time: October 2018
+        - text: to
+        - time: December 2020
+      - heading "Dynex.IT" [level=3]
+      - paragraph: Software Engineer
+      - paragraph: Developed Flutter mobile applications with backend integration. Designed REST APIs and implemented CI/CD pipelines. Built interactive 3D visualizations using Three.js for web platforms.
+      - paragraph: Flutter, Dart, JavaScript, Three.js, Postgres, AWS
+  - heading "Tell me what you want to build" [level=2]
+  - paragraph: A few lines are enough. Your message comes straight to me.
+  - link "Email":
     - /url: mailto:mugikhan@gmail.com
-  - paragraph: Available for new projects
-  - heading "Interests" [level=3]
-  - text: 💻 Development ✈️ Travel ⚽ Soccer 🏏 Cricket 💪 Fitness WHAT I DO
-  - heading "Services" [level=2]
-  - heading "Mobile Development" [level=3]
-  - paragraph: Native and cross-platform mobile applications for iOS and Android
-  - text: Flutter iOS Android React Native
-  - heading "Web Development" [level=3]
-  - paragraph: Modern, responsive web applications with cutting-edge frameworks
-  - text: Svelte HTML CSS JavaScript TypeScript
-  - heading "Additional Services" [level=4]
-  - text: Backend Ecommerce API Development Cloud Services AI Integration Maintenance WHAT I'VE DONE SO FAR
-  - heading "Work Experience" [level=2]
-  - text: JourneyApps Product Engineer Building cross-platform sync SDKs for Flutter, React Native, Web, and Kotlin Multiplatform. Optimized PowerSync Flutter plugin performance and authored technical proposals and blog posts on local storage solutions. Flutter SQLite React Native Typescript Javascript Wasm
-  - time: MARCH 2024
-  - text: "-"
-  - time: PRESENT
-  - text: Entelect Old Mutual Intermediate Software Engineer Developed SMEgo platform using Flutter and Dart. Refactored legacy codebase to improve maintainability and performance, working with Java backends and AWS infrastructure. Flutter Dart Java Postgres AWS Jira Confluence
-  - time: JUN 2023
-  - text: "-"
-  - time: FEB 2024
-  - text: Entelect Standard Bank Software Engineer Built business banking mobile applications for iOS and Android using Backbase framework. Developed native features in Swift and Kotlin, delivering cross-platform solutions for enterprise banking clients. Android iOS Swift Kotlin Backbase Jira Confluence
-  - time: AUG 2021
-  - text: "-"
-  - time: JAN 2023
-  - text: Dynex.IT Software Engineer Developed Flutter mobile applications with backend integration. Designed REST APIs and implemented CI/CD pipelines. Built interactive 3D visualizations using Three.js for web platforms. Flutter Dart Javascript Three.js Postgres AWS
-  - time: OCT 2018
-  - text: "-"
-  - time: DEC 2020
-  - text: GET IN TOUCH
-  - heading "Contact" [level=2]
+  - link "LinkedIn":
+    - /url: https://www.linkedin.com/in/mughees-khan-9261aa15b/
+  - link "GitHub":
+    - /url: https://github.com/mugikhan
   - text: Name
   - textbox "Name" [required]:
     - /placeholder: Your name
@@ -72,9 +133,3 @@
   - textbox "Message" [required]:
     - /placeholder: Let me know a little about your idea or project...
   - button "Send Message"
-  - link "Email":
-    - /url: mailto:mugikhan@gmail.com
-  - link "LinkedIn":
-    - /url: https://www.linkedin.com/in/mughees-khan-9261aa15b/
-  - link "GitHub":
-    - /url: https://github.com/mugikhan

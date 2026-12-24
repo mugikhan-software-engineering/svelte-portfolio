@@ -5,7 +5,7 @@ const message = 'I would like a new website for my business.';
 
 async function fillForm(page: Page, email: string) {
 	await page.getByLabel('Name').fill('Test Person');
-	await page.getByLabel('Email', { exact: false }).and(page.locator('input')).fill(email);
+	await page.getByLabel('Email').fill(email);
 	await page.getByLabel('What are you interested in?').selectOption('Ecommerce website');
 	await page.getByLabel('Message').fill(message);
 }
