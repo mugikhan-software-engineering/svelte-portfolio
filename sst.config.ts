@@ -41,6 +41,7 @@ export default $config({
 				instance: router
 			},
 			link: links,
+			server: { runtime: 'nodejs22.x' },
 			environment: {
 				VITE_API_URL: api.url
 			}

@@ -2,6 +2,9 @@
 	"name": "svelte-portfolio",
 	"version": "0.0.1",
 	"private": true,
+	"engines": {
+		"node": ">=22.18"
+	},
 	"scripts": {
 		"build": "vite build",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
@@ -30,7 +33,7 @@
 		"@sveltejs/kit": "^2.48.4",
 		"@tailwindcss/forms": "^0.5.10",
 		"@types/aws-lambda": "^8.10.157",
-		"@types/node": "^24.9.2",
+		"@types/node": "^26.6.12",
 		"@vavite/node-loader": "^5.1.0",
 		"autoprefixer": "^10.4.21",
 		"aws-cdk-lib": "2.221.0",
