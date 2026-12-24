@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Hero from '$lib/components/hero.svelte';
-	import Services from '$lib/components/services.svelte';
-	import SectionTitle from '$lib/components/section_title.svelte';
-	import Timeline from '$lib/timeline.svelte';
-	import AboutMe from '$lib/components/about_me.svelte';
-	import ContactForm from '$lib/components/contact_form.svelte';
+	import Hero from '#lib/components/hero.svelte';
+	import Services from '#lib/components/services.svelte';
+	import SectionTitle from '#lib/components/section_title.svelte';
+	import Timeline from '#lib/timeline.svelte';
+	import AboutMe from '#lib/components/about_me.svelte';
+	import ContactForm from '#lib/components/contact_form.svelte';
 </script>
 
 <!-- Hero Section - Full Width -->

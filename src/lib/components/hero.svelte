@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { scrollIntoView } from '$lib/utils/scroll';
+	import { scrollIntoView } from '#lib/utils/scroll.ts';
 	import { onMount } from 'svelte';
 
 	let mounted = $state(false);
@@ -130,7 +130,7 @@
 	.hero-bg-layer {
 		position: absolute;
 		inset: 0;
-		background-image: url('$lib/assets/svg/waves.svg');
+		background-image: url('#lib/assets/svg/waves.svg');
 		background-size: cover;
 		background-position: center bottom;
 		background-attachment: fixed;

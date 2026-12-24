@@ -1,6 +1,6 @@
 <script lang="ts">
-	import logo from '$lib/assets/white-logo-background.webp';
-	import { scrollIntoView } from '$lib/utils/scroll';
+	import logo from '#lib/assets/white-logo-background.webp';
+	import { scrollIntoView } from '#lib/utils/scroll.ts';
 	import { MenuIcon, XIcon } from '@lucide/svelte';
 
 	let mobileMenuOpen = $state(false);
