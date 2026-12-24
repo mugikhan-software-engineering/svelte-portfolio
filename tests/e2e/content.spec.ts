@@ -11,7 +11,7 @@ test('home page keeps its metadata', async ({ page }) => {
 	await expect(page).toHaveTitle('Mugi Khan: Software Engineer');
 	await expect(page.locator('meta[name="description"]')).toHaveAttribute(
 		'content',
-		/portfolio website made with SvelteKit for Mugi Khan/
+		/portfolio website made with TanStack Start for Mugi Khan/
 	);
 	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
 		'href',
@@ -81,4 +81,11 @@ test.describe('without JavaScript', () => {
 		}
 		await expect(page.locator('.experience-card')).toHaveCount(4);
 	});
+});
+
+test('a visitor whose clock is in another year sees the same footer', async ({ page }) => {
+	await page.clock.setFixedTime('2031-01-01T00:30:00Z');
+	await openHome(page);
+	const year = new Date().getFullYear();
+	await expect(page.locator('footer')).toContainText(`Copyright © ${year}.`);
 });

@@ -1,10 +1,17 @@
 @import 'tailwindcss';
 
 @import '@skeletonlabs/skeleton';
-@import '@skeletonlabs/skeleton-svelte';
 @import '@skeletonlabs/skeleton/themes/terminus';
 
 @import '@fontsource/montserrat';
+
+@import './styles/header.css';
+@import './styles/hero.css';
+@import './styles/section_title.css';
+@import './styles/about_me.css';
+@import './styles/services.css';
+@import './styles/experience_card.css';
+@import './styles/contact_form.css';
 
 [data-theme='terminus'] {
 	--typo-heading--font-family: 'Montserrat', sans-serif;

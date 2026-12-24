@@ -42,3 +42,13 @@ test('footer dialog opens and closes', async ({ page }) => {
 		await expect(dialog).toBeHidden({ timeout: 500 });
 	}).toPass();
 });
+
+test('footer dialog closes when the backdrop is clicked', async ({ page }) => {
+	await openHome(page);
+	await page.getByRole('button', { name: 'Mugi Khan' }).click();
+	const dialog = page.getByRole('dialog');
+	await dialog.getByText('Forever and always.').click();
+	await expect(dialog).toBeVisible();
+	await page.mouse.click(10, 10);
+	await expect(dialog).toBeHidden();
+});
