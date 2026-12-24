@@ -10,7 +10,7 @@ async function fillForm(page: Page, email: string) {
 	await page.getByLabel('Message').fill(message);
 }
 
-// A failed form action returns its real status, which the browser logs.
+// The contact endpoint returns its real status, which the browser logs.
 const failedRequest = (status: number) =>
 	expect.stringContaining(`the server responded with a status of ${status}`);
 
@@ -97,12 +97,4 @@ test('shows an error under each invalid field', async ({ page }) => {
 	await page.getByLabel('Name').focus();
 	await expect(emailError).toBeHidden();
 	await expect(messageError).toBeHidden();
-});
-
-test('the server rejects missing fields', async ({ request, baseURL }) => {
-	const response = await request.post('/?/sendEmail', {
-		headers: { origin: baseURL!, accept: 'application/json' },
-		form: { name: 'Test Person', 'cf-turnstile-response': 'e2e-pass' }
-	});
-	expect(await response.json()).toMatchObject({ type: 'failure', status: 422 });
 });

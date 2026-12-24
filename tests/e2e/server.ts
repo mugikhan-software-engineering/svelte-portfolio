@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 
 const port = Number(process.env.PORT ?? 4317);
 const host = `127.0.0.1:${port}`;
-const clientDir = path.resolve('.svelte-kit/aws');
+const clientDir = path.resolve('dist/client');
 const contactEmail = 'owner@example.com';
 
 const sentEmails: Record<string, string>[] = [];

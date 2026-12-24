@@ -1,14 +1,18 @@
 {
 	"$schema": "./node_modules/oxlint/configuration_schema.json",
-	"plugins": ["eslint", "typescript", "unicorn", "oxc", "import"],
+	"plugins": ["eslint", "typescript", "unicorn", "oxc", "import", "react", "jsx-a11y"],
 	"categories": { "correctness": "error", "suspicious": "error" },
 	"env": { "browser": true, "node": true, "es2024": true },
 	"rules": {
 		"no-empty": "error",
+		"react/react-in-jsx-scope": "off",
+		"react/rules-of-hooks": "error",
+		"react/exhaustive-deps": "error",
 		"no-unused-vars": "error",
 		"typescript/no-explicit-any": "error",
 		"import/no-unassigned-import": "off",
 		"unicorn/no-empty-file": "off",
 		"unicorn/require-module-specifiers": "off"
-	}
+	},
+	"ignorePatterns": ["src/routeTree.gen.ts"]
 }

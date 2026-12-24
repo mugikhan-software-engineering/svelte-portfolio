@@ -8,16 +8,6 @@ export interface Experience {
 	tech: string[];
 }
 
-const kopanoAi: Experience = {
-	companyName: 'Kopano.ai',
-	position: 'Software Engineering Intern',
-	description:
-		'During my final year of study (4th year) I started my career as a software engineering intern. My focus was on front-end development in React, HTML and CSS. I collaborated in a team focused environment providing bespoke solutions for the main product at the time, Loom.',
-	dateFrom: 'MAY 2018',
-	dateTo: 'OCT 2018',
-	tech: ['React', 'Javascript']
-};
-
 const dynexIt: Experience = {
 	companyName: 'Dynex.IT',
 	position: 'Software Engineer',
@@ -60,4 +50,4 @@ const journeyApps: Experience = {
 	tech: ['Flutter', 'SQLite', 'React Native', 'Typescript', 'Javascript', 'Wasm']
 };
 
-export { kopanoAi, dynexIt, entelectStdBank, entelectOM, journeyApps };
+export { dynexIt, entelectStdBank, entelectOM, journeyApps };
