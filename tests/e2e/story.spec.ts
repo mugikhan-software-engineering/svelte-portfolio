@@ -40,7 +40,7 @@ test('the skip link leaves the story', async ({ page }) => {
 test('a business name appears on every sign and starts the message', async ({ page }) => {
 	await openHome(page);
 	const signs = page.locator('.sign-text');
-	const message = page.locator('#contact').getByLabel('Message');
+	const message = page.locator('#contact').getByLabel('What do you have in mind?');
 	await expect(signs).toHaveText(['Your shop', 'Your shop', 'Your shop']);
 	const name = page.getByLabel('What is your business called?');
 	await name.fill("Joe's <b>Café</b>");
@@ -68,7 +68,7 @@ test('any business name fits on the sign', async ({ page }) => {
 
 test('a new business name keeps a message the visitor has edited', async ({ page }) => {
 	await openHome(page);
-	const message = page.locator('#contact').getByLabel('Message');
+	const message = page.locator('#contact').getByLabel('What do you have in mind?');
 	await message.fill('I need an online shop for my bakery.');
 	await page.getByLabel('What is your business called?').fill('Bakery');
 	await expect(page.locator('.sign-text').first()).toHaveText('Bakery');
@@ -81,6 +81,27 @@ test.describe('with reduced motion', () => {
 		await openHome(page);
 		for (const step of [1, 2, 3, 4, 5, 6]) expect(isBuilt(await opacities(page, step))).toBe(true);
 	});
+});
+
+test('every shop in the first section shows whole', async ({ page }) => {
+	for (const [width, height] of [
+		[390, 844],
+		[900, 700],
+		[1280, 720],
+		[1440, 900],
+		[1920, 1080]
+	]) {
+		await page.setViewportSize({ width, height });
+		await openHome(page);
+		const gaps = await page.locator('.hero').evaluate((hero) => {
+			const section = hero.getBoundingClientRect();
+			return [...hero.querySelectorAll('.hero-steps svg')].map((svg) => {
+				const model = svg.getBoundingClientRect();
+				return Math.min(section.bottom - model.bottom, section.right - model.right);
+			});
+		});
+		expect(Math.min(...gaps), `${width}x${height}`).toBeGreaterThan(0);
+	}
 });
 
 test('no screen size scrolls sideways', async ({ page }) => {

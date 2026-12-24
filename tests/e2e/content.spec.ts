@@ -23,7 +23,7 @@ test('contact links keep their targets', async ({ page }) => {
 	await openHome(page);
 	const contact = page.locator('#contact');
 	const links = {
-		Email: 'mailto:mugikhan@gmail.com',
+		'mugikhan@gmail.com': 'mailto:mugikhan@gmail.com',
 		LinkedIn: 'https://www.linkedin.com/in/mughees-khan-9261aa15b/',
 		GitHub: 'https://github.com/mugikhan'
 	};

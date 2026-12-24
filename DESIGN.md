@@ -12,8 +12,6 @@ colors:
   white: '#ffffff'
   error: '#b3150e'
   muted: '#56637c'
-  disabled: '#dde4ee'
-  disabled-text: '#4b5871'
 typography:
   display:
     fontFamily: 'M PLUS Rounded 1c, sans-serif'
@@ -105,7 +103,6 @@ The palette is toy-box primaries with a navy outline colour.
 
 - **Ink**: text, outlines, and the footer.
 - **Muted**: placeholder text.
-- **Disabled** and **Disabled text**: a blocked button.
 - **White**: the experience section, form fields, and boxes.
 
 **The Red Button Rule.** Use the red button only for a main action.
@@ -139,11 +136,15 @@ Controls have a 12px radius and a 3px outline. Boxes have an 18px radius and a 4
 
 ### Buttons
 
-Solid red with heavy white text. Hover darkens the red. A press moves the button down 3px. A blocked button turns grey.
+Solid red with heavy white text. Hover darkens the red. A press moves the button down 3px. The button darkens while a message is sending.
 
 ### Inputs
 
-White with a navy outline. The outline turns to the error colour when the value is invalid, and a message appears below.
+White with a navy outline. Errors appear only after the visitor tries to send. The outline turns to the error colour, and a message appears below.
+
+### Choices
+
+A radio group drawn as outlined boxes. The selected box turns yellow.
 
 ### Navigation
 

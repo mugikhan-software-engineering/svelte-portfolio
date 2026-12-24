@@ -123,25 +123,27 @@
       - paragraph: Flutter, Ionic, JavaScript, REST APIs, Google Maps
   - heading "Tell me what you want to build" [level=2]
   - paragraph: A few lines are enough. Your message comes straight to me.
-  - link "Email":
+  - link "mugikhan@gmail.com":
     - /url: mailto:mugikhan@gmail.com
   - link "LinkedIn":
     - /url: https://www.linkedin.com/in/mughees-khan-9261aa15b/
   - link "GitHub":
     - /url: https://github.com/mugikhan
-  - text: Name
-  - textbox "Name" [required]:
-    - /placeholder: Your name
-  - text: Email
-  - textbox "Email" [required]:
-    - /placeholder: Your email
-  - text: What are you interested in?
-  - combobox "What are you interested in?" [required]:
-    - option "Crossplatform mobile application" [selected]
-    - option "Responsive website"
-    - option "Ecommerce website"
-    - option "Other"
-  - text: Message
-  - textbox "Message" [required]:
-    - /placeholder: Let me know a little about your idea or project...
-  - button "Send Message"
+  - group "What do you need?":
+    - text: What do you need?
+    - radio "A website"
+    - text: A website
+    - radio "An online shop"
+    - text: An online shop
+    - radio "A mobile app"
+    - text: A mobile app
+    - radio "Not sure yet" [checked]
+    - text: Not sure yet
+  - text: What do you have in mind?
+  - textbox "What do you have in mind?" [required]:
+    - /placeholder: I run a bakery and want customers to order online.
+  - text: Your name
+  - textbox "Your name" [required]
+  - text: Your email
+  - textbox "Your email" [required]
+  - button "Send message"

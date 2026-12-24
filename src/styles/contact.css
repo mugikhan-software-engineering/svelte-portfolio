@@ -67,34 +67,101 @@
 	resize: vertical;
 }
 
-.error-message {
-	display: none;
-	color: var(--error);
+.choices {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.6rem;
 }
 
-.field [data-invalid='true']:not(:placeholder-shown):not(:focus) {
+.choices legend {
+	margin-bottom: 0.4rem;
+	font-weight: 700;
+}
+
+.choice {
+	position: relative;
+	display: grid;
+	place-items: center;
+	padding: 0.8rem 0.5rem;
+	border: 3px solid var(--ink);
+	border-radius: 12px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: center;
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+
+.choice input {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.choice:hover {
+	background: #e3f5ff;
+}
+
+.choice:has(:checked) {
+	background: var(--yellow);
+}
+
+.choice:has(:focus-visible) {
+	outline: 4px solid var(--sky);
+	outline-offset: 3px;
+}
+
+.error-message {
+	color: var(--error);
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.error-message a {
+	text-decoration: underline;
+}
+
+.field [aria-invalid='true'] {
 	border-color: var(--error);
 }
 
-.field [data-invalid='true']:not(:placeholder-shown):not(:focus) ~ .error-message {
-	display: block;
+.contact-sent {
+	align-self: start;
+	justify-items: start;
+}
+
+.contact-sent h3 {
+	font-size: clamp(1.75rem, 3vw, 2.6rem);
+	overflow-wrap: anywhere;
+}
+
+.contact-sent h3:focus {
+	outline: none;
+}
+
+.contact-sent p {
+	overflow-wrap: anywhere;
+}
+
+.text-button {
+	padding-block: 0.5rem;
+	font-weight: 700;
+	text-decoration: underline 3px;
+	text-underline-offset: 0.3em;
 }
 
 .turnstile-wrapper {
 	min-height: 65px;
 }
 
-.submit-wrapper .button {
+.contact-form .button {
 	width: 100%;
 }
 
-.submit-wrapper.is-blocked {
-	pointer-events: none;
-}
-
-.submit-wrapper.is-blocked .button {
-	background: #dde4ee;
-	color: #4b5871;
+.contact-form .button:disabled {
+	background: var(--red-dark);
+	cursor: progress;
 }
 
 .sending-dots {
@@ -150,7 +217,7 @@
 	.contact-shop {
 		display: block;
 		width: 86%;
-		margin: auto 0 calc(var(--section-space) * -1.35);
+		margin-top: auto;
 		padding-top: 2.5rem;
 	}
 }

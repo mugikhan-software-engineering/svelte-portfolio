@@ -1,6 +1,5 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
-import { Toaster } from 'react-hot-toast';
 import { Header } from '#lib/components/header.tsx';
 import { InfoDialog } from '#lib/components/info_dialog.tsx';
 import { NotFound } from '#lib/components/not_found.tsx';
@@ -54,7 +53,6 @@ function Layout() {
 	const { year } = Route.useLoaderData();
 	return (
 		<>
-			<Toaster />
 			<Header />
 			<main>
 				<Outlet />

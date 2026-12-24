@@ -3,8 +3,7 @@
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: 1.5rem;
-	padding: 1.5rem var(--gutter) 0;
-	overflow: hidden;
+	padding: 1.5rem var(--gutter) 2.5rem;
 }
 
 .hero-title {
@@ -81,7 +80,6 @@
 
 .hero-steps li:last-child {
 	grid-column: 1 / -1;
-	margin-bottom: -4rem;
 }
 
 @media (min-width: 900px) {
@@ -111,23 +109,66 @@
 	}
 
 	.hero-steps {
-		grid-area: 3 / 1;
-		grid-template-columns: 0.75fr 1fr;
-		padding-right: 14%;
-		margin-bottom: -1.5rem;
+		--shop: 34vw;
+
+		grid-area: 3 / 1 / 4 / -1;
+		align-items: end;
+		display: flex;
+		justify-content: space-between;
+	}
+
+	.hero-steps li {
+		position: relative;
+		width: calc(var(--shop) * 0.72);
+	}
+
+	.hero-steps li:first-child {
+		width: calc(var(--shop) * 0.5);
 	}
 
 	.hero-steps li:last-child {
-		position: absolute;
-		right: calc(var(--gutter) * -0.4);
-		bottom: -5.5rem;
-		width: min(47%, 92svh);
-		margin: 0;
+		width: var(--shop);
+	}
+
+	.hero-steps strong {
+		font-size: clamp(3.25rem, 5.5vw, 5.75rem);
 	}
 
 	.hero-steps li:last-child p {
 		position: absolute;
-		top: 3%;
-		left: -9%;
+		top: 0;
+		right: 98%;
+		white-space: nowrap;
+	}
+}
+
+@media (min-width: 1200px) {
+	/* The row shares the offer's space, because the tall shop stands beside it. */
+	.hero-steps {
+		--shop: clamp(20rem, min(100svh, 65rem) - 24.5rem, 40vw);
+
+		grid-area: 2 / 1 / 4 / -1;
+	}
+}
+
+@media (max-width: 399px) {
+	.parts-box {
+		padding-inline: 1rem;
+	}
+
+	.parts-box ul {
+		gap: 1rem;
+	}
+
+	.parts-box p {
+		font-size: 1rem;
+	}
+
+	.parts-box svg {
+		width: 2.66rem;
+	}
+
+	.parts-box li:last-child svg {
+		width: 7.5rem;
 	}
 }

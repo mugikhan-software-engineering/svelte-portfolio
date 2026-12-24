@@ -1,15 +1,23 @@
 import { useForm, useStore } from '@tanstack/react-form';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { AtSignIcon, Send } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef, useState, type ComponentProps } from 'react';
 import { shop } from '#lib/bricks.ts';
 import { BrickModel } from '#lib/components/brick_model.tsx';
 import { GithubIcon } from '#lib/components/github_icon.tsx';
 import { LinkedinIcon } from '#lib/components/linkedin_icon.tsx';
-import { contactSchema, services, type Contact, type ContactResponse } from '#lib/contact.ts';
-import { showErrorToast, showSuccessToast } from '#lib/toasts.ts';
+import { contactSchema, type Contact, type ContactResponse } from '#lib/contact.ts';
 
-const defaultValues: Contact = { name: '', email: '', service: services[0], message: '' };
+const choices: { service: Contact['service']; label: string }[] = [
+	{ service: 'Responsive website', label: 'A website' },
+	{ service: 'Ecommerce website', label: 'An online shop' },
+	{ service: 'Crossplatform mobile application', label: 'A mobile app' },
+	{ service: 'Other', label: 'Not sure yet' }
+];
+
+const defaultValues: Contact = { name: '', email: '', service: 'Other', message: '' };
+
+const fieldsInOrder = ['message', 'name', 'email'] as const;
 
 async function sendContact(contact: Contact, token: string): Promise<ContactResponse> {
 	try {
@@ -24,9 +32,63 @@ async function sendContact(contact: Contact, token: string): Promise<ContactResp
 	}
 }
 
-function ErrorMessage({ errors }: { errors: ({ message: string } | undefined)[] }) {
-	const message = errors[0]?.message;
-	return message && <span className="error-message">{message}</span>;
+interface TextFieldProps extends Omit<ComponentProps<'input'>, 'onChange'> {
+	label: string;
+	error?: string;
+	isLong?: boolean;
+	onChange: (value: string) => void;
+}
+
+function TextField({ label, error, isLong = false, onChange, ...props }: TextFieldProps) {
+	const id = useId();
+	const shared = {
+		id,
+		required: true,
+		'aria-invalid': Boolean(error),
+		'aria-describedby': error ? `${id}-error` : undefined
+	};
+	return (
+		<div className="field">
+			<label htmlFor={id}>{label}</label>
+			{isLong ? (
+				<textarea
+					{...shared}
+					name={props.name}
+					rows={4}
+					maxLength={1000}
+					placeholder={props.placeholder}
+					value={props.value}
+					onChange={(event) => onChange(event.target.value)}
+				/>
+			) : (
+				<input {...shared} {...props} onChange={(event) => onChange(event.target.value)} />
+			)}
+			{error && (
+				<p id={`${id}-error`} className="error-message">
+					{error}
+				</p>
+			)}
+		</div>
+	);
+}
+
+function SentMessage({ contact, onReset }: { contact: Contact; onReset: () => void }) {
+	const heading = useRef<HTMLHeadingElement>(null);
+	useEffect(() => heading.current?.focus(), []);
+	return (
+		<div className="contact-form contact-sent">
+			<h3 ref={heading} tabIndex={-1}>
+				Thanks, {contact.name.trim()}!
+			</h3>
+			<p>
+				Your message is on its way to me. I&apos;ll reply to <strong>{contact.email.trim()}</strong>
+				.
+			</p>
+			<button type="button" className="text-button" onClick={onReset}>
+				Send another message
+			</button>
+		</div>
+	);
 }
 
 const introduce = (businessName: string) =>
@@ -35,25 +97,37 @@ const introduce = (businessName: string) =>
 export function ContactForm({ sign, businessName }: { sign: string; businessName: string }) {
 	const formElement = useRef<HTMLFormElement>(null);
 	const turnstile = useRef<TurnstileInstance>(null);
+	const [sent, setSent] = useState<Contact>();
+	const [failure, setFailure] = useState('');
 
 	const form = useForm({
 		defaultValues,
+		canSubmitWhenInvalid: true,
 		validators: { onChange: contactSchema },
+		onSubmitInvalid: ({ formApi }) => {
+			const invalid = fieldsInOrder.find((name) => !formApi.getFieldMeta(name)?.isValid);
+			if (invalid) formElement.current?.querySelector<HTMLElement>(`[name=${invalid}]`)?.focus();
+		},
 		onSubmit: async ({ value }) => {
-			const token = new FormData(formElement.current!).get('cf-turnstile-response');
-			const { success, description } = await sendContact(value, token?.toString() ?? '');
-			if (success) {
-				form.reset();
-				showSuccessToast(description);
-			} else {
-				showErrorToast(description);
+			setFailure('');
+			const token = new FormData(formElement.current!).get('cf-turnstile-response')?.toString();
+			if (!token) {
+				setFailure('Please wait for the security check to finish, then try again.');
+				return;
 			}
+			const { success, description } = await sendContact(value, token);
+			if (success) {
+				setSent(value);
+				form.reset();
+				return;
+			}
+			setFailure(description);
 			// Cloudflare accepts each token once.
 			turnstile.current?.reset();
 		}
 	});
-	const isComplete = useStore(form.store, ({ values }) => contactSchema.safeParse(values).success);
 	const isSubmitting = useStore(form.store, (state) => state.isSubmitting);
+	const hasTriedToSend = useStore(form.store, (state) => state.submissionAttempts > 0);
 
 	const introduction = useRef('');
 	useEffect(() => {
@@ -65,6 +139,9 @@ export function ContactForm({ sign, businessName }: { sign: string; businessName
 		introduction.current = next;
 	}, [businessName, form]);
 
+	const errorFor = (meta: { errors: ({ message: string } | undefined)[] }) =>
+		hasTriedToSend ? meta.errors[0]?.message : undefined;
+
 	return (
 		<section id="contact" className="contact">
 			<div className="contact-intro">
@@ -72,9 +149,8 @@ export function ContactForm({ sign, businessName }: { sign: string; businessName
 				<p>A few lines are enough. Your message comes straight to me.</p>
 				<div className="contact-links">
 					<a href="mailto:mugikhan@gmail.com" className="contact-link">
-						<AtSignIcon size={24} /> <span>Email</span>
+						<AtSignIcon size={24} /> <span>mugikhan@gmail.com</span>
 					</a>
-
 					<a
 						href="https://www.linkedin.com/in/mughees-khan-9261aa15b/"
 						target="_blank"
@@ -97,111 +173,97 @@ export function ContactForm({ sign, businessName }: { sign: string; businessName
 				<BrickModel bricks={shop} sign={sign} className="contact-shop" />
 			</div>
 
-			<form
-				ref={formElement}
-				noValidate
-				className="contact-form"
-				method="POST"
-				action="/api/contact"
-				onSubmit={(event) => {
-					event.preventDefault();
-					void form.handleSubmit();
-				}}
-			>
-				<div className="form-row">
-					<form.Field name="name">
+			{sent ? (
+				<SentMessage contact={sent} onReset={() => setSent(undefined)} />
+			) : (
+				<form
+					ref={formElement}
+					noValidate
+					className="contact-form"
+					method="POST"
+					action="/api/contact"
+					onSubmit={(event) => {
+						event.preventDefault();
+						void form.handleSubmit();
+					}}
+				>
+					<form.Field name="service">
 						{(field) => (
-							<label className="field">
-								<span className="label-text">Name</span>
-								<input
+							<fieldset className="choices">
+								<legend>What do you need?</legend>
+								{choices.map(({ service, label }) => (
+									<label key={service} className="choice">
+										<input
+											type="radio"
+											name={field.name}
+											value={service}
+											checked={field.state.value === service}
+											onChange={() => field.handleChange(service)}
+										/>
+										<span>{label}</span>
+									</label>
+								))}
+							</fieldset>
+						)}
+					</form.Field>
+					<form.Field name="message">
+						{(field) => (
+							<TextField
+								label="What do you have in mind?"
+								name={field.name}
+								isLong
+								placeholder="I run a bakery and want customers to order online."
+								value={field.state.value}
+								onChange={field.handleChange}
+								error={errorFor(field.state.meta)}
+							/>
+						)}
+					</form.Field>
+					<div className="form-row">
+						<form.Field name="name">
+							{(field) => (
+								<TextField
+									label="Your name"
 									name={field.name}
 									type="text"
-									placeholder="Your name"
-									required
+									autoComplete="name"
 									value={field.state.value}
-									onChange={(event) => field.handleChange(event.target.value)}
-									onBlur={field.handleBlur}
-									data-invalid={!field.state.meta.isValid}
+									onChange={field.handleChange}
+									error={errorFor(field.state.meta)}
 								/>
-								<ErrorMessage errors={field.state.meta.errors} />
-							</label>
-						)}
-					</form.Field>
-					<form.Field name="email">
-						{(field) => (
-							<label className="field">
-								<span className="label-text">Email</span>
-								<input
+							)}
+						</form.Field>
+						<form.Field name="email">
+							{(field) => (
+								<TextField
+									label="Your email"
 									name={field.name}
 									type="email"
-									placeholder="Your email"
 									autoComplete="email"
-									required
 									value={field.state.value}
-									onChange={(event) => field.handleChange(event.target.value)}
-									onBlur={field.handleBlur}
-									data-invalid={!field.state.meta.isValid}
+									onChange={field.handleChange}
+									error={errorFor(field.state.meta)}
 								/>
-								<ErrorMessage errors={field.state.meta.errors} />
-							</label>
-						)}
-					</form.Field>
-				</div>
-
-				<form.Field name="service">
-					{(field) => (
-						<label className="field">
-							<span className="label-text">What are you interested in?</span>
-							<select
-								name={field.name}
-								required
-								value={field.state.value}
-								onChange={(event) => field.handleChange(event.target.value as Contact['service'])}
-								onBlur={field.handleBlur}
-							>
-								{services.map((service) => (
-									<option key={service} value={service}>
-										{service}
-									</option>
-								))}
-							</select>
-						</label>
+							)}
+						</form.Field>
+					</div>
+					<div className="turnstile-wrapper">
+						<Turnstile
+							ref={turnstile}
+							siteKey="0x4AAAAAAAevj-w71wPNa1Ya"
+							options={{ theme: 'light', size: 'flexible' }}
+						/>
+					</div>
+					{failure && (
+						<p role="alert" className="error-message">
+							{failure} You can also email me at{' '}
+							<a href="mailto:mugikhan@gmail.com">mugikhan@gmail.com</a>.
+						</p>
 					)}
-				</form.Field>
-				<form.Field name="message">
-					{(field) => (
-						<label className="field">
-							<span className="label-text">Message</span>
-
-							<textarea
-								name={field.name}
-								rows={4}
-								required
-								maxLength={1000}
-								placeholder="Let me know a little about your idea or project..."
-								value={field.state.value}
-								onChange={(event) => field.handleChange(event.target.value)}
-								onBlur={field.handleBlur}
-								data-invalid={!field.state.meta.isValid}
-							/>
-							<ErrorMessage errors={field.state.meta.errors} />
-						</label>
-					)}
-				</form.Field>
-				<div className="turnstile-wrapper">
-					<Turnstile
-						ref={turnstile}
-						siteKey="0x4AAAAAAAevj-w71wPNa1Ya"
-						options={{ theme: 'light', size: 'flexible' }}
-					/>
-				</div>
-				<div
-					className={isComplete && !isSubmitting ? 'submit-wrapper' : 'submit-wrapper is-blocked'}
-				>
 					<button type="submit" className="button" disabled={isSubmitting}>
 						{isSubmitting ? (
 							<>
-								<span className="button-text">Sending</span>
+								Sending
 								<span className="sending-dots" aria-hidden="true">
 									<span />
 									<span />
@@ -210,13 +272,12 @@ export function ContactForm({ sign, businessName }: { sign: string; businessName
 							</>
 						) : (
 							<>
-								<span className="button-text">Send Message</span>
-								<Send size={20} />
+								Send message <Send size={20} />
 							</>
 						)}
 					</button>
-				</div>
-			</form>
+				</form>
+			)}
 		</section>
 	);
 }

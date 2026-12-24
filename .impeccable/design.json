@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 2,
-	"generatedAt": "2026-12-24T17:21:44.076780+00:00",
+	"generatedAt": "2026-12-24T17:54:24.112361+00:00",
 	"title": "Design System: Mugi Khan",
 	"extensions": {
 		"colorMeta": {
@@ -128,36 +128,6 @@
 				"role": "muted",
 				"displayName": "Muted",
 				"canonical": "#56637c",
-				"tonalRamp": [
-					"oklch(15% 0.016 262)",
-					"oklch(27% 0.028 262)",
-					"oklch(38% 0.036 262)",
-					"oklch(50% 0.04 262)",
-					"oklch(61% 0.04 262)",
-					"oklch(73% 0.032 262)",
-					"oklch(84% 0.02 262)",
-					"oklch(95% 0.008 262)"
-				]
-			},
-			"disabled": {
-				"role": "disabled",
-				"displayName": "Disabled",
-				"canonical": "#dde4ee",
-				"tonalRamp": [
-					"oklch(15% 0.006 255)",
-					"oklch(27% 0.01 255)",
-					"oklch(38% 0.013 255)",
-					"oklch(50% 0.015 255)",
-					"oklch(61% 0.015 255)",
-					"oklch(73% 0.012 255)",
-					"oklch(84% 0.007 255)",
-					"oklch(95% 0.003 255)"
-				]
-			},
-			"disabled-text": {
-				"role": "disabled-text",
-				"displayName": "Disabled text",
-				"canonical": "#4b5871",
 				"tonalRamp": [
 					"oklch(15% 0.016 262)",
 					"oklch(27% 0.028 262)",
@@ -303,6 +273,6 @@
 	"designMdFingerprint": {
 		"algorithm": "sha256",
 		"normalization": "lf-v1",
-		"digest": "d2b0e75fd8f97f8866d374fcaa9fe2a555d876827dcd34c91288143d6ba2383f"
+		"digest": "dd1e3d4e0ccdc60473e8307dc4efe33594b2917e6c92e4bbd80b0d0767f72ad9"
 	}
 }

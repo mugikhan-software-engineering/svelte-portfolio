@@ -112,7 +112,7 @@ svg {
 	font-weight: 700;
 }
 
-.field :is(input, select, textarea) {
+.field :is(input, textarea) {
 	width: 100%;
 	padding: 0.8rem 1rem;
 	border: 3px solid var(--ink);
@@ -122,22 +122,7 @@ svg {
 	font-weight: 500;
 }
 
-.field select {
-	appearance: none;
-	padding-right: 3rem;
-	background: #fff
-		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2312203a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E")
-		right 1rem center / 1.1rem no-repeat;
-	text-overflow: ellipsis;
-}
-
 .field ::placeholder {
 	color: #56637c;
 	opacity: 1;
-}
-
-.toast {
-	border: 3px solid var(--ink);
-	font-weight: 700;
-	color: var(--ink) !important;
 }
