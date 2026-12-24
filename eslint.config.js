@@ -27,7 +27,8 @@ export default defineConfig(
 			'package-lock.json',
 			'yarn.lock',
 			'.sst',
-			'sst.config.ts'
+			'sst.config.ts',
+			'sst-env.d.ts'
 		]
 	},
 	js.configs.recommended,
@@ -41,7 +42,7 @@ export default defineConfig(
 				sourceType: 'module',
 				ecmaVersion: 2024,
 				tsConfigRootDir: configDir,
-				project: ['./tsconfig.json']
+				project: ['./tsconfig.json', './tsconfig.infra.json']
 			}
 		},
 		rules: {

@@ -1,10 +1,8 @@
 <script lang="ts">
 	import { dynexIt, entelectStdBank, entelectOM, journeyApps } from '$lib/experience';
-	import experienceCard from '$lib/components/experience_card.svelte';
+	import ExperienceCard from '$lib/components/experience_card.svelte';
 
-	import { Briefcase, Code } from '@lucide/svelte';
-
-	import code from '$lib/assets/svg/code-black.svg';
+	import { Code } from '@lucide/svelte';
 </script>
 
 <div
@@ -14,7 +12,7 @@
 	<div
 		class="is-active group relative flex flex-wrap items-center justify-start md:flex-row md:items-center md:justify-between"
 	>
-		<svelte:component this={experienceCard} experience={journeyApps} order="order-2 md:order-1" />
+		<ExperienceCard experience={journeyApps} order="order-2 md:order-1" />
 		<!-- Icon -->
 		<div
 			class="order-1 z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[rgba(22,19,35,0.95)] to-[rgba(15,12,28,0.98)] border-2 border-primary-50-950 p-2 shadow-lg md:order-2"
@@ -41,7 +39,7 @@
 	<div
 		class="is-active group relative flex flex-wrap items-center justify-start md:flex-row md:items-center md:justify-between"
 	>
-		<svelte:component this={experienceCard} experience={entelectOM} order="order-2 md:order-3" />
+		<ExperienceCard experience={entelectOM} order="order-2 md:order-3" />
 		<!-- Icon -->
 		<div
 			class="order-1 z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[rgba(22,19,35,0.95)] to-[rgba(15,12,28,0.98)] border-2 border-primary-50-950 p-2 shadow-lg md:order-2"
@@ -89,18 +87,14 @@
 			<Code size={24} class="text-white" />
 		</div>
 		<!-- Card -->
-		<svelte:component
-			this={experienceCard}
-			experience={entelectStdBank}
-			order="order-3 md:order-1"
-		/>
+		<ExperienceCard experience={entelectStdBank} order="order-3 md:order-1" />
 	</div>
 
 	<!-- Item #3 -->
 	<div
 		class="is-active group relative flex flex-wrap items-center justify-start md:flex-row md:items-center md:justify-between"
 	>
-		<svelte:component this={experienceCard} experience={dynexIt} order="order-2 md:order-3" />
+		<ExperienceCard experience={dynexIt} order="order-2 md:order-3" />
 		<!-- Icon -->
 		<div
 			class="order-1 z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[rgba(22,19,35,0.95)] to-[rgba(15,12,28,0.98)] border-2 border-primary-50-950 p-2 shadow-lg md:order-2"
@@ -127,7 +121,7 @@
 	<!-- <div
 		class="is-active group relative flex flex-wrap items-center justify-start md:flex-row md:items-center md:justify-between"
 	>
-		<svelte:component this={experienceCard} experience={kopanoAi} order="order-3 md:order-3" /> -->
+		<ExperienceCard experience={kopanoAi} order="order-3 md:order-3" /> -->
 	<!-- Icon -->
 	<!-- <div
 			class="text-white-500 order-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-50 p-1 shadow md:order-2"

@@ -17,8 +17,6 @@
 		"ambient.d.ts",
 		"non-ambient.d.ts",
 		"eslint.config.js",
-		"sst.config.ts",
-		"./infra/*.ts",
 		"./types/**/$types.d.ts",
 		"./vite.config.js",
 		"./vite.config.ts",
