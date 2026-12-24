@@ -45,6 +45,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Alchemy reads tsconfig.json, which extends a file that this generates.
+      - name: Generate SvelteKit types
+        run: npx svelte-kit sync
+
       - name: Deploy app
         env:
           CLOUDFLARE_SECRET_KEY: ${{ secrets.CLOUDFLARE_SECRET_KEY }}
