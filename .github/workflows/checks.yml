@@ -1,0 +1,36 @@
+name: Checks
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  Checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate SST types
+        run: npx sst install
+
+      - name: Check app types
+        run: npm run check
+
+      - name: Check infra types
+        run: npm run check:infra
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build

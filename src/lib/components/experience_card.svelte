@@ -1,13 +1,10 @@
 <script lang="ts">
 	import type { Experience } from '$lib/experience';
 
-	export let experience: Experience;
-	export let order: string;
+	let { experience, order }: { experience: Experience; order: string } = $props();
 </script>
 
-<div
-	class="experience-card flex-1 w-[calc(100%-4rem)] p-4 mx-5 my-4 {order}"
->
+<div class="experience-card flex-1 w-[calc(100%-4rem)] p-4 mx-5 my-4 {order}">
 	<div class="flex items-center justify-between space-x-2 mb-1">
 		<div class="font-bold">{experience.companyName}</div>
 		{#if experience.subtitle}<div class="text-white-500">{experience.subtitle}</div>{/if}
