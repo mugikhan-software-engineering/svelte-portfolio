@@ -1,10 +1,12 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition';
 
-	export let title: string;
-	export let subtitle: string;
-	export let isVisible: boolean;
-	export let yOffset: number;
+	let {
+		title,
+		subtitle,
+		isVisible,
+		yOffset
+	}: { title: string; subtitle: string; isVisible: boolean; yOffset: number } = $props();
 </script>
 
 {#if isVisible}

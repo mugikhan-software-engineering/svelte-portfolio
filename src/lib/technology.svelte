@@ -17,15 +17,15 @@
 	<div
 		class="flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto scroll-smooth px-4 py-10"
 	>
-		<svelte:component this={TechContainer} imageUrl={flutter} imageAlt="Flutter" />
-		<svelte:component this={TechContainer} imageUrl={android} imageAlt="Android" />
-		<svelte:component this={TechContainer} imageUrl={swift} imageAlt="Swift" />
-		<svelte:component this={TechContainer} imageUrl={svelte} imageAlt="Svelte" />
-		<svelte:component this={TechContainer} imageUrl={ts} imageAlt="TypeScript" />
-		<svelte:component this={TechContainer} imageUrl={javascript} imageAlt="JavaScript" />
-		<svelte:component this={TechContainer} imageUrl={html} imageAlt="HTML5" />
-		<svelte:component this={TechContainer} imageUrl={css} imageAlt="CSS3" />
-		<svelte:component this={TechContainer} imageUrl={aws} imageAlt="AWS" />
-		<svelte:component this={TechContainer} imageUrl={sqlite} imageAlt="SQLite" />
+		<TechContainer imageUrl={flutter} imageAlt="Flutter" />
+		<TechContainer imageUrl={android} imageAlt="Android" />
+		<TechContainer imageUrl={swift} imageAlt="Swift" />
+		<TechContainer imageUrl={svelte} imageAlt="Svelte" />
+		<TechContainer imageUrl={ts} imageAlt="TypeScript" />
+		<TechContainer imageUrl={javascript} imageAlt="JavaScript" />
+		<TechContainer imageUrl={html} imageAlt="HTML5" />
+		<TechContainer imageUrl={css} imageAlt="CSS3" />
+		<TechContainer imageUrl={aws} imageAlt="AWS" />
+		<TechContainer imageUrl={sqlite} imageAlt="SQLite" />
 	</div>
 </div>

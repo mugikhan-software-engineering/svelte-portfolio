@@ -1,11 +1,14 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition';
 
-	export let title: string;
-	export let assetPath: string;
-	export let isVisible: boolean;
-	export let delay: number;
-	export let xOffset: number;
+	let {
+		title,
+		assetPath,
+		isVisible,
+		delay,
+		xOffset
+	}: { title: string; assetPath: string; isVisible: boolean; delay: number; xOffset: number } =
+		$props();
 </script>
 
 {#if isVisible}

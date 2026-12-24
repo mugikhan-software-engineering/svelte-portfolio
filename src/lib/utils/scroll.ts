@@ -1,6 +1,6 @@
-import type { Action } from 'svelte/action';
+import type { Attachment } from 'svelte/attachments';
 
-export const scrollIntoView: Action<HTMLAnchorElement> = (node) => {
+export const scrollIntoView: Attachment<HTMLAnchorElement> = (node) => {
 	function handleClick(e: MouseEvent) {
 		e.preventDefault();
 		const href = node.getAttribute('href');
@@ -17,9 +17,5 @@ export const scrollIntoView: Action<HTMLAnchorElement> = (node) => {
 
 	node.addEventListener('click', handleClick);
 
-	return {
-		destroy() {
-			node.removeEventListener('click', handleClick);
-		}
-	};
+	return () => node.removeEventListener('click', handleClick);
 };

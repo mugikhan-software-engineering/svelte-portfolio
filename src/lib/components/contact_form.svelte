@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { enhance, applyAction } from '$app/forms';
+	import type { SubmitFunction } from '@sveltejs/kit';
+	import { fromAction } from 'svelte/attachments';
 	import { SyncLoader } from 'svelte-loading-spinners';
 	import { Turnstile } from 'svelte-turnstile';
 	import { showErrorToast, showSuccessToast } from '$lib/toasts/toaster-svelte';
@@ -10,6 +12,30 @@
 	let reset: (() => void) | undefined = $state(undefined);
 
 	let active_class = $derived(loading ? 'loading pointer-events-none opacity-30' : '');
+
+	type ActionData = Record<string, unknown> | undefined;
+
+	const submitEmail: SubmitFunction<ActionData, ActionData> = ({ formElement }) => {
+		loading = true;
+		return async ({ result, update }) => {
+			loading = false;
+			if (result.type === 'success') {
+				formElement.reset();
+				const data = result.data as { success: boolean; description: string } | undefined;
+				if (data?.description) {
+					showSuccessToast(data.description);
+				}
+			} else if (result.type === 'failure') {
+				const data = result.data as { description: string; error: string } | undefined;
+				if (data?.description) {
+					showErrorToast(data.description);
+				}
+			}
+			await applyAction(result);
+			reset?.();
+			await update({ reset: false });
+		};
+	};
 </script>
 
 <div class="contact-form-container">
@@ -18,27 +44,7 @@
 		class="contact-form group"
 		method="POST"
 		action="?/sendEmail"
-		use:enhance={({ formElement }) => {
-			loading = true;
-			return async ({ result, update }) => {
-				loading = false;
-				if (result.type === 'success') {
-					formElement.reset();
-					const data = result.data as { success: boolean; description: string } | undefined;
-					if (data?.description) {
-						showSuccessToast(data.description);
-					}
-				} else if (result.type === 'failure') {
-					const data = result.data as { description: string; error: string } | undefined;
-					if (data?.description) {
-						showErrorToast(data.description);
-					}
-				}
-				await applyAction(result);
-				reset?.();
-				await update({ reset: false });
-			};
-		}}
+		{@attach fromAction(enhance, () => submitEmail)}
 	>
 		<div class="form-row">
 			<label class="form-label">
