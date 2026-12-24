@@ -6,6 +6,7 @@
 	"printWidth": 100,
 	"sortPackageJson": false,
 	"ignorePatterns": [
+		".claude",
 		"package-lock.json",
 		"src/lib/assets/ProgrammingComputer.json",
 		"tests/e2e/snapshots",
