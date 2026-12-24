@@ -20,9 +20,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Generate SST types
-        run: npx sst install
-
       - name: Check app types
         run: npm run check
 
@@ -42,8 +39,8 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          # Match the Lambda runtime in sst.config.ts, since the tests run the Lambda bundle.
-          node-version: 22.x
+          # Match Alchemy's default Lambda runtime, since the tests run the Lambda bundle.
+          node-version: 24.x
 
       - name: Install dependencies
         run: npm ci

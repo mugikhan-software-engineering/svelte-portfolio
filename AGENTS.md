@@ -64,7 +64,7 @@ GH_TOKEN=$(gh auth token --user mugikhan) gh api user --jq .login   # must print
 ## Branches and deploys
 
 `develop` is the working branch. `main` is production.
-A push to `main`, including a PR merge, runs `.github/workflows/deploy.yml` and deploys the `production` stage.
+A push to `main`, including a PR merge, runs `.github/workflows/deploy.yml` and deploys the Alchemy `prod` stage.
 The workflow skips a push that changes only `.md` files, `.cursor/`, or `.vscode/`.
 
 - Start each branch from `develop`, and open its PR against `develop`. GitHub defaults to `main`, so pass the base:
@@ -75,4 +75,4 @@ The workflow skips a push that changes only `.md` files, `.cursor/`, or `.vscode
 
 - Never commit or push directly to `main`.
 - To release, open a PR from `develop` to `main`. Open or merge it only when the user asks for a release.
-- Do not run `sst deploy --stage production` or trigger the Deploy workflow by hand unless the user asks.
+- Do not run `alchemy deploy --stage prod` or trigger the Deploy workflow by hand unless the user asks.

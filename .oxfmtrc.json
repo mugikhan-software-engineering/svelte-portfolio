@@ -8,7 +8,6 @@
 	"svelte": {},
 	"ignorePatterns": [
 		"package-lock.json",
-		"sst-env.d.ts",
 		"src/lib/assets/ProgrammingComputer.json",
 		"tests/e2e/snapshots"
 	]
